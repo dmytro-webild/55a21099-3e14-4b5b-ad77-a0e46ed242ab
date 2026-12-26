@@ -1,6 +1,9 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
 type FooterLink = { text: string; href: string };
+
+const isRouteHref = (href: string) => href.startsWith("/");
 
 type FooterDriftProps = {
   brand?: string;
@@ -39,7 +42,7 @@ export default function FooterDrift({
       <div className="mx-auto w-[var(--container)]">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_0.85fr_1fr_1.15fr] lg:gap-10">
           <div className="flex flex-col gap-6">
-            <a href="#home" className="inline-flex w-fit items-center gap-2.5 text-foreground">
+            <Link to="/" className="inline-flex w-fit items-center gap-2.5 text-foreground">
               {logoSrc ? (
                 <img
                   src={logoSrc}
@@ -53,7 +56,7 @@ export default function FooterDrift({
                   {brand}
                 </span>
               )}
-            </a>
+            </Link>
             {note && (
               <p className="max-w-[23rem] text-balance text-[length:var(--text-small)] leading-[1.65] text-muted-foreground">
                 {note}
@@ -70,12 +73,21 @@ export default function FooterDrift({
               <ul className="grid gap-3 text-[length:var(--text-small)] text-muted-foreground">
                 {col.links.map((link) => (
                   <li key={link.text}>
-                    <a
-                      href={link.href}
-                      className="transition-colors duration-200 hover:text-[var(--brand-electric-bright)]"
-                    >
-                      {link.text}
-                    </a>
+                    {isRouteHref(link.href) ? (
+                      <Link
+                        to={link.href}
+                        className="transition-colors duration-200 hover:text-[var(--brand-electric-bright)]"
+                      >
+                        {link.text}
+                      </Link>
+                    ) : (
+                      <a
+                        href={link.href}
+                        className="transition-colors duration-200 hover:text-[var(--brand-electric-bright)]"
+                      >
+                        {link.text}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -100,16 +112,27 @@ export default function FooterDrift({
                   {contactColumn.socialLabel}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {contactColumn.socials.map((social) => (
-                    <a
-                      key={social.text}
-                      href={social.href}
-                      className="inline-flex items-center gap-1.5 border border-white/14 px-3 py-1.5 text-[0.75rem] text-muted-foreground transition-colors duration-200 hover:border-[var(--brand-electric-bright)] hover:text-foreground"
-                    >
-                      <span>{social.text}</span>
-                      <ArrowUpRight className="size-3" strokeWidth={1.6} />
-                    </a>
-                  ))}
+                  {contactColumn.socials.map((social) =>
+                    isRouteHref(social.href) ? (
+                      <Link
+                        key={social.text}
+                        to={social.href}
+                        className="inline-flex items-center gap-1.5 border border-white/14 px-3 py-1.5 text-[0.75rem] text-muted-foreground transition-colors duration-200 hover:border-[var(--brand-electric-bright)] hover:text-foreground"
+                      >
+                        <span>{social.text}</span>
+                        <ArrowUpRight className="size-3" strokeWidth={1.6} />
+                      </Link>
+                    ) : (
+                      <a
+                        key={social.text}
+                        href={social.href}
+                        className="inline-flex items-center gap-1.5 border border-white/14 px-3 py-1.5 text-[0.75rem] text-muted-foreground transition-colors duration-200 hover:border-[var(--brand-electric-bright)] hover:text-foreground"
+                      >
+                        <span>{social.text}</span>
+                        <ArrowUpRight className="size-3" strokeWidth={1.6} />
+                      </a>
+                    ),
+                  )}
                 </div>
               </div>
             </div>
@@ -120,15 +143,25 @@ export default function FooterDrift({
           <p>{copyright}</p>
           {legal.length > 0 && (
             <div className="flex flex-wrap items-center gap-6">
-              {legal.map((item) => (
-                <a
-                  key={item.text}
-                  href={item.href}
-                  className="transition-colors duration-200 hover:text-foreground"
-                >
-                  {item.text}
-                </a>
-              ))}
+              {legal.map((item) =>
+                isRouteHref(item.href) ? (
+                  <Link
+                    key={item.text}
+                    to={item.href}
+                    className="transition-colors duration-200 hover:text-foreground"
+                  >
+                    {item.text}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.text}
+                    href={item.href}
+                    className="transition-colors duration-200 hover:text-foreground"
+                  >
+                    {item.text}
+                  </a>
+                ),
+              )}
             </div>
           )}
         </div>

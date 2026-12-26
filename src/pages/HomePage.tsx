@@ -29,8 +29,8 @@ export default function HomePage() {
           title={t.hero.headline}
           description={t.hero.description}
           tags={t.hero.tags}
-          primaryButton={{ text: t.hero.primaryCta, href: "#contact" }}
-          secondaryButton={{ text: t.hero.secondaryCta, href: "#services" }}
+          primaryButton={{ text: t.hero.primaryCta, href: "/#contact" }}
+          secondaryButton={{ text: t.hero.secondaryCta, href: "/services" }}
           scrollCue={t.hero.scrollCue}
           introDelay={0.95}
         />

@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 
 export type NavItem = { name: string; href: string };
+
+const isRouteHref = (href: string) => href.startsWith("/");
 
 type NavbarDriftProps = {
   brand?: string;
@@ -23,14 +26,14 @@ export default function NavbarDrift({
   brand = "Joaura",
   logoSrc,
   navItems = [
-    { name: "Home", href: "#home" },
-    { name: "Services", href: "#services" },
-    { name: "Industries", href: "#industries" },
-    { name: "Work", href: "#work" },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "Industries", href: "/#industries" },
+    { name: "Work", href: "/#work" },
+    { name: "About", href: "/#about" },
+    { name: "Contact", href: "/#contact" },
   ],
-  primaryButton = { text: "Let's Talk", href: "#contact" },
+  primaryButton = { text: "Let's Talk", href: "/#contact" },
   lang = "en",
   onLangChange,
   menuOpenLabel = "Open menu",
@@ -41,6 +44,7 @@ export default function NavbarDrift({
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
   useMenuDialog(open, panelRef, () => setOpen(false));
 
   useEffect(() => {
@@ -49,6 +53,12 @@ export default function NavbarDrift({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const isActive = (href: string) => {
+    if (href === "/services") return pathname === "/services";
+    if (href === "/") return pathname === "/";
+    return false;
+  };
 
   const renderLangSwitch = (compact = false) =>
     onLangChange ? (
@@ -88,8 +98,8 @@ export default function NavbarDrift({
     >
       <div ref={panelRef} className="mx-auto w-[var(--container)]">
         <div className="flex h-[4.5rem] items-center justify-between gap-6">
-          <a
-            href="#home"
+          <Link
+            to="/"
             className="flex shrink-0 items-center gap-2.5 text-[var(--brand-cloud)] focus-visible:outline-none"
           >
             {logoSrc ? (
@@ -105,36 +115,71 @@ export default function NavbarDrift({
                 {brand}
               </span>
             )}
-          </a>
+          </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-7 min-[64rem]:flex xl:gap-9">
-            {navItems.map((item) => (
-              <a
-                key={item.href + item.name}
-                href={item.href}
-                className="group relative whitespace-nowrap py-1 text-[0.8125rem] font-normal tracking-[0.02em] text-[#a9b4cf] transition-colors duration-200 hover:text-[var(--brand-cloud)] focus-visible:text-[var(--brand-cloud)] focus-visible:outline-none"
-              >
-                {item.name}
+            {navItems.map((item) => {
+              const active = isActive(item.href);
+              const classes = `group relative whitespace-nowrap py-1 text-[0.8125rem] font-normal tracking-[0.02em] transition-colors duration-200 hover:text-[var(--brand-cloud)] focus-visible:text-[var(--brand-cloud)] focus-visible:outline-none ${
+                active ? "text-[var(--brand-cloud)]" : "text-[#a9b4cf]"
+              }`;
+              const underline = (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[var(--brand-electric-bright)] transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-[var(--brand-electric-bright)] transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-x-100 group-focus-visible:scale-x-100 ${
+                    active ? "scale-x-100" : "scale-x-0"
+                  }`}
                 />
-              </a>
-            ))}
+              );
+
+              return isRouteHref(item.href) ? (
+                <Link
+                  key={item.href + item.name}
+                  to={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={classes}
+                >
+                  {item.name}
+                  {underline}
+                </Link>
+              ) : (
+                <a
+                  key={item.href + item.name}
+                  href={item.href}
+                  className={classes}
+                >
+                  {item.name}
+                  {underline}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2.5">
             <div className="hidden min-[64rem]:block">{renderLangSwitch()}</div>
-            <a
-              href={primaryButton.href}
-              className="group hidden h-9 items-center gap-2 bg-[var(--brand-electric)] px-4 text-[0.8125rem] font-medium text-[var(--brand-cloud)] transition-all duration-200 hover:bg-[#1d4ed8] focus-visible:outline-none min-[64rem]:inline-flex"
-            >
-              <span>{primaryButton.text}</span>
-              <ArrowRight
-                className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </a>
+            {isRouteHref(primaryButton.href) ? (
+              <Link
+                to={primaryButton.href}
+                className="group hidden h-9 items-center gap-2 bg-[var(--brand-electric)] px-4 text-[0.8125rem] font-medium text-[var(--brand-cloud)] transition-all duration-200 hover:bg-[#1d4ed8] focus-visible:outline-none min-[64rem]:inline-flex"
+              >
+                <span>{primaryButton.text}</span>
+                <ArrowRight
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+              </Link>
+            ) : (
+              <a
+                href={primaryButton.href}
+                className="group hidden h-9 items-center gap-2 bg-[var(--brand-electric)] px-4 text-[0.8125rem] font-medium text-[var(--brand-cloud)] transition-all duration-200 hover:bg-[#1d4ed8] focus-visible:outline-none min-[64rem]:inline-flex"
+              >
+                <span>{primaryButton.text}</span>
+                <ArrowRight
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+              </a>
+            )}
             <button
               type="button"
               aria-label={open ? menuCloseLabel : menuOpenLabel}
@@ -160,28 +205,61 @@ export default function NavbarDrift({
         >
           <div className="overflow-hidden">
             <nav aria-label="Mobile" className="flex flex-col border-t border-white/10 pb-6 pt-2">
-              {navItems.map((item, i) => (
-                <a
-                  key={item.href + item.name}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between border-b border-white/10 py-4 font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] font-normal text-[var(--brand-cloud)] transition-colors hover:text-[var(--brand-electric-bright)]"
-                >
-                  <span>{item.name}</span>
-                  <span className="font-sans text-[0.6875rem] tabular-nums tracking-[0.14em] text-[#8d9ab8]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </a>
-              ))}
+              {navItems.map((item, i) => {
+                const active = isActive(item.href);
+                const mobileClasses = `flex items-center justify-between border-b border-white/10 py-4 font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] font-normal transition-colors hover:text-[var(--brand-electric-bright)] ${
+                  active ? "text-[var(--brand-electric-bright)]" : "text-[var(--brand-cloud)]"
+                }`;
+                const content = (
+                  <>
+                    <span>{item.name}</span>
+                    <span className="font-sans text-[0.6875rem] tabular-nums tracking-[0.14em] text-[#8d9ab8]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </>
+                );
+
+                return isRouteHref(item.href) ? (
+                  <Link
+                    key={item.href + item.name}
+                    to={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={mobileClasses}
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.href + item.name}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={mobileClasses}
+                  >
+                    {content}
+                  </a>
+                );
+              })}
               {onLangChange && <div className="mt-5">{renderLangSwitch(true)}</div>}
-              <a
-                href={primaryButton.href}
-                onClick={() => setOpen(false)}
-                className="btn-primary mt-3 w-full"
-              >
-                <span className="btn-label">{primaryButton.text}</span>
-                <ArrowRight className="size-4" strokeWidth={1.75} />
-              </a>
+              {isRouteHref(primaryButton.href) ? (
+                <Link
+                  to={primaryButton.href}
+                  onClick={() => setOpen(false)}
+                  className="btn-primary mt-3 w-full"
+                >
+                  <span className="btn-label">{primaryButton.text}</span>
+                  <ArrowRight className="size-4" strokeWidth={1.75} />
+                </Link>
+              ) : (
+                <a
+                  href={primaryButton.href}
+                  onClick={() => setOpen(false)}
+                  className="btn-primary mt-3 w-full"
+                >
+                  <span className="btn-label">{primaryButton.text}</span>
+                  <ArrowRight className="size-4" strokeWidth={1.75} />
+                </a>
+              )}
             </nav>
           </div>
         </div>

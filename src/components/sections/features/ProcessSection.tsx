@@ -12,6 +12,7 @@ type ProcessStep = {
 };
 
 type ProcessSectionProps = {
+  sectionNumber?: string;
   tag: string;
   title: string;
   description: string;
@@ -20,6 +21,7 @@ type ProcessSectionProps = {
 };
 
 export default function ProcessSection({
+  sectionNumber = "05",
   tag,
   title,
   description,
@@ -40,7 +42,7 @@ export default function ProcessSection({
           <div className="flex flex-col gap-5">
             <BlurReveal as="div" className="flex items-center gap-3">
               <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-[var(--brand-accent-ink)]">
-                05
+                {sectionNumber}
               </span>
               <span aria-hidden="true" className="h-px w-6 bg-border" />
               <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
