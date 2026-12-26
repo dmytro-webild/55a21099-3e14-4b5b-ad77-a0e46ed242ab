@@ -8,6 +8,7 @@ import WhyJoauraSection from "@/components/sections/about/WhyJoauraSection";
 import IndustriesSection from "@/components/sections/features/IndustriesSection";
 import ProcessSection from "@/components/sections/features/ProcessSection";
 import SelectedWorkSection from "@/components/sections/work/SelectedWorkSection";
+import PricingSection from "@/components/sections/pricing/PricingSection";
 import FinalCtaSection from "@/components/sections/contact/FinalCtaSection";
 import { LOGO_URL } from "@/components/Layout";
 import { useLanguage } from "@/utils/i18n";
@@ -129,8 +130,29 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="pricing" data-section="pricing">
+        <PricingSection
+          sectionNumber="07"
+          tag={t.pricing.tag}
+          title={t.pricing.title}
+          description={t.pricing.description}
+          includesLabel={t.pricing.includesLabel}
+          tiers={t.pricing.tiers}
+          scopeNote={t.pricing.scopeNote}
+          recurring={t.pricing.recurring}
+          cta={{
+            title: t.pricing.cta.title,
+            description: t.pricing.cta.description,
+            buttonText: t.pricing.cta.buttonText,
+            href: "/contact",
+          }}
+        />
+      </div>
+
       <div id="contact" data-section="contact">
         <FinalCtaSection
+          sectionNumber="08"
+          surface="dark"
           tag={t.cta.tag}
           title={t.cta.title}
           description={t.cta.description}

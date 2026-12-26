@@ -95,6 +95,7 @@ function LayoutShell() {
                 { text: t.nav.industries, href: "/industries" },
                 { text: t.nav.work, href: "/work" },
                 { text: t.nav.about, href: "/about" },
+                { text: t.pricing.navLabel, href: "/#pricing" },
                 { text: t.nav.contact, href: contactHref },
               ],
             },
