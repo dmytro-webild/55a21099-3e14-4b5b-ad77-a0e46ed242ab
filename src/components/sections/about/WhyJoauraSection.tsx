@@ -33,72 +33,73 @@ export default function WhyJoauraSection({
     <section
       data-drift="galaxy"
       aria-label={tag}
-      className="relative py-[var(--section-space)] text-foreground"
+      className="surface-light relative py-[var(--section-space)]"
     >
-      <div className="kit-card mx-auto flex w-[var(--container)] flex-col overflow-hidden">
-        <div className="flex flex-col gap-5 border-b border-border p-6 lg:flex-row lg:items-end lg:justify-between lg:p-10">
-          <div className="flex flex-col gap-4">
-            <BlurReveal
-              as="p"
-              className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-[var(--brand-violet-soft)]"
-            >
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
+        {/* Anchored left editorial column */}
+        <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
+          <BlurReveal as="div" className="flex items-center gap-3">
+            <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-[var(--brand-violet-ink)]">
+              03
+            </span>
+            <span aria-hidden="true" className="h-px w-6 bg-border" />
+            <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               {tag}
-            </BlurReveal>
-            <BlurReveal
-              as="h2"
-              words={title}
-              delay={0.05}
-              className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-normal"
-            />
-          </div>
+            </p>
+          </BlurReveal>
+          <BlurReveal
+            as="h2"
+            words={title}
+            delay={0.05}
+            className="max-w-[16ch] text-balance text-[length:var(--text-h1)] font-normal leading-[1.06]"
+          />
           <BlurReveal
             as="p"
             delay={0.14}
-            className="max-w-[28rem] text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground"
+            className="max-w-[26rem] text-balance text-[length:var(--text-body-lg)] leading-[1.65] text-muted-foreground"
           >
             {description}
           </BlurReveal>
+          <div aria-hidden="true" className="brand-rule mt-2 h-px w-24 opacity-80" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2">
+        {/* Clean numbered manifesto list — zero repetitive boxes */}
+        <div className="flex flex-col border-t border-border">
           {items.map((item, index) => {
             const Icon = ICONS[item.id] ?? Compass;
             const accentViolet = index === 1 || index === 2;
-            const borderClasses = [
-              index >= 1 ? "border-t border-border md:border-t-0" : "",
-              index >= 2 ? "md:border-t md:border-border" : "",
-              index % 2 === 1 ? "md:border-l md:border-border" : "",
-            ]
-              .filter(Boolean)
-              .join(" ");
 
             return (
               <BlurReveal
                 key={item.id}
                 as="article"
-                delay={(index % 2) * 0.08}
-                className={`group flex flex-col gap-5 p-6 transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--brand-electric)_6%,transparent)] lg:p-10 ${borderClasses}`}
+                delay={index * 0.06}
+                className="group grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5 border-b border-border py-8 transition-colors duration-300 hover:bg-black/[0.018] sm:grid-cols-[3.5rem_auto_minmax(0,1fr)] sm:gap-7 sm:py-10 lg:px-4"
               >
-                <div className="flex items-center justify-between">
-                  <div
-                    className={`flex size-10 items-center justify-center border ${
-                      accentViolet
-                        ? "border-[var(--brand-violet)]/50 bg-[var(--brand-violet)]/14 text-[var(--brand-violet-soft)]"
-                        : "border-[var(--brand-electric-bright)]/45 bg-[var(--brand-electric)]/14 text-[var(--brand-electric-bright)]"
-                    }`}
-                  >
-                    <Icon className="size-4.5" strokeWidth={1.6} />
-                  </div>
-                  <span className="text-[length:var(--text-label)] font-medium tracking-[var(--label-tracking)] text-muted-foreground">
-                    {`[ ${pad(index + 1)} ]`}
-                  </span>
+                <span className="hidden pt-1 text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-muted-foreground sm:block">
+                  {pad(index + 1)}
+                </span>
+
+                <div
+                  className={`flex size-11 shrink-0 items-center justify-center border transition-colors duration-300 ${
+                    accentViolet
+                      ? "border-[var(--brand-violet)]/35 text-[var(--brand-violet)] group-hover:border-[var(--brand-violet)] group-hover:bg-[var(--brand-violet)] group-hover:text-[var(--brand-cloud)]"
+                      : "border-[var(--brand-electric)]/35 text-[var(--brand-electric)] group-hover:border-[var(--brand-electric)] group-hover:bg-[var(--brand-electric)] group-hover:text-[var(--brand-cloud)]"
+                  }`}
+                >
+                  <Icon className="size-4.5" strokeWidth={1.6} />
                 </div>
 
-                <div className="flex flex-col gap-2.5 pt-2">
-                  <h3 className="text-[length:var(--text-h3)] font-normal text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="text-[length:var(--text-h3)] font-normal text-foreground">
+                      {item.title}
+                    </h3>
+                    <span className="text-[0.6875rem] tabular-nums tracking-[0.12em] text-muted-foreground sm:hidden">
+                      {pad(index + 1)}
+                    </span>
+                  </div>
+                  <p className="max-w-[36rem] text-balance text-[length:var(--text-body)] leading-[1.68] text-muted-foreground">
                     {item.description}
                   </p>
                 </div>

@@ -1,11 +1,4 @@
-import {
-  Briefcase,
-  Building2,
-  HardHat,
-  HeartPulse,
-  ShoppingBag,
-  UtensilsCrossed,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 
 type IndustryItem = {
@@ -24,15 +17,6 @@ type IndustriesSectionProps = {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-const ICONS: Record<string, typeof Briefcase> = {
-  professional: Briefcase,
-  realestate: Building2,
-  restaurants: UtensilsCrossed,
-  construction: HardHat,
-  healthcare: HeartPulse,
-  ecommerce: ShoppingBag,
-};
-
 export default function IndustriesSection({
   tag,
   title,
@@ -43,67 +27,73 @@ export default function IndustriesSection({
     <section
       data-drift="stars"
       aria-label={tag}
-      className="relative py-[var(--section-space)] text-foreground"
+      className="surface-dark relative border-t border-border py-[var(--section-space)]"
     >
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-8 lg:gap-10">
-        <div className="kit-card flex flex-col gap-5 p-6 lg:flex-row lg:items-end lg:justify-between lg:p-10">
-          <div className="flex flex-col gap-4">
-            <BlurReveal
-              as="p"
-              className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-[var(--brand-electric-bright)]"
-            >
-              {tag}
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-12">
+          <div className="flex flex-col gap-5">
+            <BlurReveal as="div" className="flex items-center gap-3">
+              <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-[var(--brand-accent-ink)]">
+                04
+              </span>
+              <span aria-hidden="true" className="h-px w-6 bg-border" />
+              <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                {tag}
+              </p>
             </BlurReveal>
             <BlurReveal
               as="h2"
               words={title}
               delay={0.05}
-              className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-normal"
+              className="max-w-[19ch] text-balance text-[length:var(--text-h1)] font-normal leading-[1.06]"
             />
           </div>
           <BlurReveal
             as="p"
             delay={0.14}
-            className="max-w-[28rem] text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground"
+            className="max-w-[28rem] text-balance text-[length:var(--text-body)] leading-[1.68] text-muted-foreground lg:justify-self-end"
           >
             {description}
           </BlurReveal>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {items.map((item, index) => {
-            const Icon = ICONS[item.id] ?? Briefcase;
-            return (
-              <BlurReveal
-                key={item.id}
-                as="article"
-                delay={(index % 3) * 0.06}
-                className="kit-card group flex h-full flex-col gap-5 p-6 transition-colors duration-300 hover:border-[var(--brand-electric-bright)]/55 lg:p-7"
+        {/* Editorial sector ledger — replaces repetitive icon card grid */}
+        <div className="flex flex-col border-t border-border">
+          {items.map((item, index) => (
+            <BlurReveal
+              key={item.id}
+              as="article"
+              delay={Math.min(index * 0.04, 0.24)}
+              className="group relative border-b border-border transition-colors duration-300 hover:bg-white/[0.025]"
+            >
+              <a
+                href="#contact"
+                className="grid grid-cols-1 items-baseline gap-3 py-7 md:grid-cols-[3.5rem_minmax(0,1.1fr)_minmax(0,1.5fr)_minmax(0,0.9fr)_auto] md:items-center md:gap-6 md:py-8 lg:px-4"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex size-10 items-center justify-center border border-border bg-[color-mix(in_srgb,var(--deep)_65%,transparent)] text-[var(--brand-electric-bright)] transition-colors duration-300 group-hover:border-[var(--brand-electric-bright)]/60 group-hover:text-foreground">
-                    <Icon className="size-4.5" strokeWidth={1.6} />
-                  </div>
-                  <span className="text-[length:var(--text-label)] font-medium tracking-[var(--label-tracking)] text-muted-foreground">
-                    {pad(index + 1)}
-                  </span>
-                </div>
+                <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-muted-foreground transition-colors duration-200 group-hover:text-[var(--brand-accent-ink)]">
+                  {pad(index + 1)}
+                </span>
 
-                <div className="flex flex-col gap-2.5">
-                  <h3 className="text-[length:var(--text-h3)] font-normal text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="text-balance text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
+                <h3 className="text-[length:var(--text-h3)] font-normal text-foreground transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-1">
+                  {item.title}
+                </h3>
 
-                <p className="mt-auto border-t border-border pt-4 text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] text-[var(--brand-violet-soft)]">
-                  {item.focus}
+                <p className="text-balance text-[length:var(--text-small)] leading-[1.62] text-muted-foreground">
+                  {item.description}
                 </p>
-              </BlurReveal>
-            );
-          })}
+
+                <span className="pt-1 text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-[var(--brand-violet-soft)] md:pt-0 md:text-right">
+                  {item.focus}
+                </span>
+
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="hidden size-4 text-muted-foreground transition-all duration-300 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--brand-accent-ink)] md:block"
+                  strokeWidth={1.6}
+                />
+              </a>
+            </BlurReveal>
+          ))}
         </div>
       </div>
     </section>
