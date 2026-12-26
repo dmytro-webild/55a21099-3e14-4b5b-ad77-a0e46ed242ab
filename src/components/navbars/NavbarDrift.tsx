@@ -22,9 +22,12 @@ type NavbarDriftProps = {
   className?: string;
 };
 
+const DEFAULT_LOGO_URL =
+  "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/site/326ffb10-7bad-4169-bbe2-8dadf4f2282b.jpg";
+
 export default function NavbarDrift({
   brand = "Joaura",
-  logoSrc,
+  logoSrc = DEFAULT_LOGO_URL,
   navItems = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
@@ -116,13 +119,15 @@ export default function NavbarDrift({
             className="flex shrink-0 items-center gap-2.5 text-[var(--brand-cloud)] focus-visible:outline-none"
           >
             {logoSrc ? (
-              <img
-                src={logoSrc}
-                alt={brand}
-                loading="eager"
-                decoding="async"
-                className="h-[1.75rem] w-auto max-w-[9.5rem] object-contain"
-              />
+              <span className="flex h-[1.75rem] items-center overflow-hidden sm:h-[2rem]">
+                <img
+                  src={logoSrc}
+                  alt={brand}
+                  loading="eager"
+                  decoding="async"
+                  className="h-[2.7rem] w-auto max-w-none shrink-0 object-contain opacity-95 mix-blend-screen contrast-[1.3] invert sm:h-[3.1rem]"
+                />
+              </span>
             ) : (
               <span className="font-[family-name:var(--font-heading)] text-[1.125rem] font-medium uppercase tracking-[0.12em]">
                 {brand}
