@@ -46,6 +46,24 @@ export type WorkProject = {
   mockupType: "legal" | "commerce" | "automation" | "healthcare";
 };
 
+export type PricingTierCopy = {
+  id: string;
+  title: string;
+  pricePrefix?: string;
+  price: string;
+  currency?: string;
+  description: string;
+  features: string[];
+  linkText: string;
+  serviceOption: string;
+};
+
+export type RecurringServiceCopy = {
+  id: string;
+  title: string;
+  description: string;
+};
+
 export type SiteCopy = {
   loaderLabel: string;
   nav: {
@@ -120,6 +138,27 @@ export type SiteCopy = {
     modalCta: string;
     automationNodes: [string, string, string];
     projects: WorkProject[];
+  };
+  pricing: {
+    navLabel: string;
+    tag: string;
+    title: string;
+    description: string;
+    includesLabel: string;
+    tiers: PricingTierCopy[];
+    scopeNote: string;
+    recurring: {
+      tag: string;
+      title: string;
+      description: string;
+      planLabel: string;
+      items: RecurringServiceCopy[];
+    };
+    cta: {
+      title: string;
+      description: string;
+      buttonText: string;
+    };
   };
   cta: {
     tag: string;
@@ -456,6 +495,127 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           mockupType: "healthcare",
         },
       ],
+    },
+    pricing: {
+      navLabel: "Pricing",
+      tag: "Pricing",
+      title: "Transparent investment aligned with lasting value.",
+      description:
+        "Clear starting points in CAD designed for businesses seeking thoughtful strategy, disciplined engineering, and dependable execution.",
+      includesLabel: "Key deliverables",
+      tiers: [
+        {
+          id: "website-development",
+          title: "Website Development",
+          pricePrefix: "Starting at",
+          price: "$1,500",
+          currency: "CAD",
+          description:
+            "A refined, fast digital foundation tailored to communicate your brand clearly and convert visitors.",
+          features: [
+            "Custom website design",
+            "Responsive development",
+            "Essential SEO setup",
+            "Contact form integration",
+            "Launch support",
+          ],
+          linkText: "Inquire about websites",
+          serviceOption: "Website Development",
+        },
+        {
+          id: "ecommerce-development",
+          title: "E-commerce Development",
+          pricePrefix: "Starting at",
+          price: "$3,000",
+          currency: "CAD",
+          description:
+            "A dependable online store crafted for seamless browsing, straightforward management, and confident checkout.",
+          features: [
+            "Custom online store",
+            "Product and collection setup",
+            "Payment integration",
+            "Responsive shopping experience",
+            "Essential SEO setup",
+          ],
+          linkText: "Inquire about e-commerce",
+          serviceOption: "E-Commerce",
+        },
+        {
+          id: "ai-integration-automation",
+          title: "AI Integration & Automation",
+          pricePrefix: "Starting at",
+          price: "$750",
+          currency: "CAD",
+          description:
+            "Practical AI and workflow automation integrated directly into the tools your team already relies on.",
+          features: [
+            "AI-powered business solutions",
+            "Chatbot integration",
+            "Workflow automation",
+            "Business process improvements",
+            "Integration with relevant tools",
+          ],
+          linkText: "Inquire about AI solutions",
+          serviceOption: "AI Integration & Automation",
+        },
+        {
+          id: "custom-software-ai-applications",
+          title: "Custom Software & AI Applications",
+          price: "Custom pricing",
+          description:
+            "End-to-end digital platforms and intelligent applications architected around your operational requirements.",
+          features: [
+            "Tailored application development",
+            "Backend and API development",
+            "AI-powered functionality",
+            "Cloud deployment",
+            "Ongoing technical support",
+          ],
+          linkText: "Discuss custom software",
+          serviceOption: "Custom Software",
+        },
+      ],
+      scopeNote:
+        "All prices are listed in CAD. Final pricing depends on project complexity, scope, and specific requirements.",
+      recurring: {
+        tag: "Optional Recurring Services",
+        title: "Ongoing care after launch.",
+        description:
+          "Keep your website, infrastructure, and intelligent workflows reliable and evolving alongside your business.",
+        planLabel: "Custom monthly plans",
+        items: [
+          {
+            id: "website-maintenance",
+            title: "Website maintenance and support",
+            description:
+              "Regular updates, content adjustments, performance checks, and responsive technical assistance.",
+          },
+          {
+            id: "hosting-management",
+            title: "Hosting and technical management",
+            description:
+              "Reliable deployment oversight, security monitoring, backups, and infrastructure upkeep.",
+          },
+          {
+            id: "ai-monitoring",
+            title: "AI system monitoring and optimization",
+            description:
+              "Ongoing evaluation, prompt and model refinement, and quality tuning for deployed AI features.",
+          },
+          {
+            id: "automation-maintenance",
+            title: "Automation maintenance",
+            description:
+              "API health checks, workflow troubleshooting, and updates as your connected tools evolve.",
+          },
+        ],
+      },
+      cta: {
+        title: "Need a tailored proposal for your project?",
+        description:
+          "Share your goals and scope, and we will prepare a clear, transparent quote in CAD aligned with what your business needs.",
+        buttonText: "Request a Custom Quote",
+      },
     },
     cta: {
       tag: "Final Step",
@@ -797,6 +957,127 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           mockupType: "healthcare",
         },
       ],
+    },
+    pricing: {
+      navLabel: "Tarifs",
+      tag: "Tarification",
+      title: "Un investissement transparent, pensé pour la valeur durable.",
+      description:
+        "Des repères clairs en CAD pour les entreprises qui recherchent une stratégie réfléchie, une ingénierie rigoureuse et une exécution fiable.",
+      includesLabel: "Livrables inclus",
+      tiers: [
+        {
+          id: "website-development",
+          title: "Développement Web",
+          pricePrefix: "À partir de",
+          price: "1 500 $",
+          currency: "CAD",
+          description:
+            "Une base numérique rapide et soignée pour présenter clairement votre marque et convertir vos visiteurs.",
+          features: [
+            "Design de site web sur mesure",
+            "Développement responsive",
+            "Configuration SEO essentielle",
+            "Intégration de formulaire de contact",
+            "Accompagnement au lancement",
+          ],
+          linkText: "Discuter d'un site web",
+          serviceOption: "Développement Web",
+        },
+        {
+          id: "ecommerce-development",
+          title: "Développement E-commerce",
+          pricePrefix: "À partir de",
+          price: "3 000 $",
+          currency: "CAD",
+          description:
+            "Une boutique en ligne fiable, conçue pour une navigation fluide, une gestion simple et un paiement serein.",
+          features: [
+            "Boutique en ligne sur mesure",
+            "Configuration des produits et collections",
+            "Intégration des paiements",
+            "Expérience d'achat responsive",
+            "Configuration SEO essentielle",
+          ],
+          linkText: "Discuter d'un projet e-commerce",
+          serviceOption: "Commerce en ligne",
+        },
+        {
+          id: "ai-integration-automation",
+          title: "Intégration IA & Automatisation",
+          pricePrefix: "À partir de",
+          price: "750 $",
+          currency: "CAD",
+          description:
+            "Des solutions IA et des automatisations pratiques intégrées directement aux outils que votre équipe utilise déjà.",
+          features: [
+            "Solutions d'affaires propulsées par l'IA",
+            "Intégration de chatbot",
+            "Automatisation des workflows",
+            "Amélioration des processus d'affaires",
+            "Intégration avec vos outils existants",
+          ],
+          linkText: "Discuter de solutions IA",
+          serviceOption: "Intégration IA & Automatisation",
+        },
+        {
+          id: "custom-software-ai-applications",
+          title: "Logiciels sur mesure & Applications IA",
+          price: "Sur mesure",
+          description:
+            "Des plateformes numériques et applications intelligentes conçues de bout en bout autour de vos exigences opérationnelles.",
+          features: [
+            "Développement d'applications sur mesure",
+            "Développement backend et API",
+            "Fonctionnalités propulsées par l'IA",
+            "Déploiement infonuagique",
+            "Soutien technique continu",
+          ],
+          linkText: "Discuter d'un logiciel sur mesure",
+          serviceOption: "Logiciels sur mesure",
+        },
+      ],
+      scopeNote:
+        "Tous les prix sont affichés en CAD. Le tarif final dépend de la complexité, de la portée et des exigences spécifiques du projet.",
+      recurring: {
+        tag: "Services récurrents optionnels",
+        title: "Un suivi continu après le lancement.",
+        description:
+          "Assurez la fiabilité et l'évolution de votre site web, de votre infrastructure et de vos automatisations intelligentes.",
+        planLabel: "Forfaits mensuels sur mesure",
+        items: [
+          {
+            id: "website-maintenance",
+            title: "Maintenance et soutien de site web",
+            description:
+              "Mises à jour régulières, ajustements de contenu, suivi des performances et assistance technique réactive.",
+          },
+          {
+            id: "hosting-management",
+            title: "Hébergement et gestion technique",
+            description:
+              "Supervision fiable du déploiement, surveillance de sécurité, sauvegardes et gestion de l'infrastructure.",
+          },
+          {
+            id: "ai-monitoring",
+            title: "Suivi et optimisation des systèmes IA",
+            description:
+              "Évaluation continue, affinement des modèles et ajustement qualité des fonctionnalités IA déployées.",
+          },
+          {
+            id: "automation-maintenance",
+            title: "Maintenance des automatisations",
+            description:
+              "Vérification des API, résolution d'incidents et adaptations au fil de l'évolution de vos outils connectés.",
+          },
+        ],
+      },
+      cta: {
+        title: "Besoin d'une proposition adaptée à votre projet ?",
+        description:
+          "Présentez-nous vos objectifs et votre portée afin de recevoir un devis clair et transparent en CAD.",
+        buttonText: "Demander un devis sur mesure",
+      },
     },
     cta: {
       tag: "Dernière étape",
