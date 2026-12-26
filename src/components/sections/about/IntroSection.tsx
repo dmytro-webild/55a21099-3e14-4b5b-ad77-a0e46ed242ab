@@ -111,7 +111,7 @@ export default function IntroSection({
                 return (
                   <div
                     key={node.label}
-                    className="group flex items-start gap-4 border-b border-border py-5 transition-colors duration-200 hover:bg-black/[0.02]"
+                    className="group -mx-3 flex items-start gap-4 border-b border-border px-3 py-5 transition-colors duration-200 hover:bg-black/[0.022]"
                   >
                     <div
                       className={`mt-0.5 flex size-9 shrink-0 items-center justify-center border transition-colors duration-200 ${

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 
 type ProcessStep = {
@@ -17,6 +18,8 @@ type ProcessSectionProps = {
   title: string;
   description: string;
   deliverablesLabel: string;
+  prevLabel?: string;
+  nextLabel?: string;
   steps: ProcessStep[];
 };
 
@@ -26,6 +29,8 @@ export default function ProcessSection({
   title,
   description,
   deliverablesLabel,
+  prevLabel = "Previous step",
+  nextLabel = "Next step",
   steps,
 }: ProcessSectionProps) {
   const [active, setActive] = useState(0);
@@ -124,7 +129,7 @@ export default function ProcessSection({
               >
                 <div className="flex flex-col gap-5">
                   <span className="text-[length:var(--text-label)] font-medium tabular-nums uppercase tracking-[var(--label-tracking)] text-[var(--brand-violet-ink)]">
-                    {`${current.step} / 0${steps.length}`}
+                    {`${current.step} / ${String(steps.length).padStart(2, "0")}`}
                   </span>
                   <h3 className="text-[length:var(--text-h2)] font-normal text-foreground">
                     {current.title}
@@ -132,6 +137,26 @@ export default function ProcessSection({
                   <p className="max-w-[40rem] text-[length:var(--text-body-lg)] leading-[1.68] text-muted-foreground">
                     {current.summary}
                   </p>
+                  <div className="mt-4 flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label={prevLabel}
+                      disabled={active === 0}
+                      onClick={() => setActive((v) => Math.max(0, v - 1))}
+                      className="flex size-10 cursor-pointer items-center justify-center border border-border text-foreground transition-colors duration-200 hover:border-[var(--brand-electric)] hover:text-[var(--brand-accent-ink)] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-border disabled:hover:text-foreground"
+                    >
+                      <ArrowLeft className="size-4" strokeWidth={1.6} />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={nextLabel}
+                      disabled={active === steps.length - 1}
+                      onClick={() => setActive((v) => Math.min(steps.length - 1, v + 1))}
+                      className="flex size-10 cursor-pointer items-center justify-center border border-border text-foreground transition-colors duration-200 hover:border-[var(--brand-electric)] hover:text-[var(--brand-accent-ink)] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-border disabled:hover:text-foreground"
+                    >
+                      <ArrowRight className="size-4" strokeWidth={1.6} />
+                    </button>
+                  </div>
                 </div>
 
                 <div className="border-l border-border pl-12 pt-1">

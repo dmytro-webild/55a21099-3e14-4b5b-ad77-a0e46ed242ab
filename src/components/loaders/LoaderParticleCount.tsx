@@ -6,6 +6,7 @@ import { driftCount } from "@/components/kit/driftStats";
 
 type LoaderParticleCountProps = {
   brand?: string;
+  logoSrc?: string;
   label?: string;
   count?: number;
   introDelay?: number;
@@ -15,7 +16,7 @@ type LoaderParticleCountProps = {
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 let hasPlayedIntro = false;
 
-export default function LoaderParticleCount({ brand = "Joaura", label = "Particles live", count, introDelay = 1.4, onComplete }: LoaderParticleCountProps) {
+export default function LoaderParticleCount({ brand = "Joaura", logoSrc, label = "Particles live", count, introDelay = 1.4, onComplete }: LoaderParticleCountProps) {
   const reduce = useReducedMotion();
   const [done, setDone] = useState(hasPlayedIntro);
   const numRef = useRef<HTMLParagraphElement>(null);
@@ -68,16 +69,19 @@ export default function LoaderParticleCount({ brand = "Joaura", label = "Particl
         className="mx-auto flex h-full w-[var(--container)] flex-col justify-between py-7"
       >
         <div className="flex items-center gap-2.5 text-[length:var(--text-body)]">
-          <svg viewBox="0 0 18 18" className="size-[18px]">
-            <g fill="currentColor">
-              <circle cx="9" cy="2.2" r="1.3" />
-              <circle cx="15.8" cy="9" r="1.3" />
-              <circle cx="9" cy="15.8" r="1.3" />
-              <circle cx="2.2" cy="9" r="1.3" />
-              <circle cx="9" cy="9" r="1.6" />
-            </g>
-          </svg>
-          <p>{brand}</p>
+          {logoSrc ? (
+            <img
+              src={logoSrc}
+              alt={brand}
+              loading="eager"
+              decoding="async"
+              className="h-[1.75rem] w-auto max-w-[9.5rem] object-contain"
+            />
+          ) : (
+            <p className="font-[family-name:var(--font-heading)] text-[1.125rem] font-medium uppercase tracking-[0.12em]">
+              {brand}
+            </p>
+          )}
         </div>
         <div className="grid gap-1.5">
           <p ref={numRef} className="border-l border-muted-foreground pl-3.5 text-[length:var(--text-display)] font-light tabular-nums leading-none tracking-[-0.035em]">

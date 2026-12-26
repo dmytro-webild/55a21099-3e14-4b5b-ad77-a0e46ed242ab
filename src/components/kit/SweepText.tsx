@@ -8,7 +8,7 @@ import { twMerge } from "tailwind-merge";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const BASE = "color-mix(in srgb, var(--foreground) 24%, var(--background))";
-const BAND = "color-mix(in srgb, var(--foreground) 8%, var(--background))";
+const BAND = "color-mix(in srgb, var(--brand-electric) 62%, var(--foreground))";
 const BAND_WIDTH = 8;
 
 type SweepTextProps = {

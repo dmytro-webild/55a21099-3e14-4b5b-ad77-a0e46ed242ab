@@ -9,16 +9,30 @@ import IndustriesSection from "@/components/sections/features/IndustriesSection"
 import ProcessSection from "@/components/sections/features/ProcessSection";
 import SelectedWorkSection from "@/components/sections/work/SelectedWorkSection";
 import FinalCtaSection from "@/components/sections/contact/FinalCtaSection";
+import { LOGO_URL } from "@/components/Layout";
 import { useLanguage } from "@/utils/i18n";
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
 
   useEffect(() => {
-    document.title =
+    const title =
       lang === "fr"
         ? "Joaura | Expériences numériques et solutions intelligentes"
         : "Joaura | Digital Experiences & Intelligent Solutions";
+    const description =
+      lang === "fr"
+        ? "Joaura est une agence numérique et IA établie à Montréal et Toronto, spécialisée en design web, commerce en ligne, automatisation IA et logiciels sur mesure."
+        : "Joaura is a digital and AI technology agency based in Montréal and Toronto specializing in website design, e-commerce, AI automation, and custom software.";
+    document.title = title;
+    const setMeta = (selector: string, content: string) => {
+      document.querySelector(selector)?.setAttribute("content", content);
+    };
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
   }, [lang]);
 
   return (
@@ -27,6 +41,7 @@ export default function HomePage() {
       <ParticleDriftStage variant="signal" />
       <LoaderParticleCount
         brand="Joaura"
+        logoSrc={LOGO_URL}
         label={t.loaderLabel}
         introDelay={0.9}
       />
@@ -40,6 +55,7 @@ export default function HomePage() {
           primaryButton={{ text: t.hero.primaryCta, href: "/contact" }}
           secondaryButton={{ text: t.hero.secondaryCta, href: "/services" }}
           scrollCue={t.hero.scrollCue}
+          locationLine={t.hero.locationLine}
           introDelay={0.95}
         />
       </div>
@@ -90,6 +106,8 @@ export default function HomePage() {
           title={t.process.title}
           description={t.process.description}
           deliverablesLabel={t.process.deliverablesLabel}
+          prevLabel={t.process.prevLabel}
+          nextLabel={t.process.nextLabel}
           steps={t.process.steps}
         />
       </div>
@@ -106,6 +124,7 @@ export default function HomePage() {
           highlightsLabel={t.work.highlightsLabel}
           capabilitiesLabel={t.work.capabilitiesLabel}
           modalCta={t.work.modalCta}
+          automationNodes={t.work.automationNodes}
           projects={t.work.projects}
         />
       </div>

@@ -74,8 +74,14 @@ export default function WhyJoauraSection({
                 key={item.id}
                 as="article"
                 delay={index * 0.06}
-                className="group grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5 border-b border-border py-8 transition-colors duration-300 hover:bg-black/[0.018] sm:grid-cols-[3.5rem_auto_minmax(0,1fr)] sm:gap-7 sm:py-10 lg:px-4"
+                className="group relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-5 border-b border-border py-8 transition-colors duration-300 hover:bg-black/[0.018] sm:grid-cols-[3.5rem_auto_minmax(0,1fr)] sm:gap-7 sm:py-10 lg:px-4"
               >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-[2px] origin-top scale-y-0 transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100 ${
+                    accentViolet ? "bg-[var(--brand-violet)]" : "bg-[var(--brand-electric)]"
+                  }`}
+                />
                 <span className="hidden pt-1 text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-muted-foreground sm:block">
                   {pad(index + 1)}
                 </span>

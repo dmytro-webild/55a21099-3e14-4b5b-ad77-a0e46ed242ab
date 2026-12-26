@@ -33,7 +33,9 @@ function ServiceVisual({ id }: { id: string }) {
             <span className="size-1.5 rounded-full bg-white/25" />
             <span className="size-1.5 rounded-full bg-[var(--brand-electric-bright)]" />
           </div>
-          <div className="h-px w-20 bg-white/20" />
+          <span className="text-[0.5625rem] font-medium uppercase tracking-[0.14em] text-white/35">
+            UI · CMS · SEO
+          </span>
         </div>
         <div className="grid grid-cols-[1.45fr_1fr] items-end gap-5 pt-4">
           <div className="flex flex-col gap-2.5">
@@ -57,7 +59,13 @@ function ServiceVisual({ id }: { id: string }) {
         aria-hidden="true"
         className="relative flex h-44 w-full flex-col justify-between overflow-hidden border border-border bg-[var(--brand-navy-deep)] p-5 transition-colors duration-300 group-hover:border-white/20"
       >
-        <div className="grid h-full grid-cols-3 gap-3">
+        <div className="flex items-center justify-between pb-3">
+          <span className="h-1.5 w-12 bg-white/20" />
+          <span className="text-[0.5625rem] font-medium uppercase tracking-[0.14em] text-white/35">
+            CHECKOUT · ERP
+          </span>
+        </div>
+        <div className="grid flex-1 grid-cols-3 gap-3">
           {[0, 1, 2].map((idx) => (
             <div
               key={idx}
@@ -68,7 +76,7 @@ function ServiceVisual({ id }: { id: string }) {
               }`}
             >
               <div
-                className={`h-16 w-full ${
+                className={`flex-1 ${
                   idx === 1
                     ? "bg-[linear-gradient(160deg,rgba(124,58,237,0.32),rgba(7,11,24,0.6))]"
                     : "bg-white/[0.06]"
@@ -91,42 +99,49 @@ function ServiceVisual({ id }: { id: string }) {
     return (
       <div
         aria-hidden="true"
-        className="relative flex h-44 w-full items-center justify-center overflow-hidden border border-border bg-[var(--brand-navy-deep)] p-5 transition-colors duration-300 group-hover:border-white/20"
+        className="relative flex h-44 w-full flex-col justify-between overflow-hidden border border-border bg-[var(--brand-navy-deep)] p-5 transition-colors duration-300 group-hover:border-white/20"
       >
-        <div className="relative flex h-24 w-full max-w-[20rem] items-center justify-center px-3">
-          <span className={`relative ${nodeBase} border-[var(--brand-electric-bright)]`}>
-            <span className="size-1.5 rounded-full bg-[var(--brand-electric-bright)]" />
+        <div className="flex items-center justify-end">
+          <span className="text-[0.5625rem] font-medium uppercase tracking-[0.14em] text-white/35">
+            API · LLM · WORKFLOW
           </span>
-          <div className="h-px flex-1 bg-white/20" />
+        </div>
+        <div className="flex flex-1 items-center justify-center">
+          <div className="relative flex h-24 w-full max-w-[20rem] items-center justify-center px-3">
+            <span className={`relative ${nodeBase} border-[var(--brand-electric-bright)]`}>
+              <span className="size-1.5 rounded-full bg-[var(--brand-electric-bright)]" />
+            </span>
+            <div className="h-px flex-1 bg-white/20" />
 
-          <div className="relative flex size-24 shrink-0 items-center justify-center">
-            <div className="pointer-events-none absolute size-[3.375rem] rotate-45 border border-[var(--brand-violet-soft)]/55 transition-transform duration-700 ease-[var(--ease-out)] group-hover:rotate-[135deg]" />
-            <span
-              className={`absolute left-[calc(50%-2.375rem)] top-1/2 -translate-x-1/2 -translate-y-1/2 ${nodeBase} border-[var(--brand-electric-bright)]`}
-            >
-              <span className="size-1.5 rounded-full bg-[var(--brand-electric-bright)]" />
-            </span>
-            <span
-              className={`absolute left-1/2 top-[calc(50%-2.375rem)] -translate-x-1/2 -translate-y-1/2 ${nodeBase} border-[var(--brand-violet-soft)]`}
-            >
-              <span className="size-1.5 rounded-full bg-[var(--brand-violet-soft)]" />
-            </span>
-            <span
-              className={`absolute left-1/2 top-[calc(50%+2.375rem)] -translate-x-1/2 -translate-y-1/2 ${nodeBase} border-[var(--brand-violet)]`}
-            >
-              <span className="size-1.5 rounded-full bg-[var(--brand-violet)]" />
-            </span>
-            <span
-              className={`absolute left-[calc(50%+2.375rem)] top-1/2 -translate-x-1/2 -translate-y-1/2 ${nodeBase} border-[var(--brand-electric-bright)]`}
-            >
-              <span className="size-1.5 rounded-full bg-[var(--brand-electric-bright)]" />
+            <div className="relative flex size-24 shrink-0 items-center justify-center">
+              <div className="pointer-events-none absolute size-[3.375rem] rotate-45 border border-[var(--brand-violet-soft)]/55 transition-transform duration-700 ease-[var(--ease-out)] group-hover:rotate-[135deg]" />
+              <span
+                className={`absolute left-[calc(50%-2.375rem)] top-1/2 -translate-x-1/2 -translate-y-1/2 ${nodeBase} border-[var(--brand-electric-bright)]`}
+              >
+                <span className="size-1.5 rounded-full bg-[var(--brand-electric-bright)]" />
+              </span>
+              <span
+                className={`absolute left-1/2 top-[calc(50%-2.375rem)] -translate-x-1/2 -translate-y-1/2 ${nodeBase} border-[var(--brand-violet-soft)]`}
+              >
+                <span className="size-1.5 rounded-full bg-[var(--brand-violet-soft)]" />
+              </span>
+              <span
+                className={`absolute left-1/2 top-[calc(50%+2.375rem)] -translate-x-1/2 -translate-y-1/2 ${nodeBase} border-[var(--brand-violet)]`}
+              >
+                <span className="size-1.5 rounded-full bg-[var(--brand-violet)]" />
+              </span>
+              <span
+                className={`absolute left-[calc(50%+2.375rem)] top-1/2 -translate-x-1/2 -translate-y-1/2 ${nodeBase} border-[var(--brand-electric-bright)]`}
+              >
+                <span className="size-1.5 rounded-full bg-[var(--brand-electric-bright)]" />
+              </span>
+            </div>
+
+            <div className="h-px flex-1 bg-white/20" />
+            <span className={`relative ${nodeBase} border-white/75`}>
+              <span className="size-1.5 rounded-full bg-white" />
             </span>
           </div>
-
-          <div className="h-px flex-1 bg-white/20" />
-          <span className={`relative ${nodeBase} border-white/75`}>
-            <span className="size-1.5 rounded-full bg-white" />
-          </span>
         </div>
       </div>
     );
@@ -137,15 +152,20 @@ function ServiceVisual({ id }: { id: string }) {
       aria-hidden="true"
       className="relative flex h-44 w-full flex-col justify-between overflow-hidden border border-border bg-[var(--brand-navy-deep)] p-5 transition-colors duration-300 group-hover:border-white/20"
     >
-      <div className="grid h-full grid-cols-[4.75rem_1fr] gap-3.5">
+      <div className="flex items-center justify-end pb-2.5">
+        <span className="text-[0.5625rem] font-medium uppercase tracking-[0.14em] text-white/35">
+          API · PORTAL · CLOUD
+        </span>
+      </div>
+      <div className="grid flex-1 grid-cols-[4.75rem_1fr] gap-3.5">
         <div className="flex flex-col gap-2.5 border border-white/10 bg-white/[0.02] p-2.5">
           <div className="h-1.5 w-full bg-[var(--brand-electric-bright)]" />
           <div className="h-1.5 w-4/5 bg-white/18" />
           <div className="h-1.5 w-3/5 bg-white/14" />
           <div className="h-1.5 w-4/5 bg-white/12" />
         </div>
-        <div className="flex flex-col justify-between border border-white/10 bg-white/[0.02] p-3.5">
-          <div className="flex h-16 items-end gap-2">
+        <div className="flex flex-col justify-between border border-white/10 bg-white/[0.02] p-3">
+          <div className="flex h-14 items-end gap-2">
             {[36, 58, 44, 78, 62, 92, 70].map((h, i) => (
               <div
                 key={i}
@@ -160,7 +180,7 @@ function ServiceVisual({ id }: { id: string }) {
               />
             ))}
           </div>
-          <div className="flex items-center justify-between border-t border-white/10 pt-2.5">
+          <div className="flex items-center justify-between border-t border-white/10 pt-2">
             <div className="h-1.5 w-20 bg-white/25" />
             <div className="h-1.5 w-10 bg-[var(--brand-electric-bright)]/75" />
           </div>
@@ -226,8 +246,12 @@ export default function ServicesSection({
                 key={item.id}
                 as="article"
                 delay={(index % 2) * 0.08}
-                className={`group flex h-full flex-col gap-7 py-9 transition-colors duration-300 hover:bg-white/[0.02] md:p-9 lg:p-11 ${cellBorders}`}
+                className={`group relative flex h-full flex-col gap-7 py-9 transition-colors duration-300 hover:bg-white/[0.02] md:p-9 lg:p-11 ${cellBorders}`}
               >
+                <span
+                  aria-hidden="true"
+                  className="brand-rule pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-[var(--brand-accent-ink)]">
                     {pad(index + 1)}
