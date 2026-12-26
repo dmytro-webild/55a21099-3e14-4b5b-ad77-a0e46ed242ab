@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, MapPin } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
 
@@ -29,6 +29,9 @@ type FinalCtaSectionProps = {
   errorSend: string;
   retryText: string;
 };
+
+const fieldClass =
+  "h-12 w-full border border-input bg-white px-4 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-[var(--brand-electric)] focus:outline-none";
 
 export default function FinalCtaSection({
   tag,
@@ -76,113 +79,116 @@ export default function FinalCtaSection({
     <section
       data-drift="hero"
       aria-label={tag}
-      className="relative py-[var(--section-space)] text-foreground"
+      className="surface-light relative py-[var(--section-space)]"
     >
-      <div className="mx-auto w-[var(--container)] border border-border bg-[color-mix(in_srgb,var(--background)_84%,transparent)] backdrop-blur-[18px]">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div className="relative flex flex-col justify-between gap-10 border-b border-border p-6 lg:border-b-0 lg:border-r lg:p-12">
-            <div className="flex flex-col gap-5">
-              <BlurReveal
-                as="p"
-                className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-[var(--brand-electric-bright)]"
-              >
-                {tag}
-              </BlurReveal>
-              <BlurReveal
-                as="h2"
-                words={title}
-                delay={0.05}
-                className="max-w-[14ch] text-balance text-[length:var(--text-h1)] font-normal leading-[1.04]"
-              />
-              <BlurReveal
-                as="p"
-                delay={0.14}
-                className="max-w-[28rem] text-balance text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground"
-              >
-                {description}
-              </BlurReveal>
-            </div>
-
-            <div className="flex flex-col gap-3 border-t border-border pt-6">
-              <div aria-hidden="true" className="brand-rule mb-2 h-px w-24 opacity-80" />
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-20">
+        <div className="flex flex-col justify-between gap-12">
+          <div className="flex flex-col gap-6">
+            <BlurReveal as="div" className="flex items-center gap-3">
+              <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-[var(--brand-accent-ink)]">
+                07
+              </span>
+              <span aria-hidden="true" className="h-px w-6 bg-border" />
               <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                {locationLabel}
+                {tag}
               </p>
-              <div className="flex items-center gap-2 text-[length:var(--text-body)] text-foreground">
-                <MapPin className="size-4 text-[var(--brand-electric-bright)]" strokeWidth={1.6} />
-                <span>{locations}</span>
-              </div>
-            </div>
+            </BlurReveal>
+            <BlurReveal
+              as="h2"
+              words={title}
+              delay={0.05}
+              className="max-w-[14ch] text-balance text-[length:var(--text-h1)] font-normal leading-[1.04]"
+            />
+            <BlurReveal
+              as="p"
+              delay={0.14}
+              className="max-w-[28rem] text-balance text-[length:var(--text-body-lg)] leading-[1.66] text-muted-foreground"
+            >
+              {description}
+            </BlurReveal>
           </div>
 
-          <div className="p-6 lg:p-12">
-            <h3 className="mb-6 text-[length:var(--text-h3)] font-normal text-foreground">
-              {formTitle}
-            </h3>
+          <div className="flex flex-col gap-3 border-t border-border pt-7">
+            <div aria-hidden="true" className="brand-rule mb-2 h-px w-24 opacity-80" />
+            <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              {locationLabel}
+            </p>
+            <div className="flex items-center gap-2.5 text-[length:var(--text-body)] font-medium text-foreground">
+              <MapPin className="size-4 text-[var(--brand-electric)]" strokeWidth={1.7} />
+              <span>{locations}</span>
+            </div>
+          </div>
+        </div>
 
-            {form.sent ? (
-              <div
-                role="status"
-                className="flex flex-col items-start gap-4 border border-[var(--brand-electric-bright)]/45 bg-[var(--brand-electric)]/10 p-6"
-              >
-                <CheckCircle2 className="size-6 text-[var(--brand-electric-bright)]" strokeWidth={1.6} />
-                <p className="text-[length:var(--text-body-lg)] leading-[1.55] text-foreground">
-                  {successText}
-                </p>
+        <div className="lg:border-l lg:border-border lg:pl-16">
+          <h3 className="mb-8 text-[length:var(--text-h3)] font-normal text-foreground">
+            {formTitle}
+          </h3>
+
+          {form.sent ? (
+            <div
+              role="status"
+              className="flex flex-col items-start gap-4 border border-[var(--brand-electric)]/35 bg-[var(--brand-electric)]/[0.06] p-7"
+            >
+              <CheckCircle2 className="size-6 text-[var(--brand-electric)]" strokeWidth={1.7} />
+              <p className="text-[length:var(--text-body-lg)] leading-[1.6] text-foreground">
+                {successText}
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+              {form.honeypot}
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <label className="flex flex-col gap-2">
+                  <span className="text-[length:var(--text-label)] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                    {nameLabel}
+                  </span>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder={namePlaceholder}
+                    className={fieldClass}
+                  />
+                </label>
+
+                <label className="flex flex-col gap-2">
+                  <span className="text-[length:var(--text-label)] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                    {emailLabel}
+                  </span>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder={emailPlaceholder}
+                    className={fieldClass}
+                  />
+                </label>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-                {form.honeypot}
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <label className="flex flex-col gap-2">
-                    <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                      {nameLabel}
-                    </span>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      placeholder={namePlaceholder}
-                      className="h-11 w-full border border-input bg-[color-mix(in_srgb,var(--deep)_65%,transparent)] px-3.5 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/65 focus:border-[var(--brand-electric-bright)] focus:outline-none"
-                    />
-                  </label>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <label className="flex flex-col gap-2">
+                  <span className="text-[length:var(--text-label)] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                    {companyLabel}
+                  </span>
+                  <input
+                    type="text"
+                    name="company"
+                    placeholder={companyPlaceholder}
+                    className={fieldClass}
+                  />
+                </label>
 
-                  <label className="flex flex-col gap-2">
-                    <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                      {emailLabel}
-                    </span>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      placeholder={emailPlaceholder}
-                      className="h-11 w-full border border-input bg-[color-mix(in_srgb,var(--deep)_65%,transparent)] px-3.5 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/65 focus:border-[var(--brand-electric-bright)] focus:outline-none"
-                    />
-                  </label>
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <label className="flex flex-col gap-2">
-                    <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                      {companyLabel}
-                    </span>
-                    <input
-                      type="text"
-                      name="company"
-                      placeholder={companyPlaceholder}
-                      className="h-11 w-full border border-input bg-[color-mix(in_srgb,var(--deep)_65%,transparent)] px-3.5 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/65 focus:border-[var(--brand-electric-bright)] focus:outline-none"
-                    />
-                  </label>
-
-                  <label className="flex flex-col gap-2">
-                    <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                      {serviceLabel}
-                    </span>
+                <label className="flex flex-col gap-2">
+                  <span className="text-[length:var(--text-label)] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                    {serviceLabel}
+                  </span>
+                  <div className="relative">
                     <select
                       name="service"
                       defaultValue={serviceOptions[0]}
-                      className="h-11 w-full border border-input bg-[var(--brand-navy-deep)] px-3.5 text-[length:var(--text-body)] text-foreground focus:border-[var(--brand-electric-bright)] focus:outline-none"
+                      className={`${fieldClass} appearance-none pr-10`}
                     >
                       {serviceOptions.map((option) => (
                         <option key={option} value={option}>
@@ -190,53 +196,62 @@ export default function FinalCtaSection({
                         </option>
                       ))}
                     </select>
-                  </label>
-                </div>
-
-                <label className="flex flex-col gap-2">
-                  <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                    {messageLabel}
-                  </span>
-                  <textarea
-                    name="message"
-                    rows={4}
-                    placeholder={messagePlaceholder}
-                    className="w-full resize-none border border-input bg-[color-mix(in_srgb,var(--deep)_65%,transparent)] p-3.5 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/65 focus:border-[var(--brand-electric-bright)] focus:outline-none"
-                  />
-                </label>
-
-                {validationError && (
-                  <p role="alert" className="text-[length:var(--text-small)] text-destructive">
-                    {validationError}
-                  </p>
-                )}
-
-                {form.failed && !retryMode && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 border border-destructive/40 bg-destructive/10 px-4 py-3 text-[length:var(--text-small)] text-destructive">
-                    <span>{errorSend}</span>
-                    <button
-                      type="button"
-                      onClick={() => setRetryMode(true)}
-                      className="underline underline-offset-4"
-                    >
-                      {retryText}
-                    </button>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                      strokeWidth={1.7}
+                    />
                   </div>
-                )}
+                </label>
+              </div>
 
-                <div className="pt-1">
+              <label className="flex flex-col gap-2">
+                <span className="text-[length:var(--text-label)] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                  {messageLabel}
+                </span>
+                <textarea
+                  name="message"
+                  rows={4}
+                  placeholder={messagePlaceholder}
+                  className="w-full resize-none border border-input bg-white p-4 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-[var(--brand-electric)] focus:outline-none"
+                />
+              </label>
+
+              {validationError && (
+                <p role="alert" className="text-[length:var(--text-small)] font-medium text-destructive">
+                  {validationError}
+                </p>
+              )}
+
+              {form.failed && !retryMode && (
+                <div className="flex flex-wrap items-center justify-between gap-3 border border-destructive/30 bg-destructive/[0.06] px-4 py-3 text-[length:var(--text-small)] text-destructive">
+                  <span>{errorSend}</span>
                   <button
-                    type="submit"
-                    disabled={form.sending}
-                    className="btn-primary w-full sm:w-auto disabled:opacity-60"
+                    type="button"
+                    onClick={() => setRetryMode(true)}
+                    className="cursor-pointer font-medium underline underline-offset-4"
                   >
-                    <span>{form.sending ? sendingText : submitText}</span>
-                    <span aria-hidden="true">→</span>
+                    {retryText}
                   </button>
                 </div>
-              </form>
-            )}
-          </div>
+              )}
+
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={form.sending}
+                  className="btn-primary group w-full disabled:opacity-60 sm:w-auto"
+                >
+                  <span>{form.sending ? sendingText : submitText}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    strokeWidth={1.75}
+                  />
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

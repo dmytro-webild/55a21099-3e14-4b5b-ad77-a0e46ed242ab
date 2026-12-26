@@ -41,88 +41,97 @@ export default function IntroSection({
     <section
       data-drift="model"
       aria-label={tag}
-      className="relative py-[var(--section-space)] text-foreground"
+      className="surface-light relative py-[var(--section-space)]"
     >
-      <div className="kit-card mx-auto flex w-[var(--container)] flex-col gap-10 p-6 lg:gap-14 lg:p-12">
-        <div className="flex flex-col gap-5">
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.28fr)_minmax(0,1fr)] lg:gap-12">
           <BlurReveal
-            as="p"
-            className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-[var(--brand-electric-bright)]"
+            as="div"
+            className="flex items-center gap-3 self-start pt-2 lg:pt-3"
           >
-            {tag}
+            <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-[var(--brand-accent-ink)]">
+              01
+            </span>
+            <span aria-hidden="true" className="h-px w-6 bg-border" />
+            <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              {tag}
+            </p>
           </BlurReveal>
+
           <SweepText
             tag="h2"
             scrub
             text={statement}
-            className="max-w-[26ch] text-balance text-[length:var(--text-h1)] font-normal leading-[1.08]"
+            className="max-w-[24ch] text-balance text-[length:var(--text-h1)] font-normal leading-[1.09] tracking-[-0.028em]"
           />
         </div>
 
-        <div ref={ruleRef} aria-hidden="true" className="relative h-px w-full bg-border/60">
+        <div ref={ruleRef} aria-hidden="true" className="relative h-px w-full bg-border">
           <motion.div
             style={{ scaleX: open }}
             className="brand-rule absolute inset-y-0 left-0 w-full origin-left will-change-transform"
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14">
-          <div className="grid grid-cols-1 content-start gap-8 sm:grid-cols-2 lg:gap-10">
-            <BlurReveal delay={0.05} className="flex flex-col gap-3">
-              <div className="flex items-center gap-2.5 text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-foreground">
-                <span aria-hidden="true" className="text-[var(--brand-electric-bright)]">[ 01 ]</span>
-                <h3 className="font-sans text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)] lg:gap-16">
+          <div className="grid grid-cols-1 content-start gap-10 sm:grid-cols-2 lg:gap-12">
+            <BlurReveal delay={0.05} className="flex flex-col gap-4">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-1.5 w-1.5 bg-[var(--brand-electric)]" />
+                <h3 className="font-sans text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground">
                   {bodyLeftTitle}
                 </h3>
               </div>
-              <p className="text-balance text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
+              <p className="text-[length:var(--text-body-lg)] font-normal leading-[1.68] text-muted-foreground">
                 {bodyLeft}
               </p>
             </BlurReveal>
 
-            <BlurReveal delay={0.14} className="flex flex-col gap-3">
-              <div className="flex items-center gap-2.5 text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-foreground">
-                <span aria-hidden="true" className="text-[var(--brand-violet-soft)]">[ 02 ]</span>
-                <h3 className="font-sans text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)]">
+            <BlurReveal delay={0.14} className="flex flex-col gap-4">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-1.5 w-1.5 bg-[var(--brand-violet)]" />
+                <h3 className="font-sans text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground">
                   {bodyRightTitle}
                 </h3>
               </div>
-              <p className="text-balance text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
+              <p className="text-[length:var(--text-body-lg)] font-normal leading-[1.68] text-muted-foreground">
                 {bodyRight}
               </p>
             </BlurReveal>
           </div>
 
-          <BlurReveal
-            delay={0.2}
-            className="border border-border bg-[color-mix(in_srgb,var(--deep)_65%,transparent)] p-5 lg:p-6"
-          >
-            <p className="mb-4 text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+          <BlurReveal delay={0.2} className="flex flex-col lg:border-l lg:border-border lg:pl-12">
+            <p className="mb-6 text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               {architectureLabel}
             </p>
-            <div className="flex flex-col">
+            <div className="flex flex-col border-t border-border">
               {nodes.map((node, index) => {
                 const Icon = NODE_ICONS[index % NODE_ICONS.length];
                 const isMid = index === 1;
                 return (
                   <div
                     key={node.label}
-                    className={`flex items-start gap-4 border-border py-4 first:pt-1 last:pb-1 ${index > 0 ? "border-t" : ""}`}
+                    className="group flex items-start gap-4 border-b border-border py-5 transition-colors duration-200 hover:bg-black/[0.02]"
                   >
                     <div
-                      className={`mt-0.5 flex size-9 shrink-0 items-center justify-center border ${
+                      className={`mt-0.5 flex size-9 shrink-0 items-center justify-center border transition-colors duration-200 ${
                         isMid
-                          ? "border-[var(--brand-violet)]/60 bg-[var(--brand-violet)]/15 text-[var(--brand-violet-soft)]"
-                          : "border-[var(--brand-electric-bright)]/45 bg-[var(--brand-electric)]/12 text-[var(--brand-electric-bright)]"
+                          ? "border-[var(--brand-violet)]/35 text-[var(--brand-violet)] group-hover:border-[var(--brand-violet)] group-hover:bg-[var(--brand-violet)] group-hover:text-[var(--brand-cloud)]"
+                          : "border-[var(--brand-electric)]/35 text-[var(--brand-electric)] group-hover:border-[var(--brand-electric)] group-hover:bg-[var(--brand-electric)] group-hover:text-[var(--brand-cloud)]"
                       }`}
                     >
                       <Icon className="size-4" strokeWidth={1.6} />
                     </div>
-                    <div className="min-w-0">
-                      <p className="font-[family-name:var(--font-heading)] text-[1.0625rem] font-normal text-foreground">
-                        {node.label}
-                      </p>
-                      <p className="mt-0.5 text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <p className="font-[family-name:var(--font-heading)] text-[1.125rem] font-normal text-foreground">
+                          {node.label}
+                        </p>
+                        <span className="text-[0.6875rem] tabular-nums tracking-[0.12em] text-muted-foreground">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
                         {node.detail}
                       </p>
                     </div>

@@ -1,4 +1,4 @@
-import { ArrowDown } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import StarButton from "@/components/kit/StarButton";
 
@@ -14,6 +14,8 @@ type HeroDriftProps = {
   className?: string;
 };
 
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export default function HeroDrift({
   eyebrow,
   title = "Smarter businesses start with intelligent technology.",
@@ -25,35 +27,38 @@ export default function HeroDrift({
   introDelay = 0,
   className,
 }: HeroDriftProps) {
+  const reduce = useReducedMotion();
+
   return (
     <section
       aria-label="Hero"
       data-drift="hero"
-      className={`relative min-h-[100svh] overflow-x-clip ${className ?? ""}`}
+      className={`surface-dark relative min-h-[100svh] overflow-x-clip !bg-transparent ${className ?? ""}`}
     >
-      {/* Subtle readability gradient so the headline stays crisp over the glowing particle stage */}
+      {/* Clean directional scrim so the headline stays razor-sharp against the particle lattice */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_25%_42%,color-mix(in_srgb,var(--background)_88%,transparent)_0%,color-mix(in_srgb,var(--background)_52%,transparent)_52%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(96deg,color-mix(in_srgb,var(--brand-navy)_92%,transparent)_0%,color-mix(in_srgb,var(--brand-navy)_74%,transparent)_46%,color-mix(in_srgb,var(--brand-navy)_22%,transparent)_78%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-background/90 via-background/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[var(--brand-navy)] via-[color-mix(in_srgb,var(--brand-navy)_55%,transparent)] to-transparent"
       />
 
-      <div className="relative mx-auto flex min-h-[100svh] w-[var(--container)] flex-col justify-between pb-10 pt-28 lg:pb-12 lg:pt-[15svh]">
-        <div className="max-w-[54rem]">
+      <div className="relative mx-auto flex min-h-[100svh] w-[var(--container)] flex-col justify-between pb-10 pt-28 lg:pb-12 lg:pt-[18svh]">
+        {/* Headline Zone — unmistakably dominant */}
+        <div className="max-w-[56rem] pt-2 lg:pt-4">
           {eyebrow && (
             <BlurReveal
               as="div"
               delay={introDelay}
-              className="mb-6 inline-flex items-center gap-3 border border-border bg-[color-mix(in_srgb,var(--background)_75%,transparent)] px-3.5 py-2 backdrop-blur-[12px]"
+              className="mb-8 inline-flex items-center gap-3.5"
             >
               <span
                 aria-hidden="true"
-                className="size-1.5 rounded-full bg-[var(--brand-electric-bright)] shadow-[0_0_10px_var(--brand-electric-bright)]"
+                className="h-px w-8 bg-[var(--brand-electric-bright)]"
               />
-              <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+              <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-[#b4c0dc]">
                 {eyebrow}
               </span>
             </BlurReveal>
@@ -62,22 +67,33 @@ export default function HeroDrift({
           <BlurReveal
             as="h1"
             words={title}
-            delay={introDelay + 0.05}
-            stagger={0.045}
-            className="max-w-[16.5ch] text-balance text-[length:var(--text-display)] font-normal leading-[1.03] tracking-[-0.03em] text-foreground [text-shadow:0_4px_32px_rgba(7,11,24,0.65)]"
+            delay={introDelay + 0.06}
+            stagger={0.04}
+            duration={0.95}
+            blurAmount={6}
+            className="max-w-[15ch] text-balance text-[length:var(--text-display)] font-normal leading-[1.01] tracking-[-0.032em] text-foreground"
           />
         </div>
 
-        <div className="relative mt-16 lg:mt-12">
-          <div aria-hidden="true" className="brand-rule h-px w-full opacity-80" />
+        {/* Structured Editorial Footer Rail */}
+        <div className="relative mt-16 lg:mt-14">
+          <div aria-hidden="true" className="relative h-px w-full bg-white/12">
+            <motion.div
+              initial={reduce ? { scaleX: 1 } : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 1.05, delay: introDelay + 0.25, ease: EASE }}
+              className="brand-rule absolute inset-y-0 left-0 w-full origin-left"
+            />
+          </div>
 
-          <div className="flex flex-col gap-7 pt-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pt-8">
-            <div className="flex max-w-[38rem] flex-col gap-5">
+          <div className="grid grid-cols-1 gap-8 pt-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-12 lg:pt-9">
+            <div className="flex max-w-[38rem] flex-col gap-6">
               {description && (
                 <BlurReveal
                   as="p"
-                  delay={introDelay + 0.18}
-                  className="text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-foreground/88 [text-shadow:0_2px_18px_rgba(7,11,24,0.85)]"
+                  delay={introDelay + 0.2}
+                  y={12}
+                  className="text-balance text-[length:var(--text-body-lg)] font-light leading-[1.6] text-foreground/86"
                 >
                   {description}
                 </BlurReveal>
@@ -85,15 +101,16 @@ export default function HeroDrift({
 
               {tags.length > 0 && (
                 <BlurReveal
-                  delay={introDelay + 0.28}
-                  className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground"
+                  delay={introDelay + 0.32}
+                  y={10}
+                  className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.75rem] font-medium uppercase tracking-[var(--label-tracking)] text-[#9eaac6]"
                 >
                   {tags.map((tag, i) => (
-                    <div key={tag} className="flex items-center gap-4">
+                    <div key={tag} className="flex items-center gap-5">
                       {i > 0 && (
                         <span
                           aria-hidden="true"
-                          className="size-1 rounded-full bg-[var(--brand-violet-soft)]/70"
+                          className="h-2.5 w-px bg-white/20"
                         />
                       )}
                       <span className="whitespace-nowrap">{tag}</span>
@@ -103,14 +120,22 @@ export default function HeroDrift({
               )}
             </div>
 
-            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:shrink-0">
+            <div className="flex flex-col items-stretch justify-end gap-3 sm:flex-row sm:items-center lg:justify-end">
               <BlurReveal
-                delay={introDelay + 0.34}
-                className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center"
+                delay={introDelay + 0.38}
+                y={12}
+                className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
               >
-                <StarButton text={primaryButton.text} href={primaryButton.href} className="w-full sm:w-auto" />
+                <StarButton
+                  text={primaryButton.text}
+                  href={primaryButton.href}
+                  className="w-full sm:w-auto"
+                />
                 {secondaryButton && (
-                  <a href={secondaryButton.href} className="btn-secondary w-full sm:w-auto">
+                  <a
+                    href={secondaryButton.href}
+                    className="btn-secondary w-full bg-white/[0.02] sm:w-auto"
+                  >
                     <span className="btn-label">{secondaryButton.text}</span>
                   </a>
                 )}
@@ -120,11 +145,17 @@ export default function HeroDrift({
 
           {scrollCue && (
             <BlurReveal
-              delay={introDelay + 0.45}
-              className="mt-8 hidden items-center gap-2 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground lg:flex"
+              delay={introDelay + 0.5}
+              y={8}
+              className="mt-9 hidden items-center justify-between lg:flex"
             >
-              <a href="#about" className="inline-flex items-center gap-2 transition-colors hover:text-foreground">
-                <ArrowDown className="size-3.5 text-[var(--brand-electric-bright)]" strokeWidth={1.6} />
+              <a
+                href="#about"
+                className="group inline-flex items-center gap-3.5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-[#9eaac6] transition-colors hover:text-foreground"
+              >
+                <span aria-hidden="true" className="relative h-7 w-px overflow-hidden bg-white/15">
+                  <span className="hero-scroll-line absolute inset-0 bg-[var(--brand-electric-bright)]" />
+                </span>
                 <span>{scrollCue}</span>
               </a>
             </BlurReveal>

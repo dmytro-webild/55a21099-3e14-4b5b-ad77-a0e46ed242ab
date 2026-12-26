@@ -25,33 +25,33 @@ function ProjectMockup({ type }: { type: WorkProject["mockupType"] }) {
     return (
       <div
         aria-hidden="true"
-        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-border bg-[radial-gradient(120%_95%_at_18%_10%,color-mix(in_srgb,var(--brand-electric)_24%,transparent),var(--deep)_68%)] p-5"
+        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden bg-[var(--brand-navy-deep)] p-6 transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.02]"
       >
-        <div className="flex items-center justify-between border-b border-border/80 pb-3">
-          <div className="h-2 w-24 bg-foreground/75" />
-          <div className="flex gap-3">
-            <div className="h-1.5 w-8 bg-foreground/25" />
-            <div className="h-1.5 w-8 bg-foreground/25" />
-            <div className="h-1.5 w-10 bg-[var(--brand-electric-bright)]/70" />
+        <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+          <div className="h-2 w-24 bg-white/80" />
+          <div className="flex items-center gap-4">
+            <div className="h-1.5 w-8 bg-white/25" />
+            <div className="h-1.5 w-8 bg-white/25" />
+            <div className="h-4 w-14 bg-[var(--brand-electric)]/85" />
           </div>
         </div>
-        <div className="grid flex-1 grid-cols-[1.35fr_1fr] items-center gap-5 pt-4">
-          <div className="flex flex-col gap-2.5">
-            <div className="h-1.5 w-16 bg-[var(--brand-electric-bright)]/80" />
-            <div className="h-4 w-full bg-foreground/90" />
-            <div className="h-4 w-4/5 bg-foreground/75" />
-            <div className="mt-1 h-2 w-11/12 bg-foreground/22" />
-            <div className="mt-3 flex gap-2">
-              <div className="h-6 w-20 bg-[var(--brand-electric)]/90" />
-              <div className="h-6 w-16 border border-foreground/30" />
+        <div className="grid flex-1 grid-cols-[1.4fr_1fr] items-center gap-6 pt-5">
+          <div className="flex flex-col gap-3">
+            <div className="h-1.5 w-16 bg-[var(--brand-electric-bright)]" />
+            <div className="h-4 w-full bg-white/90" />
+            <div className="h-4 w-4/5 bg-white/75" />
+            <div className="mt-1 h-1.5 w-11/12 bg-white/20" />
+            <div className="mt-3 flex gap-2.5">
+              <div className="h-6 w-20 bg-[var(--brand-electric)]" />
+              <div className="h-6 w-16 border border-white/25" />
             </div>
           </div>
-          <div className="flex h-full flex-col justify-between border border-border bg-background/55 p-3.5">
-            <div className="h-1.5 w-14 bg-foreground/30" />
-            <div className="grid gap-2">
-              <div className="h-5 border border-border bg-foreground/5" />
-              <div className="h-5 border border-border bg-foreground/5" />
-              <div className="h-5 border border-[var(--brand-violet-soft)]/45 bg-[var(--brand-violet)]/14" />
+          <div className="flex h-full flex-col justify-between border border-white/10 bg-white/[0.02] p-4">
+            <div className="h-1.5 w-14 bg-white/30" />
+            <div className="grid gap-2.5">
+              <div className="h-5 border border-white/10 bg-white/[0.03]" />
+              <div className="h-5 border border-white/10 bg-white/[0.03]" />
+              <div className="h-5 border border-[var(--brand-violet-soft)]/50 bg-[var(--brand-violet)]/15" />
             </div>
           </div>
         </div>
@@ -63,30 +63,35 @@ function ProjectMockup({ type }: { type: WorkProject["mockupType"] }) {
     return (
       <div
         aria-hidden="true"
-        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-border bg-[radial-gradient(120%_95%_at_82%_12%,color-mix(in_srgb,var(--brand-violet)_26%,transparent),var(--deep)_68%)] p-5"
+        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden bg-[var(--brand-navy-deep)] p-6 transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.02]"
       >
-        <div className="flex items-center justify-between border-b border-border/80 pb-3">
-          <div className="h-2 w-20 bg-foreground/75" />
-          <div className="flex items-center gap-2">
-            <div className="h-4 w-16 border border-border" />
-            <div className="size-4 bg-[var(--brand-electric-bright)]/70" />
+        <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+          <div className="h-2 w-20 bg-white/80" />
+          <div className="flex items-center gap-2.5">
+            <div className="h-4 w-16 border border-white/15" />
+            <div className="size-4 bg-[var(--brand-electric-bright)]" />
           </div>
         </div>
-        <div className="grid flex-1 grid-cols-3 gap-3 pt-4">
+        <div className="grid flex-1 grid-cols-3 gap-3.5 pt-5">
           {[0, 1, 2].map((idx) => (
-            <div key={idx} className="flex flex-col justify-between border border-border bg-background/60 p-2.5">
+            <div
+              key={idx}
+              className={`flex flex-col justify-between border p-2.5 ${
+                idx === 1 ? "border-[var(--brand-violet-soft)]/45 bg-[var(--brand-violet)]/[0.06]" : "border-white/10 bg-white/[0.02]"
+              }`}
+            >
               <div
                 className={`flex-1 ${
                   idx === 0
-                    ? "bg-[linear-gradient(145deg,rgba(37,99,235,0.28),rgba(7,11,24,0.8))]"
+                    ? "bg-[linear-gradient(155deg,rgba(37,99,235,0.28),rgba(7,11,24,0.8))]"
                     : idx === 1
-                      ? "bg-[linear-gradient(145deg,rgba(124,58,237,0.34),rgba(7,11,24,0.8))]"
-                      : "bg-[linear-gradient(145deg,rgba(244,246,251,0.14),rgba(7,11,24,0.8))]"
+                      ? "bg-[linear-gradient(155deg,rgba(124,58,237,0.34),rgba(7,11,24,0.8))]"
+                      : "bg-white/[0.06]"
                 }`}
               />
-              <div className="mt-2.5 flex items-center justify-between">
-                <div className="h-1.5 w-10 bg-foreground/55" />
-                <div className="h-1.5 w-5 bg-[var(--brand-electric-bright)]/65" />
+              <div className="mt-3 flex items-center justify-between">
+                <div className="h-1.5 w-10 bg-white/55" />
+                <div className="h-1.5 w-5 bg-[var(--brand-electric-bright)]/80" />
               </div>
             </div>
           ))}
@@ -99,27 +104,27 @@ function ProjectMockup({ type }: { type: WorkProject["mockupType"] }) {
     return (
       <div
         aria-hidden="true"
-        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-border bg-[radial-gradient(120%_100%_at_50%_20%,color-mix(in_srgb,var(--brand-electric)_24%,transparent),color-mix(in_srgb,var(--brand-violet)_14%,transparent)_50%,var(--deep)_80%)] p-5"
+        className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden bg-[var(--brand-navy-deep)] p-6 transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.02]"
       >
-        <div className="flex items-center justify-between border-b border-border/80 pb-3">
-          <div className="h-2 w-28 bg-foreground/75" />
-          <div className="h-2 w-12 bg-[var(--brand-violet-soft)]/70" />
+        <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+          <div className="h-2 w-28 bg-white/80" />
+          <div className="h-1.5 w-14 bg-[var(--brand-violet-soft)]/80" />
         </div>
-        <div className="grid flex-1 grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 pt-3">
+        <div className="grid flex-1 grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 pt-4">
           {[
-            { label: "RFP / PDF", accent: "border-foreground/25" },
-            { label: "AI Extract", accent: "border-[var(--brand-violet-soft)]/60 bg-[var(--brand-violet)]/14" },
+            { label: "RFP / PDF", accent: "border-white/15 bg-white/[0.02]" },
+            { label: "AI Extract", accent: "border-[var(--brand-violet-soft)]/55 bg-[var(--brand-violet)]/12" },
             { label: "Team Review", accent: "border-[var(--brand-electric-bright)]/55 bg-[var(--brand-electric)]/12" },
           ].map((node, i) => (
             <div key={node.label} className="contents">
-              {i > 0 && <div className="h-px w-4 bg-gradient-to-r from-[var(--brand-electric-bright)] to-[var(--brand-violet-soft)]" />}
-              <div className={`flex h-20 flex-col justify-between border p-2.5 ${node.accent}`}>
-                <span className="text-[10px] uppercase tracking-[0.08em] text-foreground/80">
+              {i > 0 && <div className="h-px w-4 bg-white/25" />}
+              <div className={`flex h-24 flex-col justify-between border p-3 ${node.accent}`}>
+                <span className="text-[0.625rem] font-medium uppercase tracking-[0.1em] text-white/85">
                   {node.label}
                 </span>
                 <div className="flex flex-col gap-1.5">
-                  <div className="h-1.5 w-full bg-foreground/20" />
-                  <div className="h-1.5 w-2/3 bg-foreground/15" />
+                  <div className="h-1.5 w-full bg-white/20" />
+                  <div className="h-1.5 w-2/3 bg-white/12" />
                 </div>
               </div>
             </div>
@@ -132,34 +137,38 @@ function ProjectMockup({ type }: { type: WorkProject["mockupType"] }) {
   return (
     <div
       aria-hidden="true"
-      className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-border bg-[radial-gradient(120%_95%_at_25%_85%,color-mix(in_srgb,var(--brand-electric)_22%,transparent),var(--deep)_68%)] p-5"
+      className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden bg-[var(--brand-navy-deep)] p-6 transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.02]"
     >
-      <div className="flex items-center justify-between border-b border-border/80 pb-3">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
         <div className="flex items-center gap-2">
-          <div className="size-2.5 rounded-full bg-[var(--brand-electric-bright)]" />
-          <div className="h-2 w-24 bg-foreground/75" />
+          <div className="size-2 rounded-full bg-[var(--brand-electric-bright)]" />
+          <div className="h-2 w-24 bg-white/80" />
         </div>
-        <div className="h-1.5 w-14 bg-foreground/25" />
+        <div className="h-1.5 w-14 bg-white/20" />
       </div>
-      <div className="grid flex-1 grid-cols-[1.1fr_1fr] gap-3 pt-4">
-        <div className="flex flex-col justify-between border border-border bg-background/60 p-3">
-          {[0.8, 0.55, 0.9].map((w, idx) => (
+      <div className="grid flex-1 grid-cols-[1.15fr_1fr] gap-4 pt-5">
+        <div className="flex flex-col justify-between border border-white/10 bg-white/[0.02] p-3.5">
+          {[0.82, 0.58, 0.9].map((w, idx) => (
             <div key={idx} className="flex items-center gap-2.5">
-              <div className={`size-2 rounded-full ${idx === 1 ? "bg-[var(--brand-violet-soft)]" : "bg-[var(--brand-electric-bright)]"}`} />
-              <div style={{ width: `${w * 100}%` }} className="h-2 bg-foreground/25" />
+              <div
+                className={`size-2 rounded-full ${
+                  idx === 1 ? "bg-[var(--brand-violet-soft)]" : "bg-[var(--brand-electric-bright)]"
+                }`}
+              />
+              <div style={{ width: `${w * 100}%` }} className="h-1.5 bg-white/25" />
             </div>
           ))}
         </div>
-        <div className="flex flex-col justify-between border border-border bg-background/60 p-3">
-          <div className="h-1.5 w-16 bg-foreground/30" />
-          <div className="grid grid-cols-3 gap-1.5 pt-2">
+        <div className="flex flex-col justify-between border border-white/10 bg-white/[0.02] p-3.5">
+          <div className="h-1.5 w-16 bg-white/30" />
+          <div className="grid grid-cols-3 gap-2 pt-2">
             {[0, 1, 2, 3, 4, 5].map((cell) => (
               <div
                 key={cell}
-                className={`h-6 border ${
+                className={`h-7 border ${
                   cell === 2
                     ? "border-[var(--brand-electric-bright)]/70 bg-[var(--brand-electric)]/25"
-                    : "border-border bg-foreground/5"
+                    : "border-white/10 bg-white/[0.03]"
                 }`}
               />
             ))}
@@ -190,47 +199,55 @@ export default function SelectedWorkSection({
 
   useEffect(() => {
     if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [selected]);
 
   return (
     <section
       data-drift="stars"
       aria-label={tag}
-      className="relative py-[var(--section-space)] text-foreground"
+      className="surface-dark relative border-t border-border py-[var(--section-space)]"
     >
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-8 lg:gap-10">
-        <div className="kit-card flex flex-col gap-6 p-6 lg:p-10">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="flex flex-col gap-4">
-              <BlurReveal
-                as="p"
-                className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-[var(--brand-electric-bright)]"
-              >
-                {tag}
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-12 lg:gap-14">
+        <div className="flex flex-col gap-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-12">
+            <div className="flex flex-col gap-5">
+              <BlurReveal as="div" className="flex items-center gap-3">
+                <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-[var(--brand-accent-ink)]">
+                  06
+                </span>
+                <span aria-hidden="true" className="h-px w-6 bg-border" />
+                <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                  {tag}
+                </p>
               </BlurReveal>
               <BlurReveal
                 as="h2"
                 words={title}
                 delay={0.05}
-                className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-normal"
+                className="max-w-[20ch] text-balance text-[length:var(--text-h1)] font-normal leading-[1.06]"
               />
             </div>
             <BlurReveal
               as="p"
               delay={0.14}
-              className="max-w-[30rem] text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground"
+              className="max-w-[30rem] text-balance text-[length:var(--text-body)] leading-[1.68] text-muted-foreground lg:justify-self-end"
             >
               {description}
             </BlurReveal>
           </div>
 
-          <div className="flex flex-col gap-4 border-t border-border pt-6 lg:flex-row lg:items-center lg:justify-between">
-            <div role="tablist" aria-label={tag} className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-5 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+            <div role="tablist" aria-label={tag} className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {filters.map((item) => {
                 const active = filter === item.id;
                 return (
@@ -240,41 +257,54 @@ export default function SelectedWorkSection({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setFilter(item.id)}
-                    className={`cursor-pointer border px-3.5 py-2 text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${
-                      active
-                        ? "border-[var(--brand-electric-bright)] bg-[var(--brand-electric)] text-[var(--brand-cloud)]"
-                        : "border-border bg-transparent text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                    className={`relative cursor-pointer pb-2.5 text-[length:var(--text-label)] font-medium uppercase tracking-[0.1em] transition-colors duration-200 ${
+                      active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {item.label}
+                    {active && (
+                      <motion.span
+                        layoutId="work-filter-underline"
+                        aria-hidden="true"
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--brand-electric-bright)]"
+                      />
+                    )}
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center gap-2 text-[length:var(--text-label)] text-muted-foreground">
+            <div className="flex items-center gap-2 text-[0.75rem] text-muted-foreground">
               <Info className="size-3.5 shrink-0 text-[var(--brand-violet-soft)]" strokeWidth={1.6} />
               <span>{demoNotice}</span>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-14">
           {visible.map((project, index) => (
             <BlurReveal
               key={project.id}
               as="article"
               delay={(index % 2) * 0.08}
-              className="kit-card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-[var(--brand-electric-bright)]/55"
+              className="group flex h-full flex-col gap-6"
             >
-              <ProjectMockup type={project.mockupType} />
+              <button
+                type="button"
+                onClick={() => setSelected(project)}
+                aria-label={`${viewDetails}: ${project.title}`}
+                className="block w-full cursor-pointer overflow-hidden border border-border text-left transition-colors duration-300 hover:border-[var(--brand-electric-bright)]/60 focus-visible:border-[var(--brand-electric-bright)] focus-visible:outline-none"
+              >
+                <ProjectMockup type={project.mockupType} />
+              </button>
 
-              <div className="flex flex-1 flex-col gap-5 p-6 lg:p-7">
+              <div className="flex flex-1 flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="border border-[var(--brand-violet)]/45 bg-[var(--brand-violet)]/14 px-2.5 py-1 text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] text-[var(--brand-violet-soft)]">
+                  <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-[var(--brand-violet-soft)]">
                     {project.badge}
                   </span>
-                  <span className="text-[length:var(--text-label)] uppercase tracking-[0.08em] text-muted-foreground">
+                  <span className="text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
                     {project.categoryLabel}
                   </span>
                 </div>
@@ -283,18 +313,15 @@ export default function SelectedWorkSection({
                   <h3 className="text-[length:var(--text-h3)] font-normal text-foreground">
                     {project.title}
                   </h3>
-                  <p className="text-balance text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">
+                  <p className="max-w-[36rem] text-balance text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
                     {project.summary}
                   </p>
                 </div>
 
                 <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-x-3 gap-y-1">
                     {project.stack.slice(0, 2).map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-[length:var(--text-label)] text-muted-foreground"
-                      >
+                      <span key={tech} className="text-[0.75rem] text-muted-foreground">
                         {tech}
                       </span>
                     ))}
@@ -303,10 +330,13 @@ export default function SelectedWorkSection({
                   <button
                     type="button"
                     onClick={() => setSelected(project)}
-                    className="btn-link inline-flex cursor-pointer items-center gap-1.5 text-[length:var(--text-small)] font-medium text-foreground"
+                    className="btn-link group/btn cursor-pointer text-foreground"
                   >
                     <span>{viewDetails}</span>
-                    <ArrowUpRight className="size-4 text-[var(--brand-electric-bright)]" strokeWidth={1.6} />
+                    <ArrowUpRight
+                      className="size-4 text-[var(--brand-accent-ink)] transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+                      strokeWidth={1.6}
+                    />
                   </button>
                 </div>
               </div>
@@ -326,7 +356,7 @@ export default function SelectedWorkSection({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-[color-mix(in_srgb,var(--deep)_86%,transparent)] p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-[rgba(4,7,16,0.88)] p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, y: 18, scale: 0.98 }}
@@ -334,47 +364,56 @@ export default function SelectedWorkSection({
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90svh] w-full max-w-[44rem] overflow-y-auto border border-border bg-background text-foreground shadow-2xl"
+              className="surface-dark relative max-h-[90svh] w-full max-w-[46rem] overflow-y-auto border border-white/15 shadow-2xl"
             >
               <button
                 type="button"
                 aria-label={closeModal}
                 onClick={() => setSelected(null)}
-                className="absolute right-4 top-4 z-10 flex size-9 cursor-pointer items-center justify-center border border-border bg-background/85 text-foreground transition-colors hover:border-foreground"
+                className="absolute right-4 top-4 z-10 flex size-10 cursor-pointer items-center justify-center border border-white/20 bg-[var(--brand-navy-deep)]/90 text-foreground transition-colors hover:border-white/60"
               >
                 <X className="size-4" strokeWidth={1.7} />
               </button>
 
-              <ProjectMockup type={selected.mockupType} />
+              <div className="border-b border-border">
+                <ProjectMockup type={selected.mockupType} />
+              </div>
 
-              <div className="flex flex-col gap-6 p-6 lg:p-8">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="border border-[var(--brand-violet)]/45 bg-[var(--brand-violet)]/14 px-2.5 py-1 text-[length:var(--text-label)] font-medium uppercase tracking-[0.08em] text-[var(--brand-violet-soft)]">
+              <div className="flex flex-col gap-7 p-6 lg:p-10">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-[var(--brand-violet-soft)]">
                     {selected.badge}
                   </span>
-                  <span className="text-[length:var(--text-label)] uppercase tracking-[0.08em] text-muted-foreground">
+                  <span aria-hidden="true" className="h-3 w-px bg-border" />
+                  <span className="text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
                     {selected.categoryLabel}
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-3">
                   <h3 className="text-[length:var(--text-h2)] font-normal text-foreground">
                     {selected.title}
                   </h3>
-                  <p className="text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
+                  <p className="text-[length:var(--text-body-lg)] leading-[1.65] text-muted-foreground">
                     {selected.overview}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 border-t border-border pt-5 sm:grid-cols-[1.4fr_1fr]">
+                <div className="grid grid-cols-1 gap-8 border-t border-border pt-6 sm:grid-cols-[1.45fr_1fr]">
                   <div>
-                    <p className="mb-3 text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                    <p className="mb-4 text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                       {highlightsLabel}
                     </p>
-                    <ul className="flex flex-col gap-2.5">
+                    <ul className="flex flex-col gap-3">
                       {selected.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-2.5 text-[length:var(--text-small)] text-foreground/90">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--brand-electric-bright)]" strokeWidth={1.6} />
+                        <li
+                          key={h}
+                          className="flex items-start gap-2.5 text-[length:var(--text-small)] leading-[1.55] text-foreground/90"
+                        >
+                          <CheckCircle2
+                            className="mt-0.5 size-4 shrink-0 text-[var(--brand-electric-bright)]"
+                            strokeWidth={1.6}
+                          />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -382,14 +421,14 @@ export default function SelectedWorkSection({
                   </div>
 
                   <div>
-                    <p className="mb-3 text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                    <p className="mb-4 text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                       {capabilitiesLabel}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {selected.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="border border-border bg-[color-mix(in_srgb,var(--deep)_65%,transparent)] px-2.5 py-1 text-[length:var(--text-label)] text-foreground/85"
+                          className="border border-white/15 bg-white/[0.03] px-3 py-1.5 text-[0.75rem] text-foreground/88"
                         >
                           {tech}
                         </span>
@@ -398,7 +437,7 @@ export default function SelectedWorkSection({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
