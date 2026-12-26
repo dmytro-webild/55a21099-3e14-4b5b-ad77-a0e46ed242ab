@@ -22,6 +22,7 @@ export type RecurringService = {
 
 type PricingSectionProps = {
   sectionNumber?: string;
+  surface?: "light" | "dark";
   tag: string;
   title: string;
   description: string;
@@ -47,6 +48,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function PricingSection({
   sectionNumber = "07",
+  surface = "light",
   tag,
   title,
   description,
@@ -56,13 +58,24 @@ export default function PricingSection({
   recurring,
   cta,
 }: PricingSectionProps) {
+  const isDark = surface === "dark";
+  const ctaHref = cta.href ?? "/contact";
+  const isHashCta = ctaHref.startsWith("#");
+
   return (
     <section
       data-drift="galaxy"
       aria-label={tag}
-      className="surface-light relative border-t border-border py-[var(--section-space)]"
+      className={`${isDark ? "surface-dark" : "surface-light"} relative overflow-x-clip border-t border-border py-[var(--section-space)]`}
     >
-      <div className="mx-auto flex w-[var(--container)] flex-col gap-12 lg:gap-16">
+      {isDark && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_48%_36%_at_18%_14%,color-mix(in_srgb,var(--brand-electric)_11%,transparent)_0%,transparent_72%),radial-gradient(ellipse_42%_34%_at_86%_24%,color-mix(in_srgb,var(--brand-violet)_11%,transparent)_0%,transparent_72%)]"
+        />
+      )}
+
+      <div className="relative mx-auto flex w-[var(--container)] flex-col gap-12 lg:gap-16">
         {/* Section header */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-12">
           <div className="flex flex-col gap-5">
@@ -96,28 +109,43 @@ export default function PricingSection({
           {tiers.map((tier, index) => {
             const accentViolet = index === 1 || index === 3;
             const accentRule = accentViolet
-              ? "bg-[var(--brand-violet)]"
-              : "bg-[var(--brand-electric)]";
+              ? isDark
+                ? "bg-[var(--brand-violet-soft)]"
+                : "bg-[var(--brand-violet)]"
+              : isDark
+                ? "bg-[var(--brand-electric-bright)]"
+                : "bg-[var(--brand-electric)]";
             const accentText = accentViolet
               ? "text-[var(--brand-violet-ink)]"
               : "text-[var(--brand-accent-ink)]";
+            const cardSurface = isDark
+              ? "border-white/12 bg-[var(--brand-navy-surface)] hover:shadow-[0_24px_60px_-34px_rgba(37,99,235,0.42)]"
+              : "border-border bg-white hover:shadow-sm";
             const hoverBorder = accentViolet
-              ? "hover:border-[var(--brand-violet)]/45"
-              : "hover:border-[var(--brand-electric)]/45";
+              ? isDark
+                ? "hover:border-[var(--brand-violet-soft)]/55"
+                : "hover:border-[var(--brand-violet)]/45"
+              : isDark
+                ? "hover:border-[var(--brand-electric-bright)]/55"
+                : "hover:border-[var(--brand-electric)]/45";
             const priceAccentBorder = accentViolet
-              ? "group-hover:border-[var(--brand-violet)]"
-              : "group-hover:border-[var(--brand-electric)]";
+              ? isDark
+                ? "group-hover:border-[var(--brand-violet-soft)]"
+                : "group-hover:border-[var(--brand-violet)]"
+              : isDark
+                ? "group-hover:border-[var(--brand-electric-bright)]"
+                : "group-hover:border-[var(--brand-electric)]";
 
             return (
               <BlurReveal
                 key={tier.id}
                 as="article"
                 delay={(index % 4) * 0.06}
-                className={`group relative flex h-full flex-col border border-border bg-white p-7 transition-[border-color,box-shadow] duration-300 lg:p-8 ${hoverBorder} hover:shadow-sm`}
+                className={`group relative flex h-full flex-col border p-7 transition-[border-color,box-shadow] duration-300 lg:p-8 xl:p-7 ${cardSurface} ${hoverBorder}`}
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-[2px] opacity-35 transition-opacity duration-300 group-hover:opacity-100 ${accentRule}`}
+                  className={`absolute inset-x-0 top-0 h-[2px] opacity-40 transition-opacity duration-300 group-hover:opacity-100 ${accentRule}`}
                 />
 
                 <div className="flex items-center justify-between gap-4">
@@ -128,7 +156,7 @@ export default function PricingSection({
                   </span>
                 </div>
 
-                <h3 className="mt-6 text-[length:var(--text-h3)] font-normal leading-[1.2] text-foreground md:min-h-[2.5em]">
+                <h3 className="mt-6 text-[length:var(--text-h3)] font-normal leading-[1.2] text-foreground md:min-h-[2.5em] xl:min-h-[3.6em]">
                   {tier.title}
                 </h3>
 
@@ -136,11 +164,9 @@ export default function PricingSection({
                 <div
                   className={`mt-6 flex flex-col justify-end border-l-2 border-border pl-4 transition-colors duration-300 md:min-h-[4.25rem] ${priceAccentBorder}`}
                 >
-                  {tier.pricePrefix && (
-                    <span className="mb-1 text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                      {tier.pricePrefix}
-                    </span>
-                  )}
+                  <span className="mb-1 min-h-[1rem] text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                    {tier.pricePrefix ?? ""}
+                  </span>
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                     <span className="font-[family-name:var(--font-heading)] text-[clamp(1.75rem,1.45rem+0.7vw,2.15rem)] font-normal leading-[1] tracking-[-0.03em] text-foreground tabular-nums">
                       {tier.price}
@@ -199,7 +225,11 @@ export default function PricingSection({
         {/* Scope & complexity transparency note */}
         <BlurReveal
           delay={0.12}
-          className="flex items-start gap-3 border-l-2 border-[var(--brand-electric)]/55 pl-4 text-[length:var(--text-small)] leading-[1.65] text-muted-foreground sm:items-center"
+          className={`flex items-start gap-3 border-l-2 pl-4 text-[length:var(--text-small)] leading-[1.65] text-muted-foreground sm:items-center ${
+            isDark
+              ? "border-[var(--brand-electric-bright)]/55"
+              : "border-[var(--brand-electric)]/55"
+          }`}
         >
           <Info
             aria-hidden="true"
@@ -211,65 +241,73 @@ export default function PricingSection({
 
         {/* Optional recurring services */}
         {recurring && (
-        <BlurReveal
-          delay={0.16}
-          className="border border-border bg-white p-7 lg:p-11"
-        >
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-            <div className="flex flex-col justify-between gap-6">
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center gap-2.5 text-[var(--brand-violet-ink)]">
-                  <RefreshCw className="size-3.5" strokeWidth={1.75} />
-                  <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)]">
-                    {recurring.tag}
-                  </p>
-                </div>
-                <h3 className="text-[length:var(--text-h2)] font-normal leading-[1.12] text-foreground">
-                  {recurring.title}
-                </h3>
-                <p className="max-w-[28rem] text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
-                  {recurring.description}
-                </p>
-              </div>
-
-              <div className="w-fit border-t border-border pt-4">
-                <p className="font-[family-name:var(--font-heading)] text-[1.2rem] font-normal text-foreground">
-                  {recurring.planLabel}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:border-l lg:border-border lg:pl-12">
-              {recurring.items.map((item, index) => (
-                <div
-                  key={item.id}
-                  className={`flex flex-col gap-2 py-5 first:pt-0 last:pb-0 ${
-                    index < recurring.items.length - 1 ? "border-b border-border" : ""
-                  } ${index === recurring.items.length - 2 ? "sm:border-b-0" : ""} ${
-                    index < 2 ? "sm:pt-2" : "sm:pb-2"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className={`size-1.5 shrink-0 ${
-                        index % 2 === 0
-                          ? "bg-[var(--brand-electric)]"
-                          : "bg-[var(--brand-violet)]"
-                      }`}
-                    />
-                    <h4 className="font-[family-name:var(--font-heading)] text-[1.125rem] font-normal text-foreground">
-                      {item.title}
-                    </h4>
+          <BlurReveal
+            delay={0.16}
+            className={`border p-7 lg:p-11 ${
+              isDark
+                ? "border-white/12 bg-[var(--brand-navy-surface)]"
+                : "border-border bg-white"
+            }`}
+          >
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+              <div className="flex flex-col justify-between gap-6">
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center gap-2.5 text-[var(--brand-violet-ink)]">
+                    <RefreshCw className="size-3.5" strokeWidth={1.75} />
+                    <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)]">
+                      {recurring.tag}
+                    </p>
                   </div>
-                  <p className="pl-4 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
-                    {item.description}
+                  <h3 className="text-[length:var(--text-h2)] font-normal leading-[1.12] text-foreground">
+                    {recurring.title}
+                  </h3>
+                  <p className="max-w-[28rem] text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
+                    {recurring.description}
                   </p>
                 </div>
-              ))}
+
+                <div className="w-fit border-t border-border pt-4">
+                  <p className="font-[family-name:var(--font-heading)] text-[1.2rem] font-normal text-foreground">
+                    {recurring.planLabel}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:border-l lg:border-border lg:pl-12">
+                {recurring.items.map((item, index) => (
+                  <div
+                    key={item.id}
+                    className={`flex flex-col gap-2 py-5 first:pt-0 last:pb-0 ${
+                      index < recurring.items.length - 1 ? "border-b border-border" : ""
+                    } ${index === recurring.items.length - 2 ? "sm:border-b-0" : ""} ${
+                      index < 2 ? "sm:pt-2" : "sm:pb-2"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className={`size-1.5 shrink-0 ${
+                          index % 2 === 0
+                            ? isDark
+                              ? "bg-[var(--brand-electric-bright)]"
+                              : "bg-[var(--brand-electric)]"
+                            : isDark
+                              ? "bg-[var(--brand-violet-soft)]"
+                              : "bg-[var(--brand-violet)]"
+                        }`}
+                      />
+                      <h4 className="font-[family-name:var(--font-heading)] text-[1.125rem] font-normal text-foreground">
+                        {item.title}
+                      </h4>
+                    </div>
+                    <p className="pl-4 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </BlurReveal>
+          </BlurReveal>
         )}
 
         {/* Prominent CTA strip */}
@@ -289,17 +327,31 @@ export default function PricingSection({
               {cta.description}
             </p>
           </div>
-          <Link
-            to={cta.href ?? "/contact"}
-            className="btn-primary group w-full shrink-0 sm:w-auto"
-          >
-            <span>{cta.buttonText}</span>
-            <ArrowRight
-              aria-hidden="true"
-              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-              strokeWidth={1.75}
-            />
-          </Link>
+          {isHashCta ? (
+            <a
+              href={ctaHref}
+              className="btn-primary group w-full shrink-0 sm:w-auto"
+            >
+              <span>{cta.buttonText}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+              />
+            </a>
+          ) : (
+            <Link
+              to={ctaHref}
+              className="btn-primary group w-full shrink-0 sm:w-auto"
+            >
+              <span>{cta.buttonText}</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+              />
+            </Link>
+          )}
         </BlurReveal>
       </div>
     </section>

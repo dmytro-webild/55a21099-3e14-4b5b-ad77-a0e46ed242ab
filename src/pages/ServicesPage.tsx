@@ -5,6 +5,7 @@ import ServicesIntroSection from "@/components/sections/services/ServicesIntroSe
 import ServiceDetailSection from "@/components/sections/services/ServiceDetailSection";
 import ServicesComparisonSection from "@/components/sections/services/ServicesComparisonSection";
 import ProcessSection from "@/components/sections/features/ProcessSection";
+import PricingSection from "@/components/sections/pricing/PricingSection";
 import MonthlySupportSection from "@/components/sections/pricing/MonthlySupportSection";
 import FinalCtaSection from "@/components/sections/contact/FinalCtaSection";
 import { useLanguage } from "@/utils/i18n";
@@ -15,7 +16,7 @@ import {
 } from "@/utils/servicesContent";
 
 export default function ServicesPage() {
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const content = SERVICES_PAGE_CONTENT[lang];
   const [selectedServiceId, setSelectedServiceId] = useState<ServiceDetailId | null>(null);
 
@@ -117,18 +118,37 @@ export default function ServicesPage() {
         />
       </div>
 
-      <div id="monthly-support" data-section="services-monthly-support">
-        <MonthlySupportSection
+      <div id="pricing" data-section="services-pricing">
+        <PricingSection
           sectionNumber="07"
           surface="dark"
+          tag={t.pricing.tag}
+          title={t.pricing.title}
+          description={t.pricing.description}
+          includesLabel={t.pricing.includesLabel}
+          tiers={t.pricing.tiers}
+          scopeNote={t.pricing.scopeNote}
+          cta={{
+            title: t.pricing.cta.title,
+            description: t.pricing.cta.description,
+            buttonText: t.pricing.cta.buttonText,
+            href: "#contact",
+          }}
+        />
+      </div>
+
+      <div id="monthly-support" data-section="services-monthly-support">
+        <MonthlySupportSection
+          sectionNumber="08"
+          surface="light"
           copy={MONTHLY_SUPPORT_CONTENT[lang]}
         />
       </div>
 
       <div id="contact" data-section="services-contact">
         <FinalCtaSection
-          sectionNumber="08"
-          surface="light"
+          sectionNumber="09"
+          surface="dark"
           selectedService={selectedServiceOption}
           tag={content.cta.tag}
           title={content.cta.title}
