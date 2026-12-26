@@ -13,10 +13,11 @@ type LoaderParticleCountProps = {
 };
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+let hasPlayedIntro = false;
 
 export default function LoaderParticleCount({ brand = "Joaura", label = "Particles live", count, introDelay = 1.4, onComplete }: LoaderParticleCountProps) {
   const reduce = useReducedMotion();
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(hasPlayedIntro);
   const numRef = useRef<HTMLParagraphElement>(null);
   const finish = useRef(onComplete);
 
@@ -25,7 +26,9 @@ export default function LoaderParticleCount({ brand = "Joaura", label = "Particl
   });
 
   useEffect(() => {
+    if (done) return;
     if (reduce) {
+      hasPlayedIntro = true;
       setDone(true);
       finish.current?.();
       return;
@@ -39,6 +42,7 @@ export default function LoaderParticleCount({ brand = "Joaura", label = "Particl
       },
     });
     const t = window.setTimeout(() => {
+      hasPlayedIntro = true;
       setDone(true);
       finish.current?.();
     }, (introDelay + 1) * 1000);
@@ -46,7 +50,7 @@ export default function LoaderParticleCount({ brand = "Joaura", label = "Particl
       run.stop();
       window.clearTimeout(t);
     };
-  }, [reduce, count, introDelay]);
+  }, [done, reduce, count, introDelay]);
 
   if (done) return null;
 

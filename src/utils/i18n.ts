@@ -146,12 +146,10 @@ export type SiteCopy = {
     navTitle: string;
     servicesTitle: string;
     contactTitle: string;
-    emailPlaceholder: string;
-    phonePlaceholder: string;
     montreal: string;
     toronto: string;
-    socialLabel: string;
-    legal: { text: string; href: string }[];
+    ctaText: string;
+    languages: string;
     copyright: string;
   };
 };
@@ -487,15 +485,10 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       navTitle: "Navigation",
       servicesTitle: "Services",
       contactTitle: "Contact",
-      emailPlaceholder: "Email placeholder — ",
-      phonePlaceholder: "Phone placeholder — ",
-      montreal: "Montréal, QC (Address placeholder)",
-      toronto: "Toronto, ON (Address placeholder)",
-      socialLabel: "Social links",
-      legal: [
-        { text: "Privacy Policy", href: "/contact" },
-        { text: "Terms of Use", href: "/contact" },
-      ],
+      montreal: "Montréal, QC",
+      toronto: "Toronto, ON",
+      ctaText: "Start a conversation",
+      languages: "English · Français",
       copyright: "© 2026 Joaura. All rights reserved.",
     },
   },
@@ -829,15 +822,10 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       navTitle: "Navigation",
       servicesTitle: "Services",
       contactTitle: "Contact",
-      emailPlaceholder: "Courriel à ajouter — ",
-      phonePlaceholder: "Téléphone à ajouter — ",
-      montreal: "Montréal, QC (Adresse à ajouter)",
-      toronto: "Toronto, ON (Adresse à ajouter)",
-      socialLabel: "Réseaux sociaux",
-      legal: [
-        { text: "Confidentialité", href: "/contact" },
-        { text: "Conditions d'utilisation", href: "/contact" },
-      ],
+      montreal: "Montréal, QC",
+      toronto: "Toronto, ON",
+      ctaText: "Entamer la discussion",
+      languages: "Français · English",
       copyright: "© 2026 Joaura. Tous droits réservés.",
     },
   },

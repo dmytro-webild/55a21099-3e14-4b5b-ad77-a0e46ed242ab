@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
@@ -11,10 +12,17 @@ import FinalCtaSection from "@/components/sections/contact/FinalCtaSection";
 import { useLanguage } from "@/utils/i18n";
 
 export default function HomePage() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+
+  useEffect(() => {
+    document.title =
+      lang === "fr"
+        ? "Joaura | Expériences numériques et solutions intelligentes"
+        : "Joaura | Digital Experiences & Intelligent Solutions";
+  }, [lang]);
 
   return (
-    <main data-pattern="grid" className="relative overflow-x-clip">
+    <div data-pattern="grid" className="relative overflow-x-clip">
       <div className="kit-pattern" aria-hidden="true" />
       <ParticleDriftStage variant="signal" />
       <LoaderParticleCount
@@ -128,6 +136,6 @@ export default function HomePage() {
           retryText={t.cta.retryText}
         />
       </div>
-    </main>
+    </div>
   );
 }

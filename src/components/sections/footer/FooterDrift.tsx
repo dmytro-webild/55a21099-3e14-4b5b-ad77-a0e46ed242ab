@@ -12,12 +12,12 @@ type FooterDriftProps = {
   columns?: { title: string; links: FooterLink[] }[];
   contactColumn?: {
     title: string;
-    emailPlaceholder: string;
-    phonePlaceholder: string;
     montreal: string;
     toronto: string;
-    socialLabel: string;
-    socials: FooterLink[];
+    languages?: string;
+    ctaLink?: FooterLink;
+    socialLabel?: string;
+    socials?: FooterLink[];
   };
   legal?: FooterLink[];
   copyright?: string;
@@ -101,40 +101,54 @@ export default function FooterDrift({
                   {contactColumn.title}
                 </h3>
                 <ul className="grid gap-2.5 text-[length:var(--text-small)] text-muted-foreground">
-                  <li>{contactColumn.emailPlaceholder}</li>
-                  <li>{contactColumn.phonePlaceholder}</li>
                   <li>{contactColumn.montreal}</li>
                   <li>{contactColumn.toronto}</li>
+                  {contactColumn.languages && <li>{contactColumn.languages}</li>}
                 </ul>
               </div>
-              <div>
-                <p className="mb-3 text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                  {contactColumn.socialLabel}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {contactColumn.socials.map((social) =>
-                    isRouteHref(social.href) ? (
-                      <Link
-                        key={social.text}
-                        to={social.href}
-                        className="inline-flex items-center gap-1.5 border border-white/14 px-3 py-1.5 text-[0.75rem] text-muted-foreground transition-colors duration-200 hover:border-[var(--brand-electric-bright)] hover:text-foreground"
-                      >
-                        <span>{social.text}</span>
-                        <ArrowUpRight className="size-3" strokeWidth={1.6} />
-                      </Link>
-                    ) : (
-                      <a
-                        key={social.text}
-                        href={social.href}
-                        className="inline-flex items-center gap-1.5 border border-white/14 px-3 py-1.5 text-[0.75rem] text-muted-foreground transition-colors duration-200 hover:border-[var(--brand-electric-bright)] hover:text-foreground"
-                      >
-                        <span>{social.text}</span>
-                        <ArrowUpRight className="size-3" strokeWidth={1.6} />
-                      </a>
-                    ),
-                  )}
+              {contactColumn.ctaLink && (
+                <div>
+                  <Link
+                    to={contactColumn.ctaLink.href}
+                    className="inline-flex items-center gap-1.5 border border-white/16 px-4 py-2 text-[0.8125rem] font-medium text-foreground transition-colors duration-200 hover:border-[var(--brand-electric-bright)] hover:text-[var(--brand-electric-bright)]"
+                  >
+                    <span>{contactColumn.ctaLink.text}</span>
+                    <ArrowUpRight className="size-3.5" strokeWidth={1.6} />
+                  </Link>
                 </div>
-              </div>
+              )}
+              {contactColumn.socials && contactColumn.socials.length > 0 && (
+                <div>
+                  {contactColumn.socialLabel && (
+                    <p className="mb-3 text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                      {contactColumn.socialLabel}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {contactColumn.socials.map((social) =>
+                      isRouteHref(social.href) ? (
+                        <Link
+                          key={social.text}
+                          to={social.href}
+                          className="inline-flex items-center gap-1.5 border border-white/14 px-3 py-1.5 text-[0.75rem] text-muted-foreground transition-colors duration-200 hover:border-[var(--brand-electric-bright)] hover:text-foreground"
+                        >
+                          <span>{social.text}</span>
+                          <ArrowUpRight className="size-3" strokeWidth={1.6} />
+                        </Link>
+                      ) : (
+                        <a
+                          key={social.text}
+                          href={social.href}
+                          className="inline-flex items-center gap-1.5 border border-white/14 px-3 py-1.5 text-[0.75rem] text-muted-foreground transition-colors duration-200 hover:border-[var(--brand-electric-bright)] hover:text-foreground"
+                        >
+                          <span>{social.text}</span>
+                          <ArrowUpRight className="size-3" strokeWidth={1.6} />
+                        </a>
+                      ),
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

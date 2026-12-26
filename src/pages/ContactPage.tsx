@@ -14,15 +14,11 @@ export default function ContactPage() {
   const serviceParam = searchParams.get("service") ?? undefined;
 
   useEffect(() => {
-    const prevTitle = document.title;
     document.title = content.metaTitle;
-    return () => {
-      document.title = prevTitle;
-    };
   }, [content.metaTitle]);
 
   return (
-    <main data-pattern="grid" className="relative overflow-x-clip">
+    <div data-pattern="grid" className="relative overflow-x-clip">
       <div className="kit-pattern" aria-hidden="true" />
       <ParticleDriftStage variant="signal" />
 
@@ -52,6 +48,6 @@ export default function ContactPage() {
           items={content.faq.items}
         />
       </div>
-    </main>
+    </div>
   );
 }

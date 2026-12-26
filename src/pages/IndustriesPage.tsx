@@ -12,11 +12,7 @@ export default function IndustriesPage() {
   const content = INDUSTRIES_PAGE_CONTENT[lang];
 
   useEffect(() => {
-    const prevTitle = document.title;
     document.title = content.metaTitle;
-    return () => {
-      document.title = prevTitle;
-    };
   }, [content.metaTitle]);
 
   const railItems = content.sectors.map((sector) => ({
@@ -26,7 +22,7 @@ export default function IndustriesPage() {
   }));
 
   return (
-    <main data-pattern="grid" className="relative overflow-x-clip">
+    <div data-pattern="grid" className="relative overflow-x-clip">
       <div className="kit-pattern" aria-hidden="true" />
       <ParticleDriftStage variant="signal" />
 
@@ -76,6 +72,6 @@ export default function IndustriesPage() {
           secondaryCta={{ text: content.closingCta.secondaryCta, href: "/work" }}
         />
       </div>
-    </main>
+    </div>
   );
 }

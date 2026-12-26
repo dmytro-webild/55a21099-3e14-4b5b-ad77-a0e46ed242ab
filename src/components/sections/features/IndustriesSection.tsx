@@ -1,5 +1,15 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
+
+const INDUSTRY_ANCHOR: Record<string, string> = {
+  professional: "professional-services",
+  realestate: "real-estate",
+  restaurants: "restaurants",
+  construction: "construction-renovation",
+  healthcare: "healthcare",
+  ecommerce: "ecommerce",
+};
 
 type IndustryItem = {
   id: string;
@@ -66,8 +76,12 @@ export default function IndustriesSection({
               delay={Math.min(index * 0.04, 0.24)}
               className="group relative border-b border-border transition-colors duration-300 hover:bg-white/[0.025]"
             >
-              <a
-                href="/contact"
+              <Link
+                to={
+                  INDUSTRY_ANCHOR[item.id]
+                    ? `/industries#${INDUSTRY_ANCHOR[item.id]}`
+                    : "/industries"
+                }
                 className="grid grid-cols-1 items-baseline gap-3 py-7 md:grid-cols-[3.5rem_minmax(0,1.1fr)_minmax(0,1.5fr)_minmax(0,0.9fr)_auto] md:items-center md:gap-6 md:py-8 lg:px-4"
               >
                 <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-muted-foreground transition-colors duration-200 group-hover:text-[var(--brand-accent-ink)]">
@@ -91,7 +105,7 @@ export default function IndustriesSection({
                   className="hidden size-4 text-muted-foreground transition-all duration-300 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--brand-accent-ink)] md:block"
                   strokeWidth={1.6}
                 />
-              </a>
+              </Link>
             </BlurReveal>
           ))}
         </div>

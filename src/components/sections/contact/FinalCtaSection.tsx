@@ -174,6 +174,7 @@ export default function FinalCtaSection({
                     type="text"
                     name="name"
                     required
+                    autoComplete="name"
                     placeholder={namePlaceholder}
                     className={fieldClass}
                   />
@@ -187,6 +188,7 @@ export default function FinalCtaSection({
                     type="email"
                     name="email"
                     required
+                    autoComplete="email"
                     placeholder={emailPlaceholder}
                     className={fieldClass}
                   />
@@ -201,6 +203,7 @@ export default function FinalCtaSection({
                   <input
                     type="text"
                     name="company"
+                    autoComplete="organization"
                     placeholder={companyPlaceholder}
                     className={fieldClass}
                   />

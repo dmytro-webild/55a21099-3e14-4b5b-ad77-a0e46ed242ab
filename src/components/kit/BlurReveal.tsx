@@ -52,7 +52,7 @@ const BlurReveal = ({ as = "div", words, children, className, wordClassName, del
         className={className}
       >
         {list.map((word, i) => (
-          <motion.div
+          <motion.span
             key={i}
             aria-hidden="true"
             variants={{ hidden, show: shown }}
@@ -60,7 +60,7 @@ const BlurReveal = ({ as = "div", words, children, className, wordClassName, del
             className={`inline-block${i < list.length - 1 ? " mr-[0.25em]" : ""}${wordClassName ? ` ${typeof wordClassName === "function" ? wordClassName(word) : wordClassName}` : ""}`}
           >
             {word}
-          </motion.div>
+          </motion.span>
         ))}
       </Tag>
     );

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import StarButton from "@/components/kit/StarButton";
@@ -131,14 +132,23 @@ export default function HeroDrift({
                   href={primaryButton.href}
                   className="w-full sm:w-auto"
                 />
-                {secondaryButton && (
-                  <a
-                    href={secondaryButton.href}
-                    className="btn-secondary w-full bg-white/[0.02] sm:w-auto"
-                  >
-                    <span className="btn-label">{secondaryButton.text}</span>
-                  </a>
-                )}
+                {secondaryButton &&
+                  (secondaryButton.href.startsWith("/") &&
+                  !secondaryButton.href.startsWith("/#") ? (
+                    <Link
+                      to={secondaryButton.href}
+                      className="btn-secondary w-full bg-white/[0.02] sm:w-auto"
+                    >
+                      <span className="btn-label">{secondaryButton.text}</span>
+                    </Link>
+                  ) : (
+                    <a
+                      href={secondaryButton.href}
+                      className="btn-secondary w-full bg-white/[0.02] sm:w-auto"
+                    >
+                      <span className="btn-label">{secondaryButton.text}</span>
+                    </a>
+                  ))}
               </BlurReveal>
             </div>
           </div>
@@ -150,7 +160,7 @@ export default function HeroDrift({
               className="mt-9 hidden items-center justify-between lg:flex"
             >
               <a
-                href="/about"
+                href="#about"
                 className="group inline-flex items-center gap-3.5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-[#9eaac6] transition-colors hover:text-foreground"
               >
                 <span aria-hidden="true" className="relative h-7 w-px overflow-hidden bg-white/15">
