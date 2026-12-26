@@ -5,7 +5,6 @@ import HeroDrift from "@/components/sections/hero/HeroDrift";
 import IntroSection from "@/components/sections/about/IntroSection";
 import ServicesSection from "@/components/sections/features/ServicesSection";
 import WhyJoauraSection from "@/components/sections/about/WhyJoauraSection";
-import IndustriesSection from "@/components/sections/features/IndustriesSection";
 import ProcessSection from "@/components/sections/features/ProcessSection";
 import SelectedWorkSection from "@/components/sections/work/SelectedWorkSection";
 import PricingSection from "@/components/sections/pricing/PricingSection";
@@ -94,12 +93,22 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="industries" data-section="industries">
-        <IndustriesSection
-          tag={t.industries.tag}
-          title={t.industries.title}
-          description={t.industries.description}
-          items={t.industries.items}
+      <div id="pricing" data-section="pricing">
+        <PricingSection
+          sectionNumber="04"
+          surface="dark"
+          tag={t.pricing.tag}
+          title={t.pricing.title}
+          description={t.pricing.description}
+          includesLabel={t.pricing.includesLabel}
+          tiers={t.pricing.tiers}
+          scopeNote={t.pricing.scopeNote}
+          cta={{
+            title: t.pricing.cta.title,
+            description: t.pricing.cta.description,
+            buttonText: t.pricing.cta.buttonText,
+            href: "/contact",
+          }}
         />
       </div>
 
@@ -132,36 +141,18 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="pricing" data-section="pricing">
-        <PricingSection
-          sectionNumber="07"
-          tag={t.pricing.tag}
-          title={t.pricing.title}
-          description={t.pricing.description}
-          includesLabel={t.pricing.includesLabel}
-          tiers={t.pricing.tiers}
-          scopeNote={t.pricing.scopeNote}
-          cta={{
-            title: t.pricing.cta.title,
-            description: t.pricing.cta.description,
-            buttonText: t.pricing.cta.buttonText,
-            href: "/contact",
-          }}
-        />
-      </div>
-
       <div id="monthly-support" data-section="monthly-support">
         <MonthlySupportSection
-          sectionNumber="08"
-          surface="dark"
+          sectionNumber="07"
+          surface="light"
           copy={MONTHLY_SUPPORT_CONTENT[lang]}
         />
       </div>
 
       <div id="contact" data-section="contact">
         <FinalCtaSection
-          sectionNumber="09"
-          surface="light"
+          sectionNumber="08"
+          surface="dark"
           tag={t.cta.tag}
           title={t.cta.title}
           description={t.cta.description}
