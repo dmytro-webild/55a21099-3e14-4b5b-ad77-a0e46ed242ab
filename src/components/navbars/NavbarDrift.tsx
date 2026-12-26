@@ -28,12 +28,12 @@ export default function NavbarDrift({
   navItems = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
-    { name: "Industries", href: "/#industries" },
-    { name: "Work", href: "/#work" },
-    { name: "About", href: "/#about" },
-    { name: "Contact", href: "/#contact" },
+    { name: "Industries", href: "/industries" },
+    { name: "Work", href: "/work" },
+    { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
   ],
-  primaryButton = { text: "Let's Talk", href: "/#contact" },
+  primaryButton = { text: "Let's Talk", href: "/contact" },
   lang = "en",
   onLangChange,
   menuOpenLabel = "Open menu",
@@ -55,8 +55,8 @@ export default function NavbarDrift({
   }, []);
 
   const isActive = (href: string) => {
-    if (href === "/services") return pathname === "/services";
     if (href === "/") return pathname === "/";
+    if (href.startsWith("/") && !href.includes("#")) return pathname === href;
     return false;
   };
 

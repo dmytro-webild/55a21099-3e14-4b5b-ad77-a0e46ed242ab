@@ -67,7 +67,7 @@ export default function IndustriesSection({
               className="group relative border-b border-border transition-colors duration-300 hover:bg-white/[0.025]"
             >
               <a
-                href="/#contact"
+                href="/contact"
                 className="grid grid-cols-1 items-baseline gap-3 py-7 md:grid-cols-[3.5rem_minmax(0,1.1fr)_minmax(0,1.5fr)_minmax(0,0.9fr)_auto] md:items-center md:gap-6 md:py-8 lg:px-4"
               >
                 <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-muted-foreground transition-colors duration-200 group-hover:text-[var(--brand-accent-ink)]">
