@@ -28,7 +28,7 @@ type PricingSectionProps = {
   includesLabel: string;
   tiers: PricingTier[];
   scopeNote: string;
-  recurring: {
+  recurring?: {
     tag: string;
     title: string;
     description: string;
@@ -210,6 +210,7 @@ export default function PricingSection({
         </BlurReveal>
 
         {/* Optional recurring services */}
+        {recurring && (
         <BlurReveal
           delay={0.16}
           className="border border-border bg-white p-7 lg:p-11"
@@ -269,6 +270,7 @@ export default function PricingSection({
             </div>
           </div>
         </BlurReveal>
+        )}
 
         {/* Prominent CTA strip */}
         <BlurReveal

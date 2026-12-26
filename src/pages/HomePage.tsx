@@ -9,9 +9,11 @@ import IndustriesSection from "@/components/sections/features/IndustriesSection"
 import ProcessSection from "@/components/sections/features/ProcessSection";
 import SelectedWorkSection from "@/components/sections/work/SelectedWorkSection";
 import PricingSection from "@/components/sections/pricing/PricingSection";
+import MonthlySupportSection from "@/components/sections/pricing/MonthlySupportSection";
 import FinalCtaSection from "@/components/sections/contact/FinalCtaSection";
 import { LOGO_URL } from "@/components/Layout";
 import { useLanguage } from "@/utils/i18n";
+import { MONTHLY_SUPPORT_CONTENT } from "@/utils/monthlySupportContent";
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
@@ -139,7 +141,6 @@ export default function HomePage() {
           includesLabel={t.pricing.includesLabel}
           tiers={t.pricing.tiers}
           scopeNote={t.pricing.scopeNote}
-          recurring={t.pricing.recurring}
           cta={{
             title: t.pricing.cta.title,
             description: t.pricing.cta.description,
@@ -149,10 +150,18 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="contact" data-section="contact">
-        <FinalCtaSection
+      <div id="monthly-support" data-section="monthly-support">
+        <MonthlySupportSection
           sectionNumber="08"
           surface="dark"
+          copy={MONTHLY_SUPPORT_CONTENT[lang]}
+        />
+      </div>
+
+      <div id="contact" data-section="contact">
+        <FinalCtaSection
+          sectionNumber="09"
+          surface="light"
           tag={t.cta.tag}
           title={t.cta.title}
           description={t.cta.description}
