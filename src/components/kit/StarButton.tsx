@@ -1,11 +1,13 @@
+import { Link } from "react-router-dom";
+
 type StarButtonProps = { text: string; href: string; className?: string };
 
+const isInternalRoute = (href: string) => href.startsWith("/") && !href.startsWith("/#");
+
 export default function StarButton({ text, href, className }: StarButtonProps) {
-  return (
-    <a
-      href={href}
-      className={`btn-primary group inline-flex items-center justify-between gap-4 pr-3.5 ${className ?? ""}`}
-    >
+  const classes = `btn-primary group inline-flex items-center justify-between gap-4 pr-3.5 ${className ?? ""}`;
+  const content = (
+    <>
       <span className="btn-label">{text}</span>
       <span
         aria-hidden="true"
@@ -23,6 +25,20 @@ export default function StarButton({ text, href, className }: StarButtonProps) {
           />
         </svg>
       </span>
+    </>
+  );
+
+  if (isInternalRoute(href)) {
+    return (
+      <Link to={href} className={classes}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={href} className={classes}>
+      {content}
     </a>
   );
 }

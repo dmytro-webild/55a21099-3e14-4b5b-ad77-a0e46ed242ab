@@ -446,7 +446,7 @@ export default function SelectedWorkSection({
                     {closeModal}
                   </button>
                   <a
-                    href="/#contact"
+                    href="/contact"
                     onClick={() => setSelected(null)}
                     className="btn-primary"
                   >

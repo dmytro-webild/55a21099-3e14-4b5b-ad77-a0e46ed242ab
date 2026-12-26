@@ -49,9 +49,8 @@ function ScrollManager() {
 
 function LayoutShell() {
   const { lang, setLang, t } = useLanguage();
-  const { pathname } = useLocation();
   const servicesContent = SERVICES_PAGE_CONTENT[lang];
-  const contactHref = pathname === "/" || pathname === "/services" ? "#contact" : "/#contact";
+  const contactHref = "/contact";
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -69,9 +68,9 @@ function LayoutShell() {
           navItems={[
             { name: t.nav.home, href: "/" },
             { name: t.nav.services, href: "/services" },
-            { name: t.nav.industries, href: "/#industries" },
-            { name: t.nav.work, href: "/#work" },
-            { name: t.nav.about, href: "/#about" },
+            { name: t.nav.industries, href: "/industries" },
+            { name: t.nav.work, href: "/work" },
+            { name: t.nav.about, href: "/about" },
             { name: t.nav.contact, href: contactHref },
           ]}
           primaryButton={{ text: t.nav.cta, href: contactHref }}
@@ -93,9 +92,9 @@ function LayoutShell() {
               links: [
                 { text: t.nav.home, href: "/" },
                 { text: t.nav.services, href: "/services" },
-                { text: t.nav.industries, href: "/#industries" },
-                { text: t.nav.work, href: "/#work" },
-                { text: t.nav.about, href: "/#about" },
+                { text: t.nav.industries, href: "/industries" },
+                { text: t.nav.work, href: "/work" },
+                { text: t.nav.about, href: "/about" },
                 { text: t.nav.contact, href: contactHref },
               ],
             },
