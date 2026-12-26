@@ -264,7 +264,7 @@ export default function ServicesSection({
 
                 <div className="mt-auto pt-2">
                   <a
-                    href="#contact"
+                    href="/#contact"
                     className="btn-link group/link text-foreground"
                   >
                     <span>{item.linkText}</span>

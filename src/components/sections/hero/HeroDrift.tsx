@@ -21,8 +21,8 @@ export default function HeroDrift({
   title = "Smarter businesses start with intelligent technology.",
   description = "We help businesses move forward through premium digital experiences, intelligent automation and technology designed around the way they work.",
   tags = ["Web Experiences", "E-Commerce", "AI Automation", "Custom Software"],
-  primaryButton = { text: "Start a Project", href: "#contact" },
-  secondaryButton = { text: "Explore Our Services", href: "#services" },
+  primaryButton = { text: "Start a Project", href: "/#contact" },
+  secondaryButton = { text: "Explore Our Services", href: "/services" },
   scrollCue,
   introDelay = 0,
   className,
@@ -150,7 +150,7 @@ export default function HeroDrift({
               className="mt-9 hidden items-center justify-between lg:flex"
             >
               <a
-                href="#about"
+                href="/#about"
                 className="group inline-flex items-center gap-3.5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-[#9eaac6] transition-colors hover:text-foreground"
               >
                 <span aria-hidden="true" className="relative h-7 w-px overflow-hidden bg-white/15">

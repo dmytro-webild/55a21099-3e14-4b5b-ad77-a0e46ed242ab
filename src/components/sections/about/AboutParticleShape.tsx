@@ -26,7 +26,7 @@ const AboutParticleShape = ({
   note = "Reduced motion keeps it still.",
   hint = "Move across it",
   touchHint = "Drag across it",
-  primaryButton = { text: "Start a project", href: "#contact" },
+  primaryButton = { text: "Start a project", href: "/#contact" },
   ariaLabel,
   className,
 }: AboutParticleShapeProps) => {

@@ -493,8 +493,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       toronto: "Toronto, ON (Address placeholder)",
       socialLabel: "Social links",
       legal: [
-        { text: "Privacy Policy", href: "#contact" },
-        { text: "Terms of Use", href: "#contact" },
+        { text: "Privacy Policy", href: "/#contact" },
+        { text: "Terms of Use", href: "/#contact" },
       ],
       copyright: "© 2026 Joaura. All rights reserved.",
     },
@@ -835,8 +835,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       toronto: "Toronto, ON (Adresse à ajouter)",
       socialLabel: "Réseaux sociaux",
       legal: [
-        { text: "Confidentialité", href: "#contact" },
-        { text: "Conditions d'utilisation", href: "#contact" },
+        { text: "Confidentialité", href: "/#contact" },
+        { text: "Conditions d'utilisation", href: "/#contact" },
       ],
       copyright: "© 2026 Joaura. Tous droits réservés.",
     },

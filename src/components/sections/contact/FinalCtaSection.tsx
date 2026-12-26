@@ -1,11 +1,14 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, ChevronDown, MapPin } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 type FinalCtaSectionProps = {
+  sectionNumber?: string;
+  surface?: "light" | "dark";
+  selectedService?: string;
   tag: string;
   title: string;
   description: string;
@@ -30,10 +33,10 @@ type FinalCtaSectionProps = {
   retryText: string;
 };
 
-const fieldClass =
-  "h-12 w-full border border-input bg-white px-4 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-[var(--brand-electric)] focus:outline-none";
-
 export default function FinalCtaSection({
+  sectionNumber = "07",
+  surface = "light",
+  selectedService,
   tag,
   title,
   description,
@@ -60,6 +63,27 @@ export default function FinalCtaSection({
   const form = useSiteForm();
   const [validationError, setValidationError] = useState("");
   const [retryMode, setRetryMode] = useState(false);
+  const [serviceValue, setServiceValue] = useState(selectedService ?? serviceOptions[0] ?? "");
+
+  useEffect(() => {
+    if (selectedService && serviceOptions.includes(selectedService)) {
+      setServiceValue(selectedService);
+    }
+  }, [selectedService, serviceOptions]);
+
+  useEffect(() => {
+    setServiceValue((prev) =>
+      serviceOptions.includes(prev) ? prev : (serviceOptions[0] ?? ""),
+    );
+  }, [serviceOptions]);
+
+  const isDark = surface === "dark";
+  const fieldClass = `h-12 w-full border border-input px-4 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-[var(--brand-electric)] focus:outline-none ${
+    isDark ? "bg-white/[0.04]" : "bg-white"
+  }`;
+  const optionClass = isDark
+    ? "bg-[var(--brand-navy-surface)] text-[var(--brand-cloud)]"
+    : "";
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     const data = new FormData(event.currentTarget);
@@ -79,14 +103,14 @@ export default function FinalCtaSection({
     <section
       data-drift="hero"
       aria-label={tag}
-      className="surface-light relative py-[var(--section-space)]"
+      className={`${isDark ? "surface-dark border-t border-border" : "surface-light"} relative py-[var(--section-space)]`}
     >
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-20">
         <div className="flex flex-col justify-between gap-12">
           <div className="flex flex-col gap-6">
             <BlurReveal as="div" className="flex items-center gap-3">
               <span className="text-[length:var(--text-label)] font-medium tabular-nums tracking-[var(--label-tracking)] text-[var(--brand-accent-ink)]">
-                07
+                {sectionNumber}
               </span>
               <span aria-hidden="true" className="h-px w-6 bg-border" />
               <p className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-muted-foreground">
@@ -114,7 +138,7 @@ export default function FinalCtaSection({
               {locationLabel}
             </p>
             <div className="flex items-center gap-2.5 text-[length:var(--text-body)] font-medium text-foreground">
-              <MapPin className="size-4 text-[var(--brand-electric)]" strokeWidth={1.7} />
+              <MapPin className="size-4 text-[var(--brand-accent-ink)]" strokeWidth={1.7} />
               <span>{locations}</span>
             </div>
           </div>
@@ -128,9 +152,11 @@ export default function FinalCtaSection({
           {form.sent ? (
             <div
               role="status"
-              className="flex flex-col items-start gap-4 border border-[var(--brand-electric)]/35 bg-[var(--brand-electric)]/[0.06] p-7"
+              className={`flex flex-col items-start gap-4 border border-[var(--brand-electric)]/35 p-7 ${
+                isDark ? "bg-[var(--brand-electric)]/12" : "bg-[var(--brand-electric)]/[0.06]"
+              }`}
             >
-              <CheckCircle2 className="size-6 text-[var(--brand-electric)]" strokeWidth={1.7} />
+              <CheckCircle2 className="size-6 text-[var(--brand-accent-ink)]" strokeWidth={1.7} />
               <p className="text-[length:var(--text-body-lg)] leading-[1.6] text-foreground">
                 {successText}
               </p>
@@ -187,11 +213,12 @@ export default function FinalCtaSection({
                   <div className="relative">
                     <select
                       name="service"
-                      defaultValue={serviceOptions[0]}
+                      value={serviceValue}
+                      onChange={(e) => setServiceValue(e.target.value)}
                       className={`${fieldClass} appearance-none pr-10`}
                     >
                       {serviceOptions.map((option) => (
-                        <option key={option} value={option}>
+                        <option key={option} value={option} className={optionClass}>
                           {option}
                         </option>
                       ))}
@@ -213,7 +240,9 @@ export default function FinalCtaSection({
                   name="message"
                   rows={4}
                   placeholder={messagePlaceholder}
-                  className="w-full resize-none border border-input bg-white p-4 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-[var(--brand-electric)] focus:outline-none"
+                  className={`w-full resize-none border border-input p-4 text-[length:var(--text-body)] text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-[var(--brand-electric)] focus:outline-none ${
+                    isDark ? "bg-white/[0.04]" : "bg-white"
+                  }`}
                 />
               </label>
 
