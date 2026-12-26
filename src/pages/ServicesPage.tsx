@@ -5,8 +5,10 @@ import ServicesIntroSection from "@/components/sections/services/ServicesIntroSe
 import ServiceDetailSection from "@/components/sections/services/ServiceDetailSection";
 import ServicesComparisonSection from "@/components/sections/services/ServicesComparisonSection";
 import ProcessSection from "@/components/sections/features/ProcessSection";
+import MonthlySupportSection from "@/components/sections/pricing/MonthlySupportSection";
 import FinalCtaSection from "@/components/sections/contact/FinalCtaSection";
 import { useLanguage } from "@/utils/i18n";
+import { MONTHLY_SUPPORT_CONTENT } from "@/utils/monthlySupportContent";
 import {
   SERVICES_PAGE_CONTENT,
   type ServiceDetailId,
@@ -115,10 +117,18 @@ export default function ServicesPage() {
         />
       </div>
 
+      <div id="monthly-support" data-section="services-monthly-support">
+        <MonthlySupportSection
+          sectionNumber="07"
+          surface="dark"
+          copy={MONTHLY_SUPPORT_CONTENT[lang]}
+        />
+      </div>
+
       <div id="contact" data-section="services-contact">
         <FinalCtaSection
-          sectionNumber={content.cta.number}
-          surface="dark"
+          sectionNumber="08"
+          surface="light"
           selectedService={selectedServiceOption}
           tag={content.cta.tag}
           title={content.cta.title}

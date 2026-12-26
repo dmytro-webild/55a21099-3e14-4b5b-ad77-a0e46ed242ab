@@ -5,6 +5,7 @@ import NavbarDrift from "@/components/navbars/NavbarDrift";
 import FooterDrift from "@/components/sections/footer/FooterDrift";
 import { LanguageProvider } from "@/utils/language";
 import { useLanguage } from "@/utils/i18n";
+import { MONTHLY_SUPPORT_CONTENT } from "@/utils/monthlySupportContent";
 import { SERVICES_PAGE_CONTENT } from "@/utils/servicesContent";
 
 export const LOGO_URL =
@@ -96,6 +97,7 @@ function LayoutShell() {
                 { text: t.nav.work, href: "/work" },
                 { text: t.nav.about, href: "/about" },
                 { text: t.pricing.navLabel, href: "/#pricing" },
+                { text: MONTHLY_SUPPORT_CONTENT[lang].navLabel, href: "/#monthly-support" },
                 { text: t.nav.contact, href: contactHref },
               ],
             },
