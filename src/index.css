@@ -60,7 +60,7 @@
   --heading-weight: 400;
   --heading-tracking: -0.028em;
   --heading-leading: 1.04;
-  --text-display: clamp(2.75rem, 1.5rem + 4.1vw, 5.4rem);
+  --text-display: clamp(2.55rem, 1.45rem + 3.55vw, 4.9rem);
   --text-h1: clamp(2.15rem, 1.35rem + 2.75vw, 4rem);
   --text-h2: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
   --text-h3: clamp(1.3rem, 1.12rem + 0.55vw, 1.65rem);
@@ -303,6 +303,12 @@
       var(--brand-violet) 52%,
       transparent 100%
     );
+  }
+
+  .hero-atmosphere {
+    background:
+      radial-gradient(ellipse 46% 52% at 76% 36%, color-mix(in srgb, var(--brand-electric) 15%, transparent) 0%, transparent 72%),
+      radial-gradient(ellipse 42% 46% at 62% 58%, color-mix(in srgb, var(--brand-violet) 12%, transparent) 0%, transparent 70%);
   }
 
   .kit-pattern {

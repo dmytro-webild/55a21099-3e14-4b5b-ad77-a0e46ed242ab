@@ -7,7 +7,7 @@ import { LanguageProvider } from "@/utils/language";
 import { useLanguage } from "@/utils/i18n";
 import { SERVICES_PAGE_CONTENT } from "@/utils/servicesContent";
 
-const LOGO_URL =
+export const LOGO_URL =
   "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/site/326ffb10-7bad-4169-bbe2-8dadf4f2282b.jpg";
 
 function ScrollManager() {

@@ -176,6 +176,9 @@ export default function FinalCtaSection({
                     required
                     autoComplete="name"
                     placeholder={namePlaceholder}
+                    onChange={() => {
+                      if (validationError) setValidationError("");
+                    }}
                     className={fieldClass}
                   />
                 </label>
@@ -190,6 +193,9 @@ export default function FinalCtaSection({
                     required
                     autoComplete="email"
                     placeholder={emailPlaceholder}
+                    onChange={() => {
+                      if (validationError) setValidationError("");
+                    }}
                     className={fieldClass}
                   />
                 </label>

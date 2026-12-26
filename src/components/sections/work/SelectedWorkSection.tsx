@@ -18,10 +18,19 @@ type SelectedWorkSectionProps = {
   highlightsLabel: string;
   capabilitiesLabel: string;
   modalCta: string;
+  automationNodes?: [string, string, string];
   projects: WorkProject[];
 };
 
-function ProjectMockup({ type }: { type: WorkProject["mockupType"] }) {
+const DEFAULT_AUTOMATION_NODES: [string, string, string] = ["RFP / PDF", "AI Extract", "Team Review"];
+
+function ProjectMockup({
+  type,
+  automationNodes = DEFAULT_AUTOMATION_NODES,
+}: {
+  type: WorkProject["mockupType"];
+  automationNodes?: [string, string, string];
+}) {
   if (type === "legal") {
     return (
       <div
@@ -113,9 +122,9 @@ function ProjectMockup({ type }: { type: WorkProject["mockupType"] }) {
         </div>
         <div className="grid flex-1 grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 pt-4">
           {[
-            { label: "RFP / PDF", accent: "border-white/15 bg-white/[0.02]" },
-            { label: "AI Extract", accent: "border-[var(--brand-violet-soft)]/55 bg-[var(--brand-violet)]/12" },
-            { label: "Team Review", accent: "border-[var(--brand-electric-bright)]/55 bg-[var(--brand-electric)]/12" },
+            { label: automationNodes[0], accent: "border-white/15 bg-white/[0.02]" },
+            { label: automationNodes[1], accent: "border-[var(--brand-violet-soft)]/55 bg-[var(--brand-violet)]/12" },
+            { label: automationNodes[2], accent: "border-[var(--brand-electric-bright)]/55 bg-[var(--brand-electric)]/12" },
           ].map((node, i) => (
             <div key={node.label} className="contents">
               {i > 0 && <div className="h-px w-4 bg-white/25" />}
@@ -191,6 +200,7 @@ export default function SelectedWorkSection({
   highlightsLabel,
   capabilitiesLabel,
   modalCta,
+  automationNodes = DEFAULT_AUTOMATION_NODES,
   projects,
 }: SelectedWorkSectionProps) {
   const [filter, setFilter] = useState<WorkCategory>("all");
@@ -284,65 +294,72 @@ export default function SelectedWorkSection({
         </div>
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-14">
-          {visible.map((project, index) => (
-            <BlurReveal
-              key={project.id}
-              as="article"
-              delay={(index % 2) * 0.08}
-              className="group flex h-full flex-col gap-6"
-            >
-              <button
-                type="button"
-                onClick={() => setSelected(project)}
-                aria-label={`${viewDetails}: ${project.title}`}
-                className="block w-full cursor-pointer overflow-hidden border border-border text-left transition-colors duration-300 hover:border-[var(--brand-electric-bright)]/60 focus-visible:border-[var(--brand-electric-bright)] focus-visible:outline-none"
+          {visible.map((project, index) => {
+            const isSolo = visible.length === 1;
+            return (
+              <BlurReveal
+                key={project.id}
+                as="article"
+                delay={(index % 2) * 0.08}
+                className={
+                  isSolo
+                    ? "group grid grid-cols-1 gap-8 md:col-span-2 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12"
+                    : "group flex h-full flex-col gap-6"
+                }
               >
-                <ProjectMockup type={project.mockupType} />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  aria-label={`${viewDetails}: ${project.title}`}
+                  className="block w-full cursor-pointer overflow-hidden border border-border text-left transition-colors duration-300 hover:border-[var(--brand-electric-bright)]/60 focus-visible:border-[var(--brand-electric-bright)] focus-visible:outline-none"
+                >
+                  <ProjectMockup type={project.mockupType} automationNodes={automationNodes} />
+                </button>
 
-              <div className="flex flex-1 flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-[var(--brand-violet-soft)]">
-                    {project.badge}
-                  </span>
-                  <span className="text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
-                    {project.categoryLabel}
-                  </span>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-[length:var(--text-h3)] font-normal text-foreground">
-                    {project.title}
-                  </h3>
-                  <p className="max-w-[36rem] text-balance text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
-                    {project.summary}
-                  </p>
-                </div>
-
-                <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
-                  <div className="flex flex-wrap gap-x-3 gap-y-1">
-                    {project.stack.slice(0, 2).map((tech) => (
-                      <span key={tech} className="text-[0.75rem] text-muted-foreground">
-                        {tech}
-                      </span>
-                    ))}
+                <div className="flex h-full flex-1 flex-col gap-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-[var(--brand-violet-soft)]">
+                      {project.badge}
+                    </span>
+                    <span className="text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
+                      {project.categoryLabel}
+                    </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelected(project)}
-                    className="btn-link group/btn cursor-pointer text-foreground"
-                  >
-                    <span>{viewDetails}</span>
-                    <ArrowUpRight
-                      className="size-4 text-[var(--brand-accent-ink)] transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
-                      strokeWidth={1.6}
-                    />
-                  </button>
+                  <div className="flex flex-col gap-2">
+                    <h3 className="text-[length:var(--text-h3)] font-normal text-foreground">
+                      {project.title}
+                    </h3>
+                    <p className="max-w-[36rem] text-balance text-[length:var(--text-body)] leading-[1.65] text-muted-foreground">
+                      {project.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-auto flex items-center justify-between border-t border-border pt-4">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1">
+                      {project.stack.slice(0, 2).map((tech) => (
+                        <span key={tech} className="text-[0.75rem] text-muted-foreground">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelected(project)}
+                      className="btn-link group/btn cursor-pointer text-foreground"
+                    >
+                      <span>{viewDetails}</span>
+                      <ArrowUpRight
+                        className="size-4 text-[var(--brand-accent-ink)] transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
+                        strokeWidth={1.6}
+                      />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </BlurReveal>
-          ))}
+              </BlurReveal>
+            );
+          })}
         </div>
       </div>
 
@@ -377,7 +394,7 @@ export default function SelectedWorkSection({
               </button>
 
               <div className="border-b border-border">
-                <ProjectMockup type={selected.mockupType} />
+                <ProjectMockup type={selected.mockupType} automationNodes={automationNodes} />
               </div>
 
               <div className="flex flex-col gap-7 p-6 lg:p-10">

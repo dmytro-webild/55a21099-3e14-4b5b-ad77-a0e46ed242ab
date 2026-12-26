@@ -68,6 +68,7 @@ export type SiteCopy = {
     secondaryCta: string;
     tags: string[];
     scrollCue: string;
+    locationLine: string;
   };
   intro: {
     tag: string;
@@ -102,6 +103,8 @@ export type SiteCopy = {
     title: string;
     description: string;
     deliverablesLabel: string;
+    prevLabel: string;
+    nextLabel: string;
     steps: ProcessStep[];
   };
   work: {
@@ -115,6 +118,7 @@ export type SiteCopy = {
     highlightsLabel: string;
     capabilitiesLabel: string;
     modalCta: string;
+    automationNodes: [string, string, string];
     projects: WorkProject[];
   };
   cta: {
@@ -178,6 +182,7 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       secondaryCta: "Explore Our Services",
       tags: ["Web Experiences", "E-Commerce", "AI Automation", "Custom Software"],
       scrollCue: "Scroll to explore",
+      locationLine: "Montréal · Toronto",
     },
     intro: {
       tag: "Introduction",
@@ -322,6 +327,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       description:
         "Five structured phases keep decisions transparent, timelines predictable, and quality consistent from kickoff through continuous improvement.",
       deliverablesLabel: "Key outcomes",
+      prevLabel: "Previous step",
+      nextLabel: "Next step",
       steps: [
         {
           step: "01",
@@ -378,6 +385,7 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       highlightsLabel: "Concept highlights",
       capabilitiesLabel: "Capabilities shown",
       modalCta: "Discuss a similar project",
+      automationNodes: ["RFP / PDF", "AI Extract", "Team Review"],
       projects: [
         {
           id: "vellum-legal",
@@ -508,13 +516,14 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
     },
     hero: {
       eyebrow: "Montréal · Toronto — Agence numérique et IA",
-      headline: "Les entreprises plus intelligentes commencent par une technologie intelligente.",
+      headline: "Des entreprises plus performantes grâce à une technologie intelligente.",
       description:
         "Nous aidons les entreprises à avancer grâce à des expériences numériques haut de gamme, à l'automatisation intelligente et à une technologie conçue autour de leur façon de travailler.",
       primaryCta: "Démarrer un projet",
       secondaryCta: "Découvrir nos services",
       tags: ["Expériences Web", "Commerce en ligne", "Automatisation IA", "Logiciels sur mesure"],
       scrollCue: "Défiler pour explorer",
+      locationLine: "Montréal · Toronto",
     },
     intro: {
       tag: "Introduction",
@@ -659,6 +668,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       description:
         "Cinq étapes claires assurent des décisions transparentes, un rythme maîtrisé et une qualité constante du cadrage à l'évolution.",
       deliverablesLabel: "Livrables clés",
+      prevLabel: "Étape précédente",
+      nextLabel: "Étape suivante",
       steps: [
         {
           step: "01",
@@ -669,7 +680,7 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
         },
         {
           step: "02",
-          title: "Stratégier",
+          title: "Planifier",
           summary:
             "Nous structurons une feuille de route précise couvrant l'architecture, les parcours utilisateurs, la structure bilingue et les jalons.",
           deliverables: ["Architecture de l'information", "Spécifications techniques", "Feuille de route par phases"],
@@ -702,7 +713,7 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       title: "Projets de démonstration illustrant notre approche.",
       description:
         "Ces projets de démonstration clairement identifiés illustrent comment Joaura aborde le design, l'architecture technique et l'automatisation intelligente.",
-      demoNotice: "Projets de démonstration uniquement — concepts d'interfaces et d'architecture représentatifs, sans études de cas fictives.",
+      demoNotice: "Projets de démonstration uniquement — concepts d'interfaces et d'architecture représentatifs, et non des études de cas clients.",
       filters: [
         { id: "all", label: "Tous les concepts" },
         { id: "web", label: "Développement Web" },
@@ -715,6 +726,7 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       highlightsLabel: "Points clés du concept",
       capabilitiesLabel: "Capacités illustrées",
       modalCta: "Discuter d'un projet similaire",
+      automationNodes: ["Appel d'offres", "Extraction IA", "Révision"],
       projects: [
         {
           id: "vellum-legal",

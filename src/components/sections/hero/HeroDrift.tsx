@@ -11,6 +11,7 @@ type HeroDriftProps = {
   primaryButton?: { text: string; href: string };
   secondaryButton?: { text: string; href: string };
   scrollCue?: string;
+  locationLine?: string;
   introDelay?: number;
   className?: string;
 };
@@ -25,6 +26,7 @@ export default function HeroDrift({
   primaryButton = { text: "Start a Project", href: "/contact" },
   secondaryButton = { text: "Explore Our Services", href: "/services" },
   scrollCue,
+  locationLine,
   introDelay = 0,
   className,
 }: HeroDriftProps) {
@@ -36,6 +38,8 @@ export default function HeroDrift({
       data-drift="hero"
       className={`surface-dark relative min-h-[100svh] overflow-x-clip !bg-transparent ${className ?? ""}`}
     >
+      {/* Subtle Electric Blue / Violet atmospheric depth behind the particle lattice */}
+      <div aria-hidden="true" className="hero-atmosphere pointer-events-none absolute inset-0" />
       {/* Clean directional scrim so the headline stays razor-sharp against the particle lattice */}
       <div
         aria-hidden="true"
@@ -46,9 +50,9 @@ export default function HeroDrift({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[var(--brand-navy)] via-[color-mix(in_srgb,var(--brand-navy)_55%,transparent)] to-transparent"
       />
 
-      <div className="relative mx-auto flex min-h-[100svh] w-[var(--container)] flex-col justify-between pb-10 pt-28 lg:pb-12 lg:pt-[18svh]">
+      <div className="relative mx-auto flex min-h-[100svh] w-[var(--container)] flex-col justify-between pb-10 pt-28 lg:pb-12 lg:pt-[17svh]">
         {/* Headline Zone — unmistakably dominant */}
-        <div className="max-w-[56rem] pt-2 lg:pt-4">
+        <div className="max-w-[60rem] pt-2 lg:pt-4">
           {eyebrow && (
             <BlurReveal
               as="div"
@@ -72,7 +76,7 @@ export default function HeroDrift({
             stagger={0.04}
             duration={0.95}
             blurAmount={6}
-            className="max-w-[15ch] text-balance text-[length:var(--text-display)] font-normal leading-[1.01] tracking-[-0.032em] text-foreground"
+            className="max-w-[18ch] text-balance text-[length:var(--text-display)] font-normal leading-[1.03] tracking-[-0.032em] text-foreground"
           />
         </div>
 
@@ -137,14 +141,14 @@ export default function HeroDrift({
                   !secondaryButton.href.startsWith("/#") ? (
                     <Link
                       to={secondaryButton.href}
-                      className="btn-secondary w-full bg-white/[0.02] sm:w-auto"
+                      className="btn-secondary w-full sm:w-auto"
                     >
                       <span className="btn-label">{secondaryButton.text}</span>
                     </Link>
                   ) : (
                     <a
                       href={secondaryButton.href}
-                      className="btn-secondary w-full bg-white/[0.02] sm:w-auto"
+                      className="btn-secondary w-full sm:w-auto"
                     >
                       <span className="btn-label">{secondaryButton.text}</span>
                     </a>
@@ -153,21 +157,30 @@ export default function HeroDrift({
             </div>
           </div>
 
-          {scrollCue && (
+          {(scrollCue || locationLine) && (
             <BlurReveal
               delay={introDelay + 0.5}
               y={8}
               className="mt-9 hidden items-center justify-between lg:flex"
             >
-              <a
-                href="#about"
-                className="group inline-flex items-center gap-3.5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-[#9eaac6] transition-colors hover:text-foreground"
-              >
-                <span aria-hidden="true" className="relative h-7 w-px overflow-hidden bg-white/15">
-                  <span className="hero-scroll-line absolute inset-0 bg-[var(--brand-electric-bright)]" />
+              {scrollCue ? (
+                <a
+                  href="#about"
+                  className="group inline-flex items-center gap-3.5 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-[#9eaac6] transition-colors hover:text-foreground"
+                >
+                  <span aria-hidden="true" className="relative h-7 w-px overflow-hidden bg-white/15">
+                    <span className="hero-scroll-line absolute inset-0 bg-[var(--brand-electric-bright)]" />
+                  </span>
+                  <span>{scrollCue}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+              {locationLine && (
+                <span className="text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-[#9eaac6]">
+                  {locationLine}
                 </span>
-                <span>{scrollCue}</span>
-              </a>
+              )}
             </BlurReveal>
           )}
         </div>
