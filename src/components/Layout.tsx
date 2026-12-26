@@ -1,102 +1,92 @@
 import { Outlet } from "react-router-dom";
 import NavbarDrift from "@/components/navbars/NavbarDrift";
 import FooterDrift from "@/components/sections/footer/FooterDrift";
+import { LanguageProvider } from "@/utils/language";
+import { useLanguage } from "@/utils/i18n";
+
+const LOGO_URL =
+  "https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/site/326ffb10-7bad-4169-bbe2-8dadf4f2282b.jpg";
+
+function LayoutShell() {
+  const { lang, setLang, t } = useLanguage();
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <div data-webild-section="navbar">
+        <NavbarDrift
+          brand="Joaura"
+          logoSrc={LOGO_URL}
+          lang={lang}
+          onLangChange={setLang}
+          menuOpenLabel={t.nav.menuOpen}
+          menuCloseLabel={t.nav.menuClose}
+          langLabel={t.nav.langLabel}
+          navItems={[
+            { name: t.nav.home, href: "#home" },
+            { name: t.nav.services, href: "#services" },
+            { name: t.nav.industries, href: "#industries" },
+            { name: t.nav.work, href: "#work" },
+            { name: t.nav.about, href: "#about" },
+            { name: t.nav.contact, href: "#contact" },
+          ]}
+          primaryButton={{ text: t.nav.cta, href: "#contact" }}
+        />
+      </div>
+
+      <main className="flex-1">
+        <Outlet />
+      </main>
+
+      <div data-webild-section="footer">
+        <FooterDrift
+          brand="JOAURA"
+          logoSrc={LOGO_URL}
+          note={t.footer.note}
+          columns={[
+            {
+              title: t.footer.navTitle,
+              links: [
+                { text: t.nav.home, href: "#home" },
+                { text: t.nav.services, href: "#services" },
+                { text: t.nav.industries, href: "#industries" },
+                { text: t.nav.work, href: "#work" },
+                { text: t.nav.about, href: "#about" },
+                { text: t.nav.contact, href: "#contact" },
+              ],
+            },
+            {
+              title: t.footer.servicesTitle,
+              links: t.services.items.map((service) => ({
+                text: service.title,
+                href: "#services",
+              })),
+            },
+          ]}
+          contactColumn={{
+            title: t.footer.contactTitle,
+            emailPlaceholder: t.footer.emailPlaceholder,
+            phonePlaceholder: t.footer.phonePlaceholder,
+            montreal: t.footer.montreal,
+            toronto: t.footer.toronto,
+            socialLabel: t.footer.socialLabel,
+            socials: [
+              { text: "LinkedIn", href: "#contact" },
+              { text: "X", href: "#contact" },
+              { text: "GitHub", href: "#contact" },
+            ],
+          }}
+          legal={t.footer.legal}
+          copyright={t.footer.copyright}
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="grid">
-      <header data-webild-section="Header">
-        <NavbarDrift
-          brand="Joaura"
-          navItems={[
-            {
-              name: "Home",
-              href: "#home"
-            },
-            {
-              name: "Services",
-              href: "#services"
-            },
-            {
-              name: "Expertise",
-              href: "#about"
-            },
-            {
-              name: "Pricing",
-              href: "#pricing"
-            }
-          ]}
-          primaryButton={{
-            text: "Contact Us",
-            href: "#contact"
-          }}
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/site/326ffb10-7bad-4169-bbe2-8dadf4f2282b.jpg"
-        />
-      </header>
-      <main className="flex-grow" data-button="default" data-card="filled" data-pattern="grid">
-        <Outlet />
-      </main>
-      <footer data-webild-section="Footer" data-section="footer">
-        <FooterDrift
-          brand="JOAURA"
-          note="Digital experiences and intelligent technology solutions for growing businesses in Montréal and Toronto."
-          columns={[
-            {
-              title: "Navigation",
-              links: [
-                {
-                  text: "Services",
-                  href: "#services"
-                },
-                {
-                  text: "About Us",
-                  href: "#about"
-                },
-                {
-                  text: "Pricing",
-                  href: "#pricing"
-                },
-                {
-                  text: "Client Stories",
-                  href: "#testimonial"
-                }
-              ]
-            },
-            {
-              title: "Offices",
-              links: [
-                {
-                  text: "Montréal, QC",
-                  href: "#contact"
-                },
-                {
-                  text: "Toronto, ON",
-                  href: "#contact"
-                },
-                {
-                  text: "Contact Us",
-                  href: "#contact"
-                }
-              ]
-            },
-            {
-              title: "Legal",
-              links: [
-                {
-                  text: "Privacy Policy",
-                  href: "#"
-                },
-                {
-                  text: "Terms of Service",
-                  href: "#"
-                }
-              ]
-            }
-          ]}
-          copyright="© 2026 Joaura. All rights reserved."
-          logoSrc="https://storage.googleapis.com/webild/users/user_3NosEXHUths7VHk9ulSCHsGiE5H/site/326ffb10-7bad-4169-bbe2-8dadf4f2282b.jpg"
-        />
-      </footer>
-    </div>
+    <LanguageProvider>
+      <LayoutShell />
+    </LanguageProvider>
   );
 }
