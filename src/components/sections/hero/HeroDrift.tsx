@@ -17,6 +17,10 @@ type HeroDriftProps = {
 };
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const HERO_MODEL_POSES = JSON.stringify([
+  { at: 0.5, ry: -20, rx: 6, rz: 0, scale: 0.92, opacity: 1 },
+  { at: 0.9, ry: 12, rx: 2, rz: 0, scale: 0.86, opacity: 0 },
+]);
 
 export default function HeroDrift({
   eyebrow,
@@ -35,7 +39,8 @@ export default function HeroDrift({
   return (
     <section
       aria-label="Hero"
-      data-drift="hero"
+      data-drift="none"
+      data-model={HERO_MODEL_POSES}
       className={`surface-dark relative min-h-[100svh] overflow-x-clip !bg-transparent ${className ?? ""}`}
     >
       {/* Subtle Electric Blue / Violet atmospheric depth behind the particle lattice */}
@@ -51,32 +56,40 @@ export default function HeroDrift({
       />
 
       <div className="relative mx-auto flex min-h-[100svh] w-[var(--container)] flex-col justify-between pb-10 pt-28 lg:pb-12 lg:pt-[17svh]">
-        {/* Headline Zone — unmistakably dominant */}
-        <div className="max-w-[60rem] pt-2 lg:pt-4">
-          {eyebrow && (
-            <BlurReveal
-              as="div"
-              delay={introDelay}
-              className="mb-8 inline-flex items-center gap-3.5"
-            >
-              <span
-                aria-hidden="true"
-                className="h-px w-8 bg-[var(--brand-electric-bright)]"
-              />
-              <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-[#b4c0dc]">
-                {eyebrow}
-              </span>
-            </BlurReveal>
-          )}
+        {/* Headline Zone — unmistakably dominant, with dedicated space for the 3D J mark */}
+        <div className="grid grid-cols-1 items-center gap-10 pt-2 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12 lg:pt-4">
+          <div className="max-w-[54rem]">
+            {eyebrow && (
+              <BlurReveal
+                as="div"
+                delay={introDelay}
+                className="mb-8 inline-flex items-center gap-3.5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-px w-8 bg-[var(--brand-electric-bright)]"
+                />
+                <span className="text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] text-[#b4c0dc]">
+                  {eyebrow}
+                </span>
+              </BlurReveal>
+            )}
 
-          <BlurReveal
-            as="h1"
-            words={title}
-            delay={introDelay + 0.06}
-            stagger={0.04}
-            duration={0.95}
-            blurAmount={6}
-            className="max-w-[18ch] text-balance text-[length:var(--text-display)] font-normal leading-[1.03] tracking-[-0.032em] text-foreground"
+            <BlurReveal
+              as="h1"
+              words={title}
+              delay={introDelay + 0.06}
+              stagger={0.04}
+              duration={0.95}
+              blurAmount={6}
+              className="max-w-[18ch] text-balance text-[length:var(--text-display)] font-normal leading-[1.03] tracking-[-0.032em] text-foreground"
+            />
+          </div>
+
+          <div
+            data-model-anchor
+            aria-hidden="true"
+            className="mx-auto h-[13rem] w-full max-w-[16rem] sm:h-[15rem] sm:max-w-[18rem] lg:mx-0 lg:ml-auto lg:h-[24rem] lg:max-w-[26rem]"
           />
         </div>
 
