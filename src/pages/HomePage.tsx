@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
+import ModelStage from "@/components/kit/ModelStage";
+import JoauraMarkJ from "@/components/models/JoauraMarkJ";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
 import IntroSection from "@/components/sections/about/IntroSection";
 import ServicesSection from "@/components/sections/features/ServicesSection";
@@ -14,6 +16,8 @@ import FinalCtaSection from "@/components/sections/contact/FinalCtaSection";
 import { LOGO_URL } from "@/components/Layout";
 import { useLanguage } from "@/utils/i18n";
 import { MONTHLY_SUPPORT_CONTENT } from "@/utils/monthlySupportContent";
+
+const JOAURA_MARK = <JoauraMarkJ />;
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
@@ -42,6 +46,7 @@ export default function HomePage() {
     <div data-pattern="grid" className="relative overflow-x-clip">
       <div className="kit-pattern" aria-hidden="true" />
       <ParticleDriftStage variant="signal" />
+      <ModelStage model={JOAURA_MARK} skipIntro />
       <LoaderParticleCount
         brand="Joaura"
         logoSrc={LOGO_URL}
