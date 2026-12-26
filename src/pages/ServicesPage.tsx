@@ -18,11 +18,7 @@ export default function ServicesPage() {
   const [selectedServiceId, setSelectedServiceId] = useState<ServiceDetailId | null>(null);
 
   useEffect(() => {
-    const prevTitle = document.title;
     document.title = content.metaTitle;
-    return () => {
-      document.title = prevTitle;
-    };
   }, [content.metaTitle]);
 
   const serviceOptionById = content.services.reduce(
@@ -43,7 +39,7 @@ export default function ServicesPage() {
     : undefined;
 
   return (
-    <main data-pattern="grid" className="relative overflow-x-clip">
+    <div data-pattern="grid" className="relative overflow-x-clip">
       <div className="kit-pattern" aria-hidden="true" />
       <ParticleDriftStage variant="signal" />
 
@@ -148,6 +144,6 @@ export default function ServicesPage() {
           retryText={content.cta.retryText}
         />
       </div>
-    </main>
+    </div>
   );
 }

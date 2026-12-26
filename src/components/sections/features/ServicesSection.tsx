@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 
@@ -263,8 +264,8 @@ export default function ServicesSection({
                 </ul>
 
                 <div className="mt-auto pt-2">
-                  <a
-                    href="/contact"
+                  <Link
+                    to={`/contact?service=${encodeURIComponent(item.title)}`}
                     className="btn-link group/link text-foreground"
                   >
                     <span>{item.linkText}</span>
@@ -272,7 +273,7 @@ export default function ServicesSection({
                       className="size-4 text-[var(--brand-accent-ink)] transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
                       strokeWidth={1.6}
                     />
-                  </a>
+                  </Link>
                 </div>
               </BlurReveal>
             );

@@ -108,18 +108,11 @@ function LayoutShell() {
           ]}
           contactColumn={{
             title: t.footer.contactTitle,
-            emailPlaceholder: t.footer.emailPlaceholder,
-            phonePlaceholder: t.footer.phonePlaceholder,
             montreal: t.footer.montreal,
             toronto: t.footer.toronto,
-            socialLabel: t.footer.socialLabel,
-            socials: [
-              { text: "LinkedIn", href: contactHref },
-              { text: "X", href: contactHref },
-              { text: "GitHub", href: contactHref },
-            ],
+            languages: t.footer.languages,
+            ctaLink: { text: t.footer.ctaText, href: contactHref },
           }}
-          legal={t.footer.legal.map((item) => ({ ...item, href: contactHref }))}
           copyright={t.footer.copyright}
         />
       </div>

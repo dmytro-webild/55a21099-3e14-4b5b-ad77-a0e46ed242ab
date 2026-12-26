@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Globe, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Globe, MapPin } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import { useSiteForm } from "@/components/kit/submitForm";
 import type { ContactPageCopy } from "@/utils/contactContent";
@@ -245,6 +245,7 @@ export default function ContactEnquirySection({
                     name="name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={namePlaceholder}
@@ -260,6 +261,7 @@ export default function ContactEnquirySection({
                     name="email"
                     type="email"
                     required
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={emailPlaceholder}
@@ -275,6 +277,7 @@ export default function ContactEnquirySection({
                 <input
                   name="company"
                   type="text"
+                  autoComplete="organization"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder={companyPlaceholder}
@@ -287,18 +290,25 @@ export default function ContactEnquirySection({
                   <span className="text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/85">
                     {serviceLabel}
                   </span>
-                  <select
-                    name="service"
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    className={inputClass}
-                  >
-                    {serviceOptions.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      name="service"
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      className={`${inputClass} appearance-none pr-10`}
+                    >
+                      {serviceOptions.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                      strokeWidth={1.7}
+                    />
+                  </div>
                 </label>
 
                 <label className="grid gap-2">
@@ -335,7 +345,7 @@ export default function ContactEnquirySection({
               {validationError && (
                 <p
                   role="alert"
-                  className="border-l-2 border-red-600 pl-3 text-[length:var(--text-small)] text-red-700"
+                  className="border-l-2 border-destructive pl-3 text-[length:var(--text-small)] text-destructive"
                 >
                   {validationError}
                 </p>
@@ -344,9 +354,9 @@ export default function ContactEnquirySection({
               {form.failed && (
                 <p
                   role="alert"
-                  className="border-l-2 border-red-600 pl-3 text-[length:var(--text-small)] text-red-700"
+                  className="border-l-2 border-destructive pl-3 text-[length:var(--text-small)] text-destructive"
                 >
-                  {form.error || errorSend}
+                  {errorSend}
                 </p>
               )}
 

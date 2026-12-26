@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, CheckCircle2, Info, X } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
@@ -445,14 +446,14 @@ export default function SelectedWorkSection({
                   >
                     {closeModal}
                   </button>
-                  <a
-                    href="/contact"
+                  <Link
+                    to="/contact"
                     onClick={() => setSelected(null)}
                     className="btn-primary"
                   >
                     <span>{modalCta}</span>
                     <ArrowUpRight className="size-4" strokeWidth={1.6} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </motion.div>

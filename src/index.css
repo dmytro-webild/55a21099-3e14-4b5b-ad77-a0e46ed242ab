@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -314,7 +313,7 @@
     pointer-events: none;
   }
 
-  main:has(> .kit-pattern) {
+  [data-pattern="grid"]:has(> .kit-pattern) {
     position: relative;
     isolation: isolate;
   }
