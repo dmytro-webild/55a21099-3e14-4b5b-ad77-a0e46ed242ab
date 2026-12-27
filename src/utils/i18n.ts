@@ -35,14 +35,21 @@ export type WorkCategory = "all" | "web" | "ecommerce" | "ai" | "software";
 
 export type WorkProject = {
   id: string;
+  number: string;
   category: Exclude<WorkCategory, "all">;
   badge: string;
   categoryLabel: string;
+  sector: string;
   title: string;
   summary: string;
   overview: string;
+  challenge: string;
+  approach: string;
   highlights: string[];
   stack: string[];
+  image: string;
+  imageAlt: string;
+  serviceQuery: string;
   mockupType: "legal" | "commerce" | "automation" | "healthcare";
 };
 
@@ -133,8 +140,11 @@ export type SiteCopy = {
     filters: { id: WorkCategory; label: string }[];
     viewDetails: string;
     closeModal: string;
+    challengeLabel: string;
+    approachLabel: string;
     highlightsLabel: string;
     capabilitiesLabel: string;
+    modalDisclaimer: string;
     modalCta: string;
     automationNodes: [string, string, string];
     projects: WorkProject[];
@@ -408,10 +418,10 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
     },
     work: {
       tag: "Selected Work",
-      title: "Demonstration concepts built to show our craft.",
+      title: "Four concept case studies built to show our craft.",
       description:
-        "Because every engagement is confidential or tailored from the ground up, these clearly labeled demonstration projects illustrate how Joaura approaches design, architecture, and automation.",
-      demoNotice: "Demonstration projects only — representative architecture & interface concepts, not client case studies.",
+        "Because client engagements are often confidential or custom-scoped, these clearly labeled demonstration concepts show how Joaura approaches interface design, architecture, commerce, and intelligent automation.",
+      demoNotice: "Demonstration concepts only — fictional sample projects showcasing our craft, not real client engagements.",
       filters: [
         { id: "all", label: "All Concepts" },
         { id: "web", label: "Web Development" },
@@ -419,79 +429,122 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
         { id: "ai", label: "AI & Automation" },
         { id: "software", label: "Custom Software" },
       ],
-      viewDetails: "Explore concept",
+      viewDetails: "View case study",
       closeModal: "Close preview",
-      highlightsLabel: "Concept highlights",
+      challengeLabel: "The challenge",
+      approachLabel: "Our approach",
+      highlightsLabel: "Key deliverables",
       capabilitiesLabel: "Capabilities shown",
+      modalDisclaimer: "Sample demonstration concept created by Joaura — not a real client project.",
       modalCta: "Discuss a similar project",
       automationNodes: ["RFP / PDF", "AI Extract", "Team Review"],
       projects: [
         {
           id: "vellum-legal",
+          number: "01",
           category: "web",
-          badge: "Demonstration Project",
+          badge: "Demonstration Concept",
           categoryLabel: "Web Development",
+          sector: "Professional Services",
           title: "Meridian Advisory",
-          summary: "Editorial corporate platform and structured bilingual inquiry journey for a professional services practice.",
+          summary:
+            "Editorial corporate website and guided bilingual intake flow designed for a multidisciplinary advisory and legal practice.",
           overview:
-            "A demonstration concept showing how a consulting or legal firm can present complex expertise with calm hierarchy, crisp typography, and streamlined client intake—without cluttered layouts.",
+            "A demonstration case study exploring how a consulting or legal firm can communicate complex expertise with calm hierarchy, crisp typography, and streamlined client intake—without cluttered layouts or generic templates.",
+          challenge:
+            "Advisory firms often bury practice areas under dense walls of text and confusing navigation, causing prospective clients to abandon inquiries before reaching the right partner.",
+          approach:
+            "We structured a modular bilingual design system pairing restrained editorial typography with guided practice-area discovery and a short qualification flow routed directly to the right team.",
           highlights: [
             "Modular bilingual content architecture (EN / FR)",
-            "Guided practice-area navigation and inquiry routing",
+            "Guided practice-area navigation and smart inquiry routing",
             "Accessible, high-contrast editorial typography system",
           ],
           stack: ["React", "TypeScript", "Design System", "Bilingual CMS"],
+          image: "photo://modern minimalist architectural glass office boardroom moody lighting",
+          imageAlt: "Architectural glass office boardroom interior representing the Meridian Advisory web platform concept",
+          serviceQuery: "Website Development",
           mockupType: "legal",
         },
         {
           id: "nordic-commerce",
+          number: "02",
           category: "ecommerce",
-          badge: "Demonstration Project",
+          badge: "Demonstration Concept",
           categoryLabel: "E-Commerce",
+          sector: "Specialty Retail",
           title: "Maison Boréal",
-          summary: "Modern headless storefront concept designed around effortless browsing, clean product specs, and fast checkout.",
+          summary:
+            "Headless specialty storefront uniting editorial product storytelling, structured specifications, and frictionless mobile checkout.",
           overview:
-            "A demonstration storefront illustrating how specialty retail brands can combine editorial presentation with resilient e-commerce architecture, inventory sync patterns, and mobile-first checkout clarity.",
+            "A demonstration storefront illustrating how modern retail brands can pair refined visual presentation with resilient e-commerce engineering, reliable inventory sync patterns, and fast mobile purchasing.",
+          challenge:
+            "Specialty retailers frequently struggle to balance rich brand photography with quick variant comparison, clear stock visibility, and fast checkout on mobile devices.",
+          approach:
+            "We designed a clean headless architecture centered on instant catalog filtering, distraction-free slide-out cart UX, and webhook-ready synchronization between storefront, inventory, and fulfillment.",
           highlights: [
-            "Structured catalog filtering and variant clarity",
-            "Minimal cart drawer and low-friction checkout flow",
+            "Structured catalog filtering and crystal-clear variant specs",
+            "Minimal cart drawer and low-friction mobile checkout flow",
             "ERP-ready order and inventory webhook architecture",
           ],
           stack: ["Headless Storefront", "API Integration", "Checkout UX", "Analytics-Ready"],
+          image: "photo://minimalist ceramic homeware editorial studio dark stone surface",
+          imageAlt: "Minimalist ceramic homeware arranged on dark stone representing the Maison Boréal e-commerce concept",
+          serviceQuery: "E-Commerce",
           mockupType: "commerce",
         },
         {
           id: "atelier-chantier",
+          number: "03",
           category: "ai",
-          badge: "Demonstration Project",
+          badge: "Demonstration Concept",
           categoryLabel: "AI & Automation",
+          sector: "Construction & Field Ops",
           title: "Cadre Field Ops",
-          summary: "Workflow automation concept connecting incoming construction RFPs, structured document parsing, and team routing.",
+          summary:
+            "AI-assisted document workflow converting incoming construction RFPs, plans, and emails into structured, reviewable briefs.",
           overview:
-            "A demonstration system exploring how construction and project-based teams can reduce manual triage by turning unstructured emails and PDFs into clean, reviewable project summaries.",
+            "A demonstration automation concept showing how project-based and construction teams can eliminate repetitive manual triage by turning unstructured PDFs and quote emails into organized, auditable project summaries.",
+          challenge:
+            "Estimating and operations teams lose hours sorting scattered quote attachments, subcontractor emails, and revised scope PDFs before meaningful work even begins.",
+          approach:
+            "We modeled a document extraction pipeline with mandatory human-in-the-loop review gates, automatically tagging trades, priorities, and missing specs while preserving a clean audit trail.",
           highlights: [
-            "Automated document extraction with human-in-the-loop review",
-            "Structured task creation and priority routing",
-            "Audit-friendly status log across office and field teams",
+            "Automated PDF and email extraction with human review gates",
+            "Structured task creation and priority routing by trade",
+            "Audit-friendly status log connecting office and field teams",
           ],
           stack: ["Document AI", "Workflow Orchestration", "REST APIs", "Human Review"],
+          image: "photo://architect reviewing architectural blueprints studio desk modern lighting",
+          imageAlt: "Architectural blueprints and project plans on a modern desk representing the Cadre Field Ops AI workflow concept",
+          serviceQuery: "AI Integration & Automation",
           mockupType: "automation",
         },
         {
           id: "clinique-horizon",
+          number: "04",
           category: "software",
-          badge: "Demonstration Project",
+          badge: "Demonstration Concept",
           categoryLabel: "Custom Software",
+          sector: "Healthcare Operations",
           title: "Horizon Clinic Portal",
-          summary: "Calm patient onboarding portal concept uniting bilingual scheduling, intake forms, and team overview dashboards.",
+          summary:
+            "Calm bilingual patient onboarding platform unifying appointment scheduling, multi-step intake forms, and staff queue dashboards.",
           overview:
-            "A demonstration web application showing how healthcare organizations can replace fragmented spreadsheets and phone tag with an intuitive, accessible digital intake experience.",
+            "A demonstration web application showing how outpatient clinics and wellness practices can replace fragmented spreadsheets and repetitive phone follow-ups with an intuitive, accessible digital intake experience.",
+          challenge:
+            "Clinic staff manage high daily volume across disconnected forms, manual reminders, and spreadsheets—creating delays for both reception teams and arriving patients.",
+          approach:
+            "We architected a role-aware web portal featuring accessible step-by-step bilingual patient forms, clear visit preparation checklists, and a calm real-time queue view for front-desk coordinators.",
           highlights: [
-            "Accessible multi-step bilingual intake flows",
-            "Clean administrative queue and scheduling overview",
-            "Role-aware portal structure designed for clarity",
+            "Accessible multi-step bilingual intake and preparation flows",
+            "Clear administrative queue and appointment overview dashboard",
+            "Role-aware workspace architecture built for simplicity",
           ],
           stack: ["Web Application", "Role-Based Views", "Form Engine", "Cloud-Ready"],
+          image: "photo://calm minimalist modern medical clinic reception interior architecture",
+          imageAlt: "Calm minimalist modern clinic interior representing the Horizon Clinic Portal software concept",
+          serviceQuery: "Custom Software",
           mockupType: "healthcare",
         },
       ],
@@ -871,10 +924,10 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
     },
     work: {
       tag: "Projets sélectionnés",
-      title: "Projets de démonstration illustrant notre approche.",
+      title: "Quatre études de cas conceptuelles illustrant notre savoir-faire.",
       description:
-        "Ces projets de démonstration clairement identifiés illustrent comment Joaura aborde le design, l'architecture technique et l'automatisation intelligente.",
-      demoNotice: "Projets de démonstration uniquement — concepts d'interfaces et d'architecture représentatifs, et non des études de cas clients.",
+        "Parce que chaque mandat est confidentiel ou conçu sur mesure, ces concepts de démonstration clairement identifiés montrent comment Joaura aborde le design d'interface, l'architecture, le commerce en ligne et l'automatisation IA.",
+      demoNotice: "Concepts de démonstration uniquement — projets fictifs illustrant notre approche, et non des mandats clients réels.",
       filters: [
         { id: "all", label: "Tous les concepts" },
         { id: "web", label: "Développement Web" },
@@ -882,79 +935,122 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
         { id: "ai", label: "IA & Automatisation" },
         { id: "software", label: "Logiciels sur mesure" },
       ],
-      viewDetails: "Voir le concept",
+      viewDetails: "Voir l'étude de cas",
       closeModal: "Fermer l'aperçu",
-      highlightsLabel: "Points clés du concept",
+      challengeLabel: "Le défi",
+      approachLabel: "Notre approche",
+      highlightsLabel: "Livrables clés",
       capabilitiesLabel: "Capacités illustrées",
+      modalDisclaimer: "Concept de démonstration fictif créé par Joaura — pas un vrai projet client.",
       modalCta: "Discuter d'un projet similaire",
       automationNodes: ["Appel d'offres", "Extraction IA", "Révision"],
       projects: [
         {
           id: "vellum-legal",
+          number: "01",
           category: "web",
-          badge: "Projet de démonstration",
+          badge: "Concept de démonstration",
           categoryLabel: "Développement Web",
+          sector: "Services professionnels",
           title: "Meridian Advisory",
-          summary: "Plateforme éditoriale et parcours de contact bilingue structuré pour un cabinet de services professionnels.",
+          summary:
+            "Site corporatif éditorial et parcours de contact bilingue guidé pour un cabinet-conseil et juridique multidisciplinaire.",
           overview:
-            "Un concept démontrant comment un cabinet-conseil ou juridique peut présenter son expertise avec hiérarchie, sobriété typographique et qualification claire des demandes.",
+            "Une étude de cas conceptuelle démontrant comment un cabinet-conseil ou juridique peut présenter une expertise complexe avec hiérarchie, sobriété typographique et qualification fluide des demandes.",
+          challenge:
+            "Les cabinets-conseils enfouissent souvent leurs domaines de pratique sous de longs textes denses et une navigation confuse, freinant les demandes qualifiées.",
+          approach:
+            "Nous avons structuré un système éditorial bilingue modulaire alliant typographie rigoureuse, navigation guidée par pratique et qualification rapide orientée vers la bonne équipe.",
           highlights: [
-            "Architecture de contenu bilingue modulaire (EN / FR)",
-            "Navigation guidée par domaine d'expertise",
+            "Architecture de contenu bilingue modulaire (FR / EN)",
+            "Navigation guidée par domaine et routage intelligent",
             "Système typographique éditorial accessible et contrasté",
           ],
           stack: ["React", "TypeScript", "Système de design", "CMS bilingue"],
+          image: "photo://modern minimalist architectural glass office boardroom moody lighting",
+          imageAlt: "Salle de conférence architecturale vitrée illustrant le concept web Meridian Advisory",
+          serviceQuery: "Développement Web",
           mockupType: "legal",
         },
         {
           id: "nordic-commerce",
+          number: "02",
           category: "ecommerce",
-          badge: "Projet de démonstration",
+          badge: "Concept de démonstration",
           categoryLabel: "Commerce en ligne",
+          sector: "Détail spécialisé",
           title: "Maison Boréal",
-          summary: "Concept de boutique headless axé sur une découverte fluide, des fiches claires et un paiement rapide.",
+          summary:
+            "Boutique headless unissant mise en scène éditoriale, fiches techniques structurées et paiement mobile sans friction.",
           overview:
-            "Un concept illustrant comment une marque de détail peut unir esthétique éditoriale, architecture e-commerce robuste, synchronisation d'inventaire et clarté mobile.",
+            "Un concept e-commerce illustrant comment une marque de détail spécialisée peut marier direction artistique soignée, architecture technique robuste, synchronisation d'inventaire et fluidité mobile.",
+          challenge:
+            "Les marques spécialisées peinent souvent à concilier photographie éditoriale riche, comparaison rapide des variantes et paiement fluide sur téléphone.",
+          approach:
+            "Nous avons imaginé une architecture headless axée sur le filtrage instantané, un panier latéral minimaliste et des webhooks prêts pour la synchronisation ERP et logistique.",
           highlights: [
             "Filtrage de catalogue et gestion claire des variantes",
-            "Panier épuré et paiement à faible friction",
+            "Panier épuré et paiement mobile à faible friction",
             "Architecture prête pour la synchronisation ERP",
           ],
           stack: ["Boutique headless", "Intégration API", "UX paiement", "Évolutif"],
+          image: "photo://minimalist ceramic homeware editorial studio dark stone surface",
+          imageAlt: "Objets en céramique minimalistes sur pierre sombre illustrant le concept e-commerce Maison Boréal",
+          serviceQuery: "Commerce en ligne",
           mockupType: "commerce",
         },
         {
           id: "atelier-chantier",
+          number: "03",
           category: "ai",
-          badge: "Projet de démonstration",
+          badge: "Concept de démonstration",
           categoryLabel: "IA & Automatisation",
+          sector: "Construction & chantier",
           title: "Cadre Field Ops",
-          summary: "Concept d'automatisation reliant appels d'offres entrants, extraction documentaire et routage d'équipe.",
+          summary:
+            "Flux documentaire assisté par IA transformant appels d'offres, plans PDF et courriels en résumés structurés et vérifiables.",
           overview:
-            "Un concept explorant comment les équipes de construction peuvent réduire le tri manuel en transformant courriels et PDF en résumés de projet structurés et vérifiables.",
+            "Un concept d'automatisation explorant comment les équipes de construction peuvent éliminer le tri manuel répétitif en convertissant courriels et PDF en résumés de projet clairs et traçables.",
+          challenge:
+            "Les équipes d'estimation et d'opérations perdent un temps précieux à classer manuellement soumissions, plans révisés et courriels de sous-traitants.",
+          approach:
+            "Nous avons modélisé un pipeline d'extraction documentaire avec validation humaine obligatoire, classant automatiquement métiers, priorités et éléments manquants.",
           highlights: [
-            "Extraction documentaire avec validation humaine",
-            "Création structurée de tâches et priorisation",
-            "Journal de statut clair entre bureau et chantier",
+            "Extraction PDF et courriel avec validation humaine intégrée",
+            "Création structurée de tâches et priorisation par métier",
+            "Journal de statut traçable entre bureau et chantier",
           ],
           stack: ["IA documentaire", "Orchestration", "API REST", "Validation humaine"],
+          image: "photo://architect reviewing architectural blueprints studio desk modern lighting",
+          imageAlt: "Plans architecturaux sur un bureau moderne illustrant le concept IA Cadre Field Ops",
+          serviceQuery: "Intégration IA & Automatisation",
           mockupType: "automation",
         },
         {
           id: "clinique-horizon",
+          number: "04",
           category: "software",
-          badge: "Projet de démonstration",
+          badge: "Concept de démonstration",
           categoryLabel: "Logiciels sur mesure",
+          sector: "Opérations de santé",
           title: "Horizon Clinic Portal",
-          summary: "Concept de portail patient bilingue combinant prise de rendez-vous, formulaires et vue administrative.",
+          summary:
+            "Portail d'accueil patient bilingue combinant prise de rendez-vous, formulaires guidés et tableau de suivi pour l'équipe.",
           overview:
-            "Une application web de démonstration illustrant comment le secteur de la santé peut remplacer des fichiers dispersés par un parcours numérique calme et accessible.",
+            "Une application web de démonstration illustrant comment une clinique peut remplacer des fichiers dispersés et suivis téléphoniques par un parcours numérique calme et accessible.",
+          challenge:
+            "Le personnel clinique gère un volume élevé via des formulaires isolés, rappels manuels et chiffriers—ralentissant l'accueil comme l'expérience patient.",
+          approach:
+            "Nous avons conçu un portail structuré par rôles offrant des formulaires bilingues étape par étape, des consignes pré-visite claires et une file d'attente administrative limpide.",
           highlights: [
             "Formulaires bilingues accessibles étape par étape",
-            "File de suivi administrative claire et structurée",
+            "Tableau administratif clair des rendez-vous et suivis",
             "Architecture par rôles pensée pour la simplicité",
           ],
           stack: ["Application web", "Vues par rôles", "Moteur de formulaires", "Cloud"],
+          image: "photo://calm minimalist modern medical clinic reception interior architecture",
+          imageAlt: "Accueil de clinique moderne et épuré illustrant le concept logiciel Horizon Clinic Portal",
+          serviceQuery: "Logiciels sur mesure",
           mockupType: "healthcare",
         },
       ],
