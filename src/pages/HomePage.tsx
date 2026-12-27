@@ -133,8 +133,11 @@ export default function HomePage() {
           filters={t.work.filters}
           viewDetails={t.work.viewDetails}
           closeModal={t.work.closeModal}
+          challengeLabel={t.work.challengeLabel}
+          approachLabel={t.work.approachLabel}
           highlightsLabel={t.work.highlightsLabel}
           capabilitiesLabel={t.work.capabilitiesLabel}
+          modalDisclaimer={t.work.modalDisclaimer}
           modalCta={t.work.modalCta}
           automationNodes={t.work.automationNodes}
           projects={t.work.projects}
