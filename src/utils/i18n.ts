@@ -232,7 +232,7 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
         "Technology should adapt to your team—not force awkward workarounds. We combine product design, disciplined engineering, and practical AI to create platforms that feel effortless to use and straightforward to maintain.",
       bodyRightTitle: "A long-term technology partner",
       bodyRight:
-        "From Montréal and Toronto, we work closely with small and medium-sized businesses, startups, and established organizations—guiding each project from early discovery through launch and continuous refinement.",
+        "We work closely with small and medium-sized businesses, startups, and established organizations—guiding each project from early discovery through launch and continuous refinement.",
       architectureLabel: "Integrated capability model",
       nodes: [
         { label: "Experience Layer", detail: "Web platforms, design systems & storefronts" },
