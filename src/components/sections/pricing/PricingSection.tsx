@@ -1,5 +1,12 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check, Info, RefreshCw } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Info,
+  Minus,
+  RefreshCw,
+} from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 
 export type PricingTier = {
@@ -8,8 +15,11 @@ export type PricingTier = {
   pricePrefix?: string;
   price: string;
   currency?: string;
+  retainerPrice?: string;
   description: string;
+  includesLabel?: string;
   features: string[];
+  retainerSummary?: string;
   linkText: string;
   serviceOption: string;
 };
@@ -27,7 +37,12 @@ type PricingSectionProps = {
   title: string;
   description: string;
   includesLabel: string;
+  retainerLabel?: string;
   tiers: PricingTier[];
+  exclusions?: {
+    title: string;
+    items: string[];
+  };
   scopeNote: string;
   recurring?: {
     tag: string;
@@ -53,7 +68,9 @@ export default function PricingSection({
   title,
   description,
   includesLabel,
+  retainerLabel = "Retainer",
   tiers,
+  exclusions,
   scopeNote,
   recurring,
   cta,
@@ -162,7 +179,7 @@ export default function PricingSection({
 
                 {/* Price lockup */}
                 <div
-                  className={`mt-6 flex flex-col justify-end border-l-2 border-border pl-4 transition-colors duration-300 md:min-h-[4.25rem] ${priceAccentBorder}`}
+                  className={`mt-6 flex flex-col justify-end border-l-2 border-border pl-4 transition-colors duration-300 md:min-h-[5.5rem] ${priceAccentBorder}`}
                 >
                   <span className="mb-1 min-h-[1rem] text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                     {tier.pricePrefix ?? ""}
@@ -177,15 +194,22 @@ export default function PricingSection({
                       </span>
                     )}
                   </div>
+                  {tier.retainerPrice && (
+                    <span
+                      className={`mt-1.5 text-[0.8125rem] font-medium tabular-nums ${accentText}`}
+                    >
+                      {tier.retainerPrice}
+                    </span>
+                  )}
                 </div>
 
                 <p className="mt-5 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
                   {tier.description}
                 </p>
 
-                <div className="mb-8 mt-7 border-t border-border pt-6">
+                <div className="mt-7 border-t border-border pt-6">
                   <p className="mb-4 text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                    {includesLabel}
+                    {tier.includesLabel ?? includesLabel}
                   </p>
                   <ul className="flex flex-col gap-3">
                     {tier.features.map((feature) => (
@@ -204,7 +228,26 @@ export default function PricingSection({
                   </ul>
                 </div>
 
-                <div className="mt-auto border-t border-border pt-6">
+                {tier.retainerSummary && (
+                  <div className="mt-6 mb-7 border-t border-border pt-5">
+                    <div className={`mb-2 flex items-center gap-2 ${accentText}`}>
+                      <RefreshCw
+                        aria-hidden="true"
+                        className="size-3 shrink-0"
+                        strokeWidth={1.85}
+                      />
+                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)]">
+                        {retainerLabel}
+                        {tier.retainerPrice ? ` · ${tier.retainerPrice.replace(/^\+\s*/, "")}` : ""}
+                      </p>
+                    </div>
+                    <p className="text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
+                      {tier.retainerSummary}
+                    </p>
+                  </div>
+                )}
+
+                <div className={`${tier.retainerSummary ? "" : "mt-8 "}mt-auto border-t border-border pt-6`}>
                   <Link
                     to={`/contact?service=${encodeURIComponent(tier.serviceOption)}`}
                     className="btn-link group/link text-foreground"
@@ -221,6 +264,44 @@ export default function PricingSection({
             );
           })}
         </div>
+
+        {/* Not included exclusions panel */}
+        {exclusions && exclusions.items.length > 0 && (
+          <BlurReveal
+            delay={0.1}
+            className={`border p-7 lg:p-9 ${
+              isDark
+                ? "border-white/12 bg-[var(--brand-navy-surface)]"
+                : "border-border bg-white"
+            }`}
+          >
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,1fr)] lg:gap-12">
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2.5 text-[var(--brand-accent-ink)]">
+                  <Info aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.65} />
+                  <h3 className="font-sans text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground">
+                    {exclusions.title}
+                  </h3>
+                </div>
+              </div>
+              <ul className="grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2">
+                {exclusions.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-[length:var(--text-small)] leading-[1.55] text-muted-foreground"
+                  >
+                    <Minus
+                      aria-hidden="true"
+                      className="mt-1 size-3.5 shrink-0 text-[var(--brand-violet-ink)]"
+                      strokeWidth={2}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </BlurReveal>
+        )}
 
         {/* Scope & complexity transparency note */}
         <BlurReveal

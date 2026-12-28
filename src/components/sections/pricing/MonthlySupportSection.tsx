@@ -2,19 +2,20 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
+  Bot,
+  CalendarCheck,
   Check,
-  Cloud,
+  Clock,
   Code2,
   Compass,
   FileText,
+  Globe,
   Info,
+  Layers,
+  Minus,
   RefreshCw,
-  ServerCog,
-  ShieldCheck,
   ShoppingBag,
   Sparkles,
-  TrendingUp,
-  Workflow,
 } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
 import type {
@@ -30,18 +31,19 @@ type MonthlySupportSectionProps = {
   termsConfig?: MonthlyTermsConfig;
 };
 
-const PLAN_ICONS: Record<MonthlyPlanItem["id"], typeof ShieldCheck> = {
-  "essential-care": ShieldCheck,
-  "growth-care": TrendingUp,
-  "intelligent-growth": Sparkles,
+const PLAN_ICONS: Record<MonthlyPlanItem["id"], typeof Globe> = {
+  "business-website": Globe,
+  "lead-booking-website": CalendarCheck,
+  "online-store": ShoppingBag,
+  "agent-handler": Bot,
 };
 
 const CUSTOM_ICONS: Record<string, typeof ShoppingBag> = {
-  "ecommerce-management": ShoppingBag,
-  "advanced-ai-automation": Workflow,
+  "extra-hours": Clock,
+  "additional-pages": Layers,
+  "catalog-expansion": ShoppingBag,
   "custom-software-maintenance": Code2,
-  "api-backend-support": ServerCog,
-  "cloud-infrastructure": Cloud,
+  "higher-ai-volume": Sparkles,
   "ongoing-development": Compass,
 };
 
@@ -114,13 +116,12 @@ export default function MonthlySupportSection({
           </BlurReveal>
         </div>
 
-        {/* Three monthly subscription plan cards */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 min-[64rem]:grid-cols-3">
+        {/* Four monthly retainer cards */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
           {copy.plans.map((plan, index) => {
             const Icon = PLAN_ICONS[plan.id];
             const isGrowth = plan.accent === "gradient";
             const isViolet = plan.accent === "violet";
-            const spanTablet = index === 2 ? "md:col-span-2 min-[64rem]:col-span-1" : "";
 
             const topBarClass = isGrowth
               ? "bg-[linear-gradient(90deg,var(--brand-electric-bright)_0%,var(--brand-violet-soft)_100%)] opacity-100"
@@ -162,8 +163,8 @@ export default function MonthlySupportSection({
               <BlurReveal
                 key={plan.id}
                 as="article"
-                delay={index * 0.07}
-                className={`group relative flex h-full flex-col border p-7 transition-[border-color,box-shadow] duration-300 lg:p-9 ${cardSurfaceClass} ${spanTablet}`}
+                delay={(index % 4) * 0.06}
+                className={`group relative flex h-full flex-col border p-7 transition-[border-color,box-shadow] duration-300 lg:p-8 xl:p-7 ${cardSurfaceClass}`}
               >
                 <span
                   aria-hidden="true"
@@ -186,7 +187,7 @@ export default function MonthlySupportSection({
 
                 {/* Title & audience summary */}
                 <div className="mt-6 flex flex-col gap-2.5">
-                  <h3 className="text-[length:var(--text-h3)] font-normal leading-[1.2] text-foreground">
+                  <h3 className="text-[length:var(--text-h3)] font-normal leading-[1.2] text-foreground md:min-h-[2.5em] xl:min-h-[3.6em]">
                     {plan.title}
                   </h3>
                   <p className="text-[length:var(--text-small)] leading-[1.6] text-muted-foreground min-[64rem]:min-h-[3.2em]">
@@ -196,7 +197,7 @@ export default function MonthlySupportSection({
 
                 {/* Recurring price lockup */}
                 <div
-                  className={`mt-7 flex flex-col justify-end border-l-2 pl-4 min-[64rem]:min-h-[4.75rem] ${
+                  className={`mt-7 flex flex-col justify-end border-l-2 pl-4 min-[64rem]:min-h-[5.25rem] ${
                     isGrowth
                       ? "border-[var(--brand-violet-soft)]"
                       : isViolet
@@ -204,11 +205,11 @@ export default function MonthlySupportSection({
                         : "border-[var(--brand-electric-bright)]/55 group-hover:border-[var(--brand-electric-bright)]"
                   } transition-colors duration-300`}
                 >
-                  <span className="mb-1 min-h-[1rem] text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                    {plan.pricePrefix ?? ""}
+                  <span className="mb-1 min-h-[1rem] text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                    {plan.pairedBuildLabel}
                   </span>
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <span className="font-[family-name:var(--font-heading)] text-[clamp(2rem,1.65rem+0.9vw,2.6rem)] font-normal leading-[1] tracking-[-0.03em] text-foreground tabular-nums">
+                    <span className="font-[family-name:var(--font-heading)] text-[clamp(1.85rem,1.55rem+0.8vw,2.35rem)] font-normal leading-[1] tracking-[-0.03em] text-foreground tabular-nums">
                       {plan.price}
                     </span>
                     <span className="text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
@@ -270,10 +271,10 @@ export default function MonthlySupportSection({
           })}
         </div>
 
-        {/* Exclusions & configurable agreement terms transparency bar */}
+        {/* Exclusions ("Not included") & agreement terms transparency bar */}
         <BlurReveal
           delay={0.12}
-          className={`grid grid-cols-1 border border-border lg:grid-cols-2 ${
+          className={`grid grid-cols-1 border border-border lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] ${
             isDark ? "bg-white/[0.02]" : "bg-white"
           }`}
         >
@@ -283,13 +284,25 @@ export default function MonthlySupportSection({
               className="mt-0.5 size-4 shrink-0 text-[var(--brand-accent-ink)]"
               strokeWidth={1.65}
             />
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-1 flex-col gap-3">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/85">
                 {copy.exclusionsTitle}
               </p>
-              <p className="text-[length:var(--text-small)] leading-[1.62] text-muted-foreground">
-                {copy.exclusionsNote}
-              </p>
+              <ul className="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
+                {copy.exclusionsItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-[length:var(--text-small)] leading-[1.52] text-muted-foreground"
+                  >
+                    <Minus
+                      aria-hidden="true"
+                      className="mt-1 size-3 shrink-0 text-[var(--brand-violet-ink)]"
+                      strokeWidth={2}
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -299,28 +312,27 @@ export default function MonthlySupportSection({
               className="mt-0.5 size-4 shrink-0 text-[var(--brand-violet-ink)]"
               strokeWidth={1.65}
             />
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground/85">
                 {copy.termsTitle}
               </p>
-              {configuredEntries.length > 0 ? (
-                <dl className="grid grid-cols-1 gap-x-6 gap-y-2 pt-0.5 sm:grid-cols-2">
+              {configuredEntries.length > 0 && (
+                <dl className="grid grid-cols-1 gap-x-6 gap-y-2.5 pt-0.5 sm:grid-cols-2 lg:grid-cols-1">
                   {configuredEntries.map(([key, value]) => (
                     <div key={key} className="flex flex-col gap-0.5">
                       <dt className="text-[0.6875rem] uppercase tracking-[0.1em] text-muted-foreground/80">
                         {copy.termsLabels[key]}
                       </dt>
-                      <dd className="text-[length:var(--text-small)] leading-[1.5] text-foreground/90">
+                      <dd className="text-[length:var(--text-small)] font-medium leading-[1.45] text-foreground/90">
                         {value}
                       </dd>
                     </div>
                   ))}
                 </dl>
-              ) : (
-                <p className="text-[length:var(--text-small)] leading-[1.62] text-muted-foreground">
-                  {copy.termsFallbackNote}
-                </p>
               )}
+              <p className="pt-1 text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
+                {copy.termsFallbackNote}
+              </p>
             </div>
           </div>
         </BlurReveal>
