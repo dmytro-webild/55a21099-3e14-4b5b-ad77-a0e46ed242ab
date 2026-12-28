@@ -101,6 +101,10 @@ export default function HomePage() {
           title={t.pricing.title}
           description={t.pricing.description}
           includesLabel={t.pricing.includesLabel}
+          upfrontLabel={t.pricing.upfrontLabel}
+          oneTimeLabel={t.pricing.oneTimeLabel}
+          monthlyLabel={t.pricing.monthlyLabel}
+          recurringLabel={t.pricing.recurringLabel}
           retainerLabel={t.pricing.retainerLabel}
           tiers={t.pricing.tiers}
           exclusions={t.pricing.exclusions}

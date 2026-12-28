@@ -195,26 +195,67 @@ export default function MonthlySupportSection({
                   </p>
                 </div>
 
-                {/* Recurring price lockup */}
-                <div
-                  className={`mt-7 flex flex-col justify-end border-l-2 pl-4 min-[64rem]:min-h-[5.25rem] ${
-                    isGrowth
-                      ? "border-[var(--brand-violet-soft)]"
-                      : isViolet
-                        ? "border-[var(--brand-violet-soft)]/55 group-hover:border-[var(--brand-violet-soft)]"
-                        : "border-[var(--brand-electric-bright)]/55 group-hover:border-[var(--brand-electric-bright)]"
-                  } transition-colors duration-300`}
-                >
-                  <span className="mb-1 min-h-[1rem] text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                    {plan.pairedBuildLabel}
-                  </span>
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <span className="font-[family-name:var(--font-heading)] text-[clamp(1.85rem,1.55rem+0.8vw,2.35rem)] font-normal leading-[1] tracking-[-0.03em] text-foreground tabular-nums">
-                      {plan.price}
-                    </span>
-                    <span className="text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                      {plan.period}
-                    </span>
+                {/* Distinct monthly vs. upfront payment breakdown */}
+                <div className="mt-7 flex flex-col border-y border-border">
+                  {/* Monthly (recurring) line item */}
+                  <div
+                    className={`flex flex-col gap-1 border-l-2 py-4 pl-4 transition-colors duration-300 ${
+                      isGrowth
+                        ? isDark
+                          ? "border-[var(--brand-violet-soft)]"
+                          : "border-[var(--brand-violet)]"
+                        : isViolet
+                          ? isDark
+                            ? "border-[var(--brand-violet-soft)]/55 group-hover:border-[var(--brand-violet-soft)]"
+                            : "border-[var(--brand-violet)]/55 group-hover:border-[var(--brand-violet)]"
+                          : isDark
+                            ? "border-[var(--brand-electric-bright)]/55 group-hover:border-[var(--brand-electric-bright)]"
+                            : "border-[var(--brand-electric)]/55 group-hover:border-[var(--brand-electric)]"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                      <span
+                        className={`text-[0.6875rem] font-semibold uppercase tracking-[0.12em] ${accentInk}`}
+                      >
+                        {copy.monthlyPaymentLabel}
+                      </span>
+                      <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                        {copy.recurringLabel}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 pt-0.5">
+                      <span className="font-[family-name:var(--font-heading)] text-[clamp(1.7rem,1.4rem+0.7vw,2.15rem)] font-normal leading-[1] tracking-[-0.03em] text-foreground tabular-nums">
+                        {plan.price}
+                      </span>
+                      <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                        {plan.period}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Separate upfront (one-time) build line item */}
+                  <div className="flex flex-col gap-1 border-t border-l-2 border-t-border border-l-transparent py-3.5 pl-4">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                      <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                        {copy.upfrontPaymentLabel}
+                      </span>
+                      <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                        {copy.oneTimeLabel}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 pt-0.5">
+                      {plan.upfrontPrefix && (
+                        <span className="text-[0.75rem] font-medium uppercase tracking-[0.06em] text-muted-foreground">
+                          {plan.upfrontPrefix}
+                        </span>
+                      )}
+                      <span className="font-[family-name:var(--font-heading)] text-[1.25rem] font-normal leading-[1.1] tracking-[-0.02em] text-foreground/85 tabular-nums">
+                        {plan.upfrontPrice}
+                      </span>
+                      <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                        {plan.upfrontCurrency}
+                      </span>
+                    </div>
                   </div>
                 </div>
 

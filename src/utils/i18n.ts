@@ -60,6 +60,7 @@ export type PricingTierCopy = {
   price: string;
   currency?: string;
   retainerPrice?: string;
+  retainerPeriod?: string;
   description: string;
   includesLabel?: string;
   features: string[];
@@ -158,6 +159,10 @@ export type SiteCopy = {
     title: string;
     description: string;
     includesLabel: string;
+    upfrontLabel: string;
+    oneTimeLabel: string;
+    monthlyLabel: string;
+    recurringLabel: string;
     retainerLabel: string;
     tiers: PricingTierCopy[];
     exclusions: {
@@ -562,16 +567,21 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       tag: "Pricing",
       title: "Clear packages built for real business outcomes.",
       description:
-        "Straightforward build pricing paired with monthly retainers in CAD so your website, store, or AI assistant stays supported after launch.",
+        "Upfront one-time build costs and recurring monthly retainers are listed separately in CAD so you can see exactly what you pay at launch and each month after.",
       includesLabel: "Build",
-      retainerLabel: "Retainer",
+      upfrontLabel: "Upfront",
+      oneTimeLabel: "One-time",
+      monthlyLabel: "Monthly",
+      recurringLabel: "Recurring",
+      retainerLabel: "Monthly retainer",
       tiers: [
         {
           id: "business-website",
           title: "Business website",
           price: "$1,800",
           currency: "CAD",
-          retainerPrice: "+ $99/month",
+          retainerPrice: "$99",
+          retainerPeriod: "CAD / month",
           description:
             "A focused, mobile-ready company site designed to explain what you do clearly and capture inquiries.",
           includesLabel: "Build",
@@ -592,7 +602,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           title: "Lead and booking website",
           price: "$3,200",
           currency: "CAD",
-          retainerPrice: "+ $299/month",
+          retainerPrice: "$299",
+          retainerPeriod: "CAD / month",
           description:
             "Built to turn local searches into booked appointments and qualified quote requests automatically.",
           includesLabel: "Build: everything in Business website, plus:",
@@ -613,7 +624,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           title: "Online store",
           price: "$3,500",
           currency: "CAD",
-          retainerPrice: "+ $199/month",
+          retainerPrice: "$199",
+          retainerPeriod: "CAD / month",
           description:
             "A complete e-commerce setup ready to sell, accept payments, calculate shipping and taxes, and manage orders.",
           includesLabel: "Build",
@@ -636,7 +648,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           pricePrefix: "From",
           price: "$950",
           currency: "CAD",
-          retainerPrice: "+ $99/month",
+          retainerPrice: "$99",
+          retainerPeriod: "CAD / month",
           description:
             "A bilingual AI assistant trained on your business that answers questions, captures leads, and hands off when needed.",
           includesLabel: "Build",
@@ -1097,8 +1110,12 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
       tag: "Tarification",
       title: "Des forfaits clairs, pensés pour des résultats concrets.",
       description:
-        "Des prix de conception transparents accompagnés de forfaits mensuels en CAD afin que votre site, boutique ou assistant IA reste suivi après le lancement.",
+        "Les coûts initiaux de conception et les forfaits mensuels récurrents sont affichés séparément en CAD afin que vous sachiez exactement ce que vous payez au lancement et chaque mois par la suite.",
       includesLabel: "Conception",
+      upfrontLabel: "Initial",
+      oneTimeLabel: "Paiement unique",
+      monthlyLabel: "Mensuel",
+      recurringLabel: "Récurrent",
       retainerLabel: "Suivi mensuel",
       tiers: [
         {
@@ -1106,7 +1123,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           title: "Site web d'entreprise",
           price: "1 800 $",
           currency: "CAD",
-          retainerPrice: "+ 99 $/mois",
+          retainerPrice: "99 $",
+          retainerPeriod: "CAD / mois",
           description:
             "Un site vitrine clair et adapté au mobile pour présenter vos services et recevoir des demandes.",
           includesLabel: "Conception",
@@ -1127,7 +1145,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           title: "Site de prospects et réservations",
           price: "3 200 $",
           currency: "CAD",
-          retainerPrice: "+ 299 $/mois",
+          retainerPrice: "299 $",
+          retainerPeriod: "CAD / mois",
           description:
             "Conçu pour transformer les recherches locales en rendez-vous réservés et en demandes de soumission qualifiées.",
           includesLabel: "Conception : tout ce qui précède, plus :",
@@ -1148,7 +1167,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           title: "Boutique en ligne",
           price: "3 500 $",
           currency: "CAD",
-          retainerPrice: "+ 199 $/mois",
+          retainerPrice: "199 $",
+          retainerPeriod: "CAD / mois",
           description:
             "Une boutique e-commerce complète prête à vendre, accepter les paiements, gérer la livraison et les taxes.",
           includesLabel: "Conception",
@@ -1171,7 +1191,8 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
           pricePrefix: "À partir de",
           price: "950 $",
           currency: "CAD",
-          retainerPrice: "+ 99 $/mois",
+          retainerPrice: "99 $",
+          retainerPeriod: "CAD / mois",
           description:
             "Un assistant IA bilingue formé sur votre entreprise qui répond aux questions, capte des prospects et transfère à un humain.",
           includesLabel: "Conception",
