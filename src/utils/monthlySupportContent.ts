@@ -8,7 +8,9 @@ export type MonthlyPlanItem = {
     | "agent-handler";
   number: string;
   title: string;
-  pairedBuildLabel: string;
+  upfrontPrefix?: string;
+  upfrontPrice: string;
+  upfrontCurrency: string;
   pricePrefix?: string;
   price: string;
   period: string;
@@ -43,6 +45,10 @@ export type MonthlySupportCopy = {
   badgeLabel: string;
   title: string;
   description: string;
+  monthlyPaymentLabel: string;
+  recurringLabel: string;
+  upfrontPaymentLabel: string;
+  oneTimeLabel: string;
   plans: MonthlyPlanItem[];
   exclusionsTitle: string;
   exclusionsItems: string[];
@@ -78,13 +84,18 @@ export const MONTHLY_SUPPORT_CONTENT: Record<Lang, MonthlySupportCopy> = {
     badgeLabel: "Monthly Retainers · CAD",
     title: "Monthly Retainers & Ongoing Support",
     description:
-      "Each build package pairs with a clear monthly retainer to keep your website, bookings, online store, or AI assistant monitored, updated, and performing reliably.",
+      "Each package lists its recurring monthly retainer separately from the one-time upfront build so ongoing monitoring, updates, and support costs stay clear.",
+    monthlyPaymentLabel: "Monthly",
+    recurringLabel: "Recurring",
+    upfrontPaymentLabel: "Upfront build",
+    oneTimeLabel: "One-time",
     plans: [
       {
         id: "business-website",
         number: "01",
         title: "Business website",
-        pairedBuildLabel: "Build: $1,800 CAD",
+        upfrontPrice: "$1,800",
+        upfrontCurrency: "CAD",
         price: "$99",
         period: "CAD / month",
         summary:
@@ -104,7 +115,8 @@ export const MONTHLY_SUPPORT_CONTENT: Record<Lang, MonthlySupportCopy> = {
         id: "lead-booking-website",
         number: "02",
         title: "Lead and booking website",
-        pairedBuildLabel: "Build: $3,200 CAD",
+        upfrontPrice: "$3,200",
+        upfrontCurrency: "CAD",
         price: "$299",
         period: "CAD / month",
         summary:
@@ -124,7 +136,8 @@ export const MONTHLY_SUPPORT_CONTENT: Record<Lang, MonthlySupportCopy> = {
         id: "online-store",
         number: "03",
         title: "Online store",
-        pairedBuildLabel: "Build: $3,500 CAD",
+        upfrontPrice: "$3,500",
+        upfrontCurrency: "CAD",
         price: "$199",
         period: "CAD / month",
         summary:
@@ -144,7 +157,9 @@ export const MONTHLY_SUPPORT_CONTENT: Record<Lang, MonthlySupportCopy> = {
         id: "agent-handler",
         number: "04",
         title: "Agent Handler",
-        pairedBuildLabel: "Build: from $950 CAD",
+        upfrontPrefix: "From",
+        upfrontPrice: "$950",
+        upfrontCurrency: "CAD",
         price: "$99",
         period: "CAD / month",
         summary:
@@ -208,13 +223,18 @@ export const MONTHLY_SUPPORT_CONTENT: Record<Lang, MonthlySupportCopy> = {
     badgeLabel: "Forfaits mensuels · CAD",
     title: "Forfaits mensuels et soutien continu",
     description:
-      "Chaque forfait de conception s'accompagne d'un suivi mensuel clair afin de garder votre site web, vos réservations, votre boutique ou votre assistant IA surveillés et performants.",
+      "Chaque forfait affiche son abonnement mensuel récurrent séparément du coût initial de conception afin de clarifier vos frais de suivi, de mises à jour et de soutien.",
+    monthlyPaymentLabel: "Mensuel",
+    recurringLabel: "Récurrent",
+    upfrontPaymentLabel: "Conception initiale",
+    oneTimeLabel: "Paiement unique",
     plans: [
       {
         id: "business-website",
         number: "01",
         title: "Site web d'entreprise",
-        pairedBuildLabel: "Conception : 1 800 $ CAD",
+        upfrontPrice: "1 800 $",
+        upfrontCurrency: "CAD",
         price: "99 $",
         period: "CAD / mois",
         summary:
@@ -234,7 +254,8 @@ export const MONTHLY_SUPPORT_CONTENT: Record<Lang, MonthlySupportCopy> = {
         id: "lead-booking-website",
         number: "02",
         title: "Site de prospects et réservations",
-        pairedBuildLabel: "Conception : 3 200 $ CAD",
+        upfrontPrice: "3 200 $",
+        upfrontCurrency: "CAD",
         price: "299 $",
         period: "CAD / mois",
         summary:
@@ -254,7 +275,8 @@ export const MONTHLY_SUPPORT_CONTENT: Record<Lang, MonthlySupportCopy> = {
         id: "online-store",
         number: "03",
         title: "Boutique en ligne",
-        pairedBuildLabel: "Conception : 3 500 $ CAD",
+        upfrontPrice: "3 500 $",
+        upfrontCurrency: "CAD",
         price: "199 $",
         period: "CAD / mois",
         summary:
@@ -274,7 +296,9 @@ export const MONTHLY_SUPPORT_CONTENT: Record<Lang, MonthlySupportCopy> = {
         id: "agent-handler",
         number: "04",
         title: "Agent Handler",
-        pairedBuildLabel: "Conception : à partir de 950 $ CAD",
+        upfrontPrefix: "À partir de",
+        upfrontPrice: "950 $",
+        upfrontCurrency: "CAD",
         price: "99 $",
         period: "CAD / mois",
         summary:

@@ -16,6 +16,7 @@ export type PricingTier = {
   price: string;
   currency?: string;
   retainerPrice?: string;
+  retainerPeriod?: string;
   description: string;
   includesLabel?: string;
   features: string[];
@@ -37,6 +38,10 @@ type PricingSectionProps = {
   title: string;
   description: string;
   includesLabel: string;
+  upfrontLabel?: string;
+  oneTimeLabel?: string;
+  monthlyLabel?: string;
+  recurringLabel?: string;
   retainerLabel?: string;
   tiers: PricingTier[];
   exclusions?: {
@@ -68,7 +73,11 @@ export default function PricingSection({
   title,
   description,
   includesLabel,
-  retainerLabel = "Retainer",
+  upfrontLabel = "Upfront",
+  oneTimeLabel = "One-time",
+  monthlyLabel = "Monthly",
+  recurringLabel = "Recurring",
+  retainerLabel = "Monthly retainer",
   tiers,
   exclusions,
   scopeNote,
@@ -145,13 +154,6 @@ export default function PricingSection({
               : isDark
                 ? "hover:border-[var(--brand-electric-bright)]/55"
                 : "hover:border-[var(--brand-electric)]/45";
-            const priceAccentBorder = accentViolet
-              ? isDark
-                ? "group-hover:border-[var(--brand-violet-soft)]"
-                : "group-hover:border-[var(--brand-violet)]"
-              : isDark
-                ? "group-hover:border-[var(--brand-electric-bright)]"
-                : "group-hover:border-[var(--brand-electric)]";
 
             return (
               <BlurReveal
@@ -177,29 +179,74 @@ export default function PricingSection({
                   {tier.title}
                 </h3>
 
-                {/* Price lockup */}
-                <div
-                  className={`mt-6 flex flex-col justify-end border-l-2 border-border pl-4 transition-colors duration-300 md:min-h-[5.5rem] ${priceAccentBorder}`}
-                >
-                  <span className="mb-1 min-h-[1rem] text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                    {tier.pricePrefix ?? ""}
-                  </span>
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <span className="font-[family-name:var(--font-heading)] text-[clamp(1.75rem,1.45rem+0.7vw,2.15rem)] font-normal leading-[1] tracking-[-0.03em] text-foreground tabular-nums">
-                      {tier.price}
-                    </span>
-                    {tier.currency && (
-                      <span className="text-[0.75rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                        {tier.currency}
+                {/* Distinct upfront vs. monthly payment breakdown */}
+                <div className="mt-6 flex flex-col border-y border-border">
+                  {/* Upfront (one-time) line item */}
+                  <div
+                    className={`flex flex-col gap-1 border-l-2 py-4 pl-4 transition-colors duration-300 ${
+                      accentViolet
+                        ? isDark
+                          ? "border-[var(--brand-violet-soft)]/55 group-hover:border-[var(--brand-violet-soft)]"
+                          : "border-[var(--brand-violet)]/55 group-hover:border-[var(--brand-violet)]"
+                        : isDark
+                          ? "border-[var(--brand-electric-bright)]/55 group-hover:border-[var(--brand-electric-bright)]"
+                          : "border-[var(--brand-electric)]/55 group-hover:border-[var(--brand-electric)]"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                      <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                        {upfrontLabel}
                       </span>
-                    )}
+                      <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                        {oneTimeLabel}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 pt-0.5">
+                      {tier.pricePrefix && (
+                        <span className="text-[0.75rem] font-medium uppercase tracking-[0.06em] text-muted-foreground">
+                          {tier.pricePrefix}
+                        </span>
+                      )}
+                      <span className="font-[family-name:var(--font-heading)] text-[clamp(1.7rem,1.4rem+0.7vw,2.1rem)] font-normal leading-[1] tracking-[-0.03em] text-foreground tabular-nums">
+                        {tier.price}
+                      </span>
+                      {tier.currency && (
+                        <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                          {tier.currency}
+                        </span>
+                      )}
+                    </div>
                   </div>
+
+                  {/* Monthly (recurring) line item */}
                   {tier.retainerPrice && (
-                    <span
-                      className={`mt-1.5 text-[0.8125rem] font-medium tabular-nums ${accentText}`}
-                    >
-                      {tier.retainerPrice}
-                    </span>
+                    <div className="flex flex-col gap-1 border-t border-l-2 border-t-border border-l-transparent py-3.5 pl-4">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] ${accentText}`}
+                        >
+                          <RefreshCw
+                            aria-hidden="true"
+                            className="size-3 shrink-0"
+                            strokeWidth={1.85}
+                          />
+                          <span>{monthlyLabel}</span>
+                        </span>
+                        <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                          {recurringLabel}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 pt-0.5">
+                        <span className="font-[family-name:var(--font-heading)] text-[1.35rem] font-normal leading-[1.1] tracking-[-0.02em] text-foreground tabular-nums">
+                          {tier.retainerPrice}
+                        </span>
+                        {tier.retainerPeriod && (
+                          <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                            {tier.retainerPeriod}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   )}
                 </div>
 
@@ -229,7 +276,19 @@ export default function PricingSection({
                 </div>
 
                 {tier.retainerSummary && (
-                  <div className="mt-6 mb-7 border-t border-border pt-5">
+                  <div
+                    className={`mt-6 mb-7 border-l-2 p-4 ${
+                      isDark ? "bg-white/[0.025]" : "bg-[var(--muted)]/60"
+                    } ${
+                      accentViolet
+                        ? isDark
+                          ? "border-[var(--brand-violet-soft)]/50"
+                          : "border-[var(--brand-violet)]/50"
+                        : isDark
+                          ? "border-[var(--brand-electric-bright)]/50"
+                          : "border-[var(--brand-electric)]/50"
+                    }`}
+                  >
                     <div className={`mb-2 flex items-center gap-2 ${accentText}`}>
                       <RefreshCw
                         aria-hidden="true"
@@ -238,7 +297,9 @@ export default function PricingSection({
                       />
                       <p className="text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)]">
                         {retainerLabel}
-                        {tier.retainerPrice ? ` · ${tier.retainerPrice.replace(/^\+\s*/, "")}` : ""}
+                        {tier.retainerPrice
+                          ? ` · ${tier.retainerPrice.replace(/^\+\s*/, "")}${tier.retainerPeriod ? ` ${tier.retainerPeriod}` : ""}`
+                          : ""}
                       </p>
                     </div>
                     <p className="text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
