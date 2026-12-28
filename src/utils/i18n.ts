@@ -59,8 +59,11 @@ export type PricingTierCopy = {
   pricePrefix?: string;
   price: string;
   currency?: string;
+  retainerPrice?: string;
   description: string;
+  includesLabel?: string;
   features: string[];
+  retainerSummary?: string;
   linkText: string;
   serviceOption: string;
 };
@@ -155,7 +158,12 @@ export type SiteCopy = {
     title: string;
     description: string;
     includesLabel: string;
+    retainerLabel: string;
     tiers: PricingTierCopy[];
+    exclusions: {
+      title: string;
+      items: string[];
+    };
     scopeNote: string;
     recurring: {
       tag: string;
@@ -552,114 +560,143 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
     pricing: {
       navLabel: "Pricing",
       tag: "Pricing",
-      title: "Transparent investment aligned with lasting value.",
+      title: "Clear packages built for real business outcomes.",
       description:
-        "Clear starting points in CAD designed for businesses seeking thoughtful strategy, disciplined engineering, and dependable execution.",
-      includesLabel: "Key deliverables",
+        "Straightforward build pricing paired with monthly retainers in CAD so your website, store, or AI assistant stays supported after launch.",
+      includesLabel: "Build",
+      retainerLabel: "Retainer",
       tiers: [
         {
-          id: "website-development",
-          title: "Website Development",
-          pricePrefix: "Starting at",
-          price: "$1,500",
+          id: "business-website",
+          title: "Business website",
+          price: "$1,800",
           currency: "CAD",
+          retainerPrice: "+ $99/month",
           description:
-            "A refined, fast digital foundation tailored to communicate your brand clearly and convert visitors.",
+            "A focused, mobile-ready company site designed to explain what you do clearly and capture inquiries.",
+          includesLabel: "Build",
           features: [
-            "Custom website design",
-            "Responsive development",
-            "Essential SEO setup",
-            "Contact form integration",
-            "Launch support",
+            "Up to 5 pages, such as Home, About, Services, FAQ and Contact",
+            "Custom design that works on phones",
+            "Contact form, map and social links",
+            "Basic SEO: page titles, descriptions and Google indexing",
+            "Analytics, plus a 30-minute training call",
           ],
-          linkText: "Inquire about websites",
+          retainerSummary:
+            "Monitoring, backups, security updates and 1 hour of edits.",
+          linkText: "Inquire about a Business website",
           serviceOption: "Website Development",
         },
         {
-          id: "ecommerce-development",
-          title: "E-commerce Development",
-          pricePrefix: "Starting at",
-          price: "$3,000",
+          id: "lead-booking-website",
+          title: "Lead and booking website",
+          price: "$3,200",
           currency: "CAD",
+          retainerPrice: "+ $299/month",
           description:
-            "A dependable online store crafted for seamless browsing, straightforward management, and confident checkout.",
+            "Built to turn local searches into booked appointments and qualified quote requests automatically.",
+          includesLabel: "Build: everything in Business website, plus:",
           features: [
-            "Custom online store",
-            "Product and collection setup",
-            "Payment integration",
-            "Responsive shopping experience",
-            "Essential SEO setup",
+            "Up to 10 pages, including a page for each main service",
+            "Online booking connected to your calendar",
+            "Quote or lead form with email notifications",
+            "Google Business Profile setup and local SEO",
+            "Tracking for calls, forms and bookings",
           ],
-          linkText: "Inquire about e-commerce",
+          retainerSummary:
+            "Everything in the $99 plan, plus Google profile updates, SEO improvements and a monthly report, capped at 5 hours in total.",
+          linkText: "Inquire about Lead & booking",
+          serviceOption: "Website Development",
+        },
+        {
+          id: "online-store",
+          title: "Online store",
+          price: "$3,500",
+          currency: "CAD",
+          retainerPrice: "+ $199/month",
+          description:
+            "A complete e-commerce setup ready to sell, accept payments, calculate shipping and taxes, and manage orders.",
+          includesLabel: "Build",
+          features: [
+            "Store setup with up to 25 products loaded",
+            "Cart, checkout and payments",
+            "Shipping and tax settings",
+            "Order emails and discount codes",
+            "Policy pages, using text you provide",
+            "Basic product SEO and a 1-hour training call",
+          ],
+          retainerSummary:
+            "Monitoring, checkout tests, app updates and 2 hours of product or content edits.",
+          linkText: "Inquire about an Online store",
           serviceOption: "E-Commerce",
         },
         {
-          id: "ai-integration-automation",
-          title: "AI Integration & Automation",
-          pricePrefix: "Starting at",
-          price: "$750",
+          id: "agent-handler",
+          title: "Agent Handler",
+          pricePrefix: "From",
+          price: "$950",
           currency: "CAD",
+          retainerPrice: "+ $99/month",
           description:
-            "Practical AI and workflow automation integrated directly into the tools your team already relies on.",
+            "A bilingual AI assistant trained on your business that answers questions, captures leads, and hands off when needed.",
+          includesLabel: "Build",
           features: [
-            "AI-powered business solutions",
-            "Chatbot integration",
-            "Workflow automation",
-            "Business process improvements",
-            "Integration with relevant tools",
+            "One AI assistant on one website, in French and English",
+            "Trained on your services, prices, hours and FAQs",
+            "Collects names and contact details, then emails them to you",
+            "Hands off to a person when it can't answer",
+            "Testing before launch",
           ],
-          linkText: "Inquire about AI solutions",
+          retainerSummary:
+            "Up to 1,000 conversations, AI usage, monitoring and small answer updates.",
+          linkText: "Inquire about Agent Handler",
           serviceOption: "AI Integration & Automation",
         },
-        {
-          id: "custom-software-ai-applications",
-          title: "Custom Software & AI Applications",
-          price: "Custom pricing",
-          description:
-            "End-to-end digital platforms and intelligent applications architected around your operational requirements.",
-          features: [
-            "Tailored application development",
-            "Backend and API development",
-            "AI-powered functionality",
-            "Cloud deployment",
-            "Ongoing technical support",
-          ],
-          linkText: "Discuss custom software",
-          serviceOption: "Custom Software",
-        },
       ],
+      exclusions: {
+        title: "Not included",
+        items: [
+          "Domain, hosting, Shopify fees and paid apps",
+          "Logo, branding, photography and video",
+          "Writing all the content from scratch: you send the information and we polish it",
+          "Legal text and advice, including Quebec privacy (Law 25) compliance",
+          "Ads, and any promise of a specific Google ranking",
+          "More than two rounds of revisions",
+          "Unused edit hours, which don't roll over; extra work is $75 an hour",
+        ],
+      },
       scopeNote:
-        "All prices are listed in CAD. Final pricing depends on project complexity, scope, and specific requirements.",
+        "All prices are listed in CAD. Unused edit hours do not roll over, and additional work outside your plan is billed at $75/hour.",
       recurring: {
-        tag: "Optional Recurring Services",
+        tag: "Monthly retainers",
         title: "Ongoing care after launch.",
         description:
-          "Keep your website, infrastructure, and intelligent workflows reliable and evolving alongside your business.",
-        planLabel: "Custom monthly plans",
+          "Each package pairs with a dedicated monthly retainer so your site, store, or AI assistant stays monitored, updated, and reliable.",
+        planLabel: "Included with your package",
         items: [
           {
-            id: "website-maintenance",
-            title: "Website maintenance and support",
+            id: "business-retainer",
+            title: "Business website — $99/month",
             description:
-              "Regular updates, content adjustments, performance checks, and responsive technical assistance.",
+              "Monitoring, backups, security updates and 1 hour of edits.",
           },
           {
-            id: "hosting-management",
-            title: "Hosting and technical management",
+            id: "lead-booking-retainer",
+            title: "Lead and booking website — $299/month",
             description:
-              "Reliable deployment oversight, security monitoring, backups, and infrastructure upkeep.",
+              "Everything in the $99 plan, plus Google profile updates, SEO improvements and a monthly report, capped at 5 hours in total.",
           },
           {
-            id: "ai-monitoring",
-            title: "AI system monitoring and optimization",
+            id: "online-store-retainer",
+            title: "Online store — $199/month",
             description:
-              "Ongoing evaluation, prompt and model refinement, and quality tuning for deployed AI features.",
+              "Monitoring, checkout tests, app updates and 2 hours of product or content edits.",
           },
           {
-            id: "automation-maintenance",
-            title: "Automation maintenance",
+            id: "agent-handler-retainer",
+            title: "Agent Handler — $99/month",
             description:
-              "API health checks, workflow troubleshooting, and updates as your connected tools evolve.",
+              "Up to 1,000 conversations, AI usage, monitoring and small answer updates.",
           },
         ],
       },
@@ -1058,114 +1095,143 @@ export const SITE_CONTENT: Record<Lang, SiteCopy> = {
     pricing: {
       navLabel: "Tarifs",
       tag: "Tarification",
-      title: "Un investissement transparent, pensé pour la valeur durable.",
+      title: "Des forfaits clairs, pensés pour des résultats concrets.",
       description:
-        "Des repères clairs en CAD pour les entreprises qui recherchent une stratégie réfléchie, une ingénierie rigoureuse et une exécution fiable.",
-      includesLabel: "Livrables inclus",
+        "Des prix de conception transparents accompagnés de forfaits mensuels en CAD afin que votre site, boutique ou assistant IA reste suivi après le lancement.",
+      includesLabel: "Conception",
+      retainerLabel: "Suivi mensuel",
       tiers: [
         {
-          id: "website-development",
-          title: "Développement Web",
-          pricePrefix: "À partir de",
-          price: "1 500 $",
+          id: "business-website",
+          title: "Site web d'entreprise",
+          price: "1 800 $",
           currency: "CAD",
+          retainerPrice: "+ 99 $/mois",
           description:
-            "Une base numérique rapide et soignée pour présenter clairement votre marque et convertir vos visiteurs.",
+            "Un site vitrine clair et adapté au mobile pour présenter vos services et recevoir des demandes.",
+          includesLabel: "Conception",
           features: [
-            "Design de site web sur mesure",
-            "Développement responsive",
-            "Configuration SEO essentielle",
-            "Intégration de formulaire de contact",
-            "Accompagnement au lancement",
+            "Jusqu'à 5 pages, par exemple Accueil, À propos, Services, FAQ et Contact",
+            "Design sur mesure adapté aux téléphones",
+            "Formulaire de contact, carte et liens vers vos réseaux sociaux",
+            "SEO de base : titres de pages, descriptions et indexation Google",
+            "Outils d'analyse et un appel de formation de 30 minutes",
           ],
-          linkText: "Discuter d'un site web",
+          retainerSummary:
+            "Surveillance, sauvegardes, mises à jour de sécurité et 1 heure de modifications.",
+          linkText: "Discuter d'un site d'entreprise",
           serviceOption: "Développement Web",
         },
         {
-          id: "ecommerce-development",
-          title: "Développement E-commerce",
-          pricePrefix: "À partir de",
-          price: "3 000 $",
+          id: "lead-booking-website",
+          title: "Site de prospects et réservations",
+          price: "3 200 $",
           currency: "CAD",
+          retainerPrice: "+ 299 $/mois",
           description:
-            "Une boutique en ligne fiable, conçue pour une navigation fluide, une gestion simple et un paiement serein.",
+            "Conçu pour transformer les recherches locales en rendez-vous réservés et en demandes de soumission qualifiées.",
+          includesLabel: "Conception : tout ce qui précède, plus :",
           features: [
-            "Boutique en ligne sur mesure",
-            "Configuration des produits et collections",
-            "Intégration des paiements",
-            "Expérience d'achat responsive",
-            "Configuration SEO essentielle",
+            "Jusqu'à 10 pages, incluant une page pour chaque service principal",
+            "Réservation en ligne connectée à votre calendrier",
+            "Formulaire de soumission ou de prospects avec notifications par courriel",
+            "Configuration du profil d'entreprise Google et SEO local",
+            "Suivi des appels, des formulaires et des réservations",
           ],
-          linkText: "Discuter d'un projet e-commerce",
+          retainerSummary:
+            "Tout ce qui est dans le forfait à 99 $, plus mises à jour du profil Google, améliorations SEO et rapport mensuel, jusqu'à 5 heures au total.",
+          linkText: "Discuter d'un site de réservations",
+          serviceOption: "Développement Web",
+        },
+        {
+          id: "online-store",
+          title: "Boutique en ligne",
+          price: "3 500 $",
+          currency: "CAD",
+          retainerPrice: "+ 199 $/mois",
+          description:
+            "Une boutique e-commerce complète prête à vendre, accepter les paiements, gérer la livraison et les taxes.",
+          includesLabel: "Conception",
+          features: [
+            "Mise en place de la boutique avec jusqu'à 25 produits chargés",
+            "Panier, passage à la caisse et paiements",
+            "Paramètres de livraison et de taxes",
+            "Courriels de commande et codes promotionnels",
+            "Pages de politiques, avec les textes que vous fournissez",
+            "SEO produit de base et un appel de formation d'une heure",
+          ],
+          retainerSummary:
+            "Surveillance, tests de paiement, mises à jour d'applications et 2 heures de modifications de produits ou de contenu.",
+          linkText: "Discuter d'une boutique en ligne",
           serviceOption: "Commerce en ligne",
         },
         {
-          id: "ai-integration-automation",
-          title: "Intégration IA & Automatisation",
+          id: "agent-handler",
+          title: "Agent Handler",
           pricePrefix: "À partir de",
-          price: "750 $",
+          price: "950 $",
           currency: "CAD",
+          retainerPrice: "+ 99 $/mois",
           description:
-            "Des solutions IA et des automatisations pratiques intégrées directement aux outils que votre équipe utilise déjà.",
+            "Un assistant IA bilingue formé sur votre entreprise qui répond aux questions, capte des prospects et transfère à un humain.",
+          includesLabel: "Conception",
           features: [
-            "Solutions d'affaires propulsées par l'IA",
-            "Intégration de chatbot",
-            "Automatisation des workflows",
-            "Amélioration des processus d'affaires",
-            "Intégration avec vos outils existants",
+            "Un assistant IA sur un site web, en français et en anglais",
+            "Formé sur vos services, tarifs, horaires et FAQ",
+            "Recueille les noms et coordonnées, puis vous les envoie par courriel",
+            "Transfère à une personne lorsqu'il ne peut pas répondre",
+            "Tests avant le lancement",
           ],
-          linkText: "Discuter de solutions IA",
+          retainerSummary:
+            "Jusqu'à 1 000 conversations, utilisation IA, surveillance et petits ajustements de réponses.",
+          linkText: "Discuter d'Agent Handler",
           serviceOption: "Intégration IA & Automatisation",
         },
-        {
-          id: "custom-software-ai-applications",
-          title: "Logiciels sur mesure & Applications IA",
-          price: "Sur mesure",
-          description:
-            "Des plateformes numériques et applications intelligentes conçues de bout en bout autour de vos exigences opérationnelles.",
-          features: [
-            "Développement d'applications sur mesure",
-            "Développement backend et API",
-            "Fonctionnalités propulsées par l'IA",
-            "Déploiement infonuagique",
-            "Soutien technique continu",
-          ],
-          linkText: "Discuter d'un logiciel sur mesure",
-          serviceOption: "Logiciels sur mesure",
-        },
       ],
+      exclusions: {
+        title: "Non inclus",
+        items: [
+          "Nom de domaine, hébergement, frais Shopify et applications payantes",
+          "Logo, identité visuelle, photographie et vidéo",
+          "Rédaction complète du contenu à partir de zéro : vous envoyez l'information et nous la peaufinons",
+          "Textes et conseils juridiques, incluant la conformité à la vie privée au Québec (Loi 25)",
+          "Publicités et toute promesse de positionnement précis sur Google",
+          "Plus de deux rondes de révisions",
+          "Heures de modifications non utilisées (non reportables); le travail supplémentaire est facturé 75 $/heure",
+        ],
+      },
       scopeNote:
-        "Tous les prix sont affichés en CAD. Le tarif final dépend de la complexité, de la portée et des exigences spécifiques du projet.",
+        "Tous les prix sont affichés en CAD. Les heures de modifications non utilisées ne sont pas reportables et le travail supplémentaire est facturé 75 $/heure.",
       recurring: {
-        tag: "Services récurrents optionnels",
+        tag: "Forfaits mensuels",
         title: "Un suivi continu après le lancement.",
         description:
-          "Assurez la fiabilité et l'évolution de votre site web, de votre infrastructure et de vos automatisations intelligentes.",
-        planLabel: "Forfaits mensuels sur mesure",
+          "Chaque forfait s'accompagne d'un suivi mensuel dédié pour garder votre site, boutique ou assistant IA surveillé, à jour et fiable.",
+        planLabel: "Associé à chaque forfait",
         items: [
           {
-            id: "website-maintenance",
-            title: "Maintenance et soutien de site web",
+            id: "business-retainer",
+            title: "Site web d'entreprise — 99 $/mois",
             description:
-              "Mises à jour régulières, ajustements de contenu, suivi des performances et assistance technique réactive.",
+              "Surveillance, sauvegardes, mises à jour de sécurité et 1 heure de modifications.",
           },
           {
-            id: "hosting-management",
-            title: "Hébergement et gestion technique",
+            id: "lead-booking-retainer",
+            title: "Site de prospects et réservations — 299 $/mois",
             description:
-              "Supervision fiable du déploiement, surveillance de sécurité, sauvegardes et gestion de l'infrastructure.",
+              "Tout ce qui est dans le forfait à 99 $, plus mises à jour du profil Google, améliorations SEO et rapport mensuel, jusqu'à 5 heures au total.",
           },
           {
-            id: "ai-monitoring",
-            title: "Suivi et optimisation des systèmes IA",
+            id: "online-store-retainer",
+            title: "Boutique en ligne — 199 $/mois",
             description:
-              "Évaluation continue, affinement des modèles et ajustement qualité des fonctionnalités IA déployées.",
+              "Surveillance, tests de paiement, mises à jour d'applications et 2 heures de modifications de produits ou de contenu.",
           },
           {
-            id: "automation-maintenance",
-            title: "Maintenance des automatisations",
+            id: "agent-handler-retainer",
+            title: "Agent Handler — 99 $/mois",
             description:
-              "Vérification des API, résolution d'incidents et adaptations au fil de l'évolution de vos outils connectés.",
+              "Jusqu'à 1 000 conversations, utilisation IA, surveillance et petits ajustements de réponses.",
           },
         ],
       },

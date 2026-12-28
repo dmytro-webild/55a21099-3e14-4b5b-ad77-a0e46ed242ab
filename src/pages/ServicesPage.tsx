@@ -126,7 +126,9 @@ export default function ServicesPage() {
           title={t.pricing.title}
           description={t.pricing.description}
           includesLabel={t.pricing.includesLabel}
+          retainerLabel={t.pricing.retainerLabel}
           tiers={t.pricing.tiers}
+          exclusions={t.pricing.exclusions}
           scopeNote={t.pricing.scopeNote}
           cta={{
             title: t.pricing.cta.title,
