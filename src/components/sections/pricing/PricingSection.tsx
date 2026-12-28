@@ -75,7 +75,6 @@ export default function PricingSection({
   includesLabel,
   upfrontLabel = "Upfront",
   oneTimeLabel = "One-time",
-  retainerLabel = "Monthly retainer",
   tiers,
   exclusions,
   scopeNote,
@@ -221,7 +220,7 @@ export default function PricingSection({
                   {tier.description}
                 </p>
 
-                <div className="mt-7 border-t border-border pt-6">
+                <div className="mb-8 mt-7 border-t border-border pt-6">
                   <p className="mb-4 text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                     {tier.includesLabel ?? includesLabel}
                   </p>
@@ -242,40 +241,7 @@ export default function PricingSection({
                   </ul>
                 </div>
 
-                {tier.retainerSummary && (
-                  <div
-                    className={`mt-6 mb-7 border-l-2 p-4 ${
-                      isDark ? "bg-white/[0.025]" : "bg-[var(--muted)]/60"
-                    } ${
-                      accentViolet
-                        ? isDark
-                          ? "border-[var(--brand-violet-soft)]/50"
-                          : "border-[var(--brand-violet)]/50"
-                        : isDark
-                          ? "border-[var(--brand-electric-bright)]/50"
-                          : "border-[var(--brand-electric)]/50"
-                    }`}
-                  >
-                    <div className={`mb-2 flex items-center gap-2 ${accentText}`}>
-                      <RefreshCw
-                        aria-hidden="true"
-                        className="size-3 shrink-0"
-                        strokeWidth={1.85}
-                      />
-                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[var(--label-tracking)]">
-                        {retainerLabel}
-                        {tier.retainerPrice
-                          ? ` · ${tier.retainerPrice.replace(/^\+\s*/, "")}${tier.retainerPeriod ? ` ${tier.retainerPeriod}` : ""}`
-                          : ""}
-                      </p>
-                    </div>
-                    <p className="text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
-                      {tier.retainerSummary}
-                    </p>
-                  </div>
-                )}
-
-                <div className={`${tier.retainerSummary ? "" : "mt-8 "}mt-auto border-t border-border pt-6`}>
+                <div className="mt-auto border-t border-border pt-6">
                   <Link
                     to={`/contact?service=${encodeURIComponent(tier.serviceOption)}`}
                     className="btn-link group/link text-foreground"
