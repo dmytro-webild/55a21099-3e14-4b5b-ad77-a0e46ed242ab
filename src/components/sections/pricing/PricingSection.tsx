@@ -75,8 +75,6 @@ export default function PricingSection({
   includesLabel,
   upfrontLabel = "Upfront",
   oneTimeLabel = "One-time",
-  monthlyLabel = "Monthly",
-  recurringLabel = "Recurring",
   retainerLabel = "Monthly retainer",
   tiers,
   exclusions,
@@ -179,7 +177,7 @@ export default function PricingSection({
                   {tier.title}
                 </h3>
 
-                {/* Distinct upfront vs. monthly payment breakdown */}
+                {/* Upfront (one-time) payment block */}
                 <div className="mt-6 flex flex-col border-y border-border">
                   {/* Upfront (one-time) line item */}
                   <div
@@ -217,37 +215,6 @@ export default function PricingSection({
                       )}
                     </div>
                   </div>
-
-                  {/* Monthly (recurring) line item */}
-                  {tier.retainerPrice && (
-                    <div className="flex flex-col gap-1 border-t border-l-2 border-t-border border-l-transparent py-3.5 pl-4">
-                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                        <span
-                          className={`inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] ${accentText}`}
-                        >
-                          <RefreshCw
-                            aria-hidden="true"
-                            className="size-3 shrink-0"
-                            strokeWidth={1.85}
-                          />
-                          <span>{monthlyLabel}</span>
-                        </span>
-                        <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                          {recurringLabel}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 pt-0.5">
-                        <span className="font-[family-name:var(--font-heading)] text-[1.35rem] font-normal leading-[1.1] tracking-[-0.02em] text-foreground tabular-nums">
-                          {tier.retainerPrice}
-                        </span>
-                        {tier.retainerPeriod && (
-                          <span className="text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                            {tier.retainerPeriod}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 <p className="mt-5 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
