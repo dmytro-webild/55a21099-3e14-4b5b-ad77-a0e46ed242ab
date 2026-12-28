@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, CheckCircle2, Info, X } from "lucide-react";
 import BlurReveal from "@/components/kit/BlurReveal";
-import WorkPortfolioMockup from "@/components/sections/work/WorkPortfolioMockup";
+import Media from "@/components/kit/Media";
 import type { PortfolioCategory, PortfolioProject } from "@/utils/workContent";
 
 type WorkPortfolioSectionProps = {
@@ -168,10 +168,21 @@ export default function WorkPortfolioSection({
                 type="button"
                 onClick={() => setSelected(project)}
                 aria-label={`${viewDetails}: ${project.title}`}
-                className="relative block w-full cursor-pointer overflow-hidden border border-border text-left transition-colors duration-300 hover:border-[var(--brand-electric)] focus-visible:border-[var(--brand-electric)] focus-visible:outline-none"
+                className="relative block w-full cursor-pointer overflow-hidden border border-border bg-[var(--brand-navy-deep)] text-left transition-colors duration-300 hover:border-[var(--brand-electric)] focus-visible:border-[var(--brand-electric)] focus-visible:outline-none"
               >
-                <WorkPortfolioMockup type={project.mockupType} />
-                <span className="absolute left-3.5 top-3.5 border border-[var(--brand-violet-soft)]/50 bg-[var(--brand-navy-deep)]/90 px-2.5 py-1 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--brand-cloud)] backdrop-blur-sm">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--brand-navy-deep)]">
+                  <Media
+                    src={project.image}
+                    alt={project.imageAlt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand-navy-deep)_42%,transparent)_0%,transparent_42%,color-mix(in_srgb,var(--brand-navy-deep)_68%,transparent)_100%)]"
+                  />
+                </div>
+                <span className="absolute left-3.5 top-3.5 border border-[var(--brand-violet-soft)]/50 bg-[var(--brand-navy-deep)]/85 px-2.5 py-1 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--brand-cloud)] backdrop-blur-sm">
                   {project.badge}
                 </span>
               </button>
@@ -257,13 +268,22 @@ export default function WorkPortfolioSection({
                 type="button"
                 aria-label={closeModal}
                 onClick={() => setSelected(null)}
-                className="absolute right-4 top-4 z-10 flex size-10 cursor-pointer items-center justify-center border border-white/20 bg-[var(--brand-navy-deep)]/90 text-foreground transition-colors hover:border-white/60"
+                className="absolute right-4 top-4 z-20 flex size-10 cursor-pointer items-center justify-center border border-white/25 bg-[var(--brand-navy-deep)]/90 text-foreground backdrop-blur-sm transition-colors hover:border-white/70"
               >
                 <X className="size-4" strokeWidth={1.7} />
               </button>
 
-              <div className="border-b border-border">
-                <WorkPortfolioMockup type={selected.mockupType} />
+              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-[var(--brand-navy-deep)]">
+                <Media
+                  src={selected.image}
+                  alt={selected.imageAlt}
+                  loading="eager"
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand-navy-deep)_42%,transparent)_0%,transparent_42%,color-mix(in_srgb,var(--brand-navy-deep)_72%,transparent)_100%)]"
+                />
               </div>
 
               <div className="flex flex-col gap-7 p-6 lg:p-10">
